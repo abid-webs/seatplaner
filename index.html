@@ -391,10 +391,10 @@
         /* DESK STICKER PRINT GRID */
         .sticker-grid { display: grid; gap: 8px; margin-top: 8px; }
         .sticker-card {
-            border: 1.5px dashed #334155; border-radius: 6px; padding: 8px 6px; text-align: center;
+            border: 1.5px dashed var(--accent-ink, #334155); border-radius: 6px; padding: 8px 6px; text-align: center;
             background: #fff; page-break-inside: avoid; break-inside: avoid;
         }
-        .sticker-room { font-size: 11px; font-weight: 700; color: #334155; margin-bottom: 2px; }
+        .sticker-room { font-size: 11px; font-weight: 700; color: var(--accent-ink, #334155); margin-bottom: 2px; }
         .sticker-roll { font-size: 20px; font-weight: 800; color: #000; line-height: 1.15; letter-spacing: 0.5px; }
         .sticker-school { font-size: 10px; color: #1f2937; margin-top: 3px; line-height: 1.25; }
         .sticker-seat {
@@ -402,26 +402,32 @@
             border: 1px solid #94a3b8; border-radius: 999px; font-size: 9px; font-weight: 700; color: #475569;
         }
 
-        /* ATTENDANCE SHEET */
-        .att-table { width: 100%; border-collapse: collapse; margin-top: 8px; font-size: 12px; }
-        .att-table th, .att-table td { border: 1px solid #111; padding: 5px 6px; text-align: center; }
-        .att-table th { background: #f1f5f9; font-weight: 700; }
+        /* ATTENDANCE SHEET (Theme-aware) */
+        .att-table { width: 100%; border-collapse: collapse; margin-top: 8px; font-size: 12px; border: 1.5px solid var(--accent-ink, #111); }
+        .att-table th, .att-table td { border: 1px solid var(--accent-border, #111); padding: 5px 6px; text-align: center; }
+        .att-table th {
+            background: var(--accent-soft, #f1f5f9); color: var(--accent-ink, #0f172a); font-weight: 700;
+            -webkit-print-color-adjust: exact; print-color-adjust: exact;
+        }
         .att-table td.left { text-align: left; }
-        .att-chk-box { display: inline-block; width: 13px; height: 13px; border: 1.3px solid #111; vertical-align: middle; }
+        .att-chk-box { display: inline-block; width: 13px; height: 13px; border: 1.3px solid var(--accent-ink, #111); vertical-align: middle; }
 
-        /* NOTICE BOARD MODE */
+        /* NOTICE BOARD MODE (Theme-aware) */
         .notice-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-top: 10px; }
-        .notice-card { border: 2px solid #0f172a; border-radius: 8px; overflow: hidden; break-inside: avoid; page-break-inside: avoid; }
+        .notice-card { border: 2px solid var(--accent-ink, #0f172a); border-radius: 8px; overflow: hidden; break-inside: avoid; page-break-inside: avoid; background: #fff; }
         .notice-card-head {
-            background: #0f172a; color: #fff; padding: 6px 10px;
+            background: var(--accent-ink, #0f172a); color: #fff; padding: 6px 10px;
             display: flex; justify-content: space-between; align-items: center; font-size: 15px; font-weight: 800;
+            -webkit-print-color-adjust: exact; print-color-adjust: exact;
         }
         .notice-card-body { padding: 8px 10px; font-size: 12.5px; line-height: 1.4; }
-        .notice-row { padding: 3px 0; border-bottom: 1px dashed #cbd5e1; }
+        .notice-row { padding: 3px 0; border-bottom: 1px dashed var(--accent-border, #cbd5e1); }
         .notice-row:last-child { border-bottom: none; }
         .notice-banner {
-            margin-top: 12px; border: 1.5px solid #0f172a; background: #f8fafc;
+            margin-top: 12px; border: 1.5px solid var(--accent-ink, #0f172a); background: var(--accent-soft, #f8fafc);
+            color: var(--accent-ink, #0f172a);
             border-radius: 8px; padding: 8px 12px; font-size: 12.5px; font-weight: 600; text-align: center;
+            -webkit-print-color-adjust: exact; print-color-adjust: exact;
         }
 
         /* DOOR PLACARD / GATE SIGN MODE */
@@ -3588,7 +3594,7 @@
                     <span class="material-symbols-outlined">school</span>
                     প্রতিষ্ঠান ও লেখা
                 </button>
-                <button type="button" class="nav-tab" data-tab="tab-design" data-mode-only="seat-plan">
+                <button type="button" class="nav-tab" data-tab="tab-design">
                     <span class="material-symbols-outlined">palette</span>
                     ডিজাইন টেমপ্লেট
                 </button>
@@ -3866,7 +3872,7 @@
                 </div>
 
                 <!-- TAB 3: DESIGN TEMPLATES -->
-                <div class="tab-pane" id="tab-design" data-mode-only="seat-plan">
+                <div class="tab-pane" id="tab-design">
                     <div class="m-card">
                         <div class="m-card-head">
                             <span class="head-title-ico"><span class="material-symbols-outlined">bookmark</span>আমার কাস্টম স্টাইল (সংরক্ষিত)</span>
@@ -4615,6 +4621,16 @@
 
         function nl2br(str) {
             return esc(str).replace(/\n/g, '<br>');
+        }
+
+        function getHeaderLabel(key, fallback) {
+            const hl = (state && state.design && state.design.headerLabels) || {};
+            return Object.prototype.hasOwnProperty.call(hl, key) ? hl[key] : fallback;
+        }
+        function getDocHeaderClass() {
+            const hStyle = (state && state.design && state.design.headerStyle) || 'classic';
+            if (hStyle === 'banner') return 'sheet-header banner-style';
+            return hStyle !== 'classic' ? `sheet-header ${hStyle}` : 'sheet-header';
         }
 
         function getEntityLabel() {
@@ -5795,10 +5811,10 @@
                     <table class="sum-grid-table">
                         <thead>
                             <tr>
-                                <th style="width:36px; text-align:center;">ক্র.</th>
-                                <th>${esc(getEntityLabel())}</th>
-                                ${showRange ? '<th style="text-align:center; width:136px;">রোল পরিসর</th>' : ''}
-                                <th style="text-align:right; width:78px;">পরীক্ষার্থী</th>
+                                <th style="width:36px; text-align:center;" contenteditable="true" data-hlabel="sumSl">${esc(getHeaderLabel('sumSl', 'ক্র.'))}</th>
+                                <th contenteditable="true" data-hlabel="sumEntity">${esc(getHeaderLabel('sumEntity', getEntityLabel()))}</th>
+                                ${showRange ? `<th style="text-align:center; width:136px;" contenteditable="true" data-hlabel="sumRange">${esc(getHeaderLabel('sumRange', 'রোল পরিসর'))}</th>` : ''}
+                                <th style="text-align:right; width:78px;" contenteditable="true" data-hlabel="sumCount">${esc(getHeaderLabel('sumCount', 'পরীক্ষার্থী'))}</th>
                             </tr>
                         </thead>
                         <tbody>
@@ -6286,7 +6302,7 @@
             return `
                 <div>
                     ${renderCustomTextsAt('header-top')}
-                    <div class="sheet-header">
+                    <div class="${getDocHeaderClass()}">
                         <div class="header-flex-row">
                             ${leftLogoHTML}
                             <div class="header-center-col">
@@ -6307,13 +6323,13 @@
                     <table class="rw-table">
                         <thead>
                             <tr>
-                                <th style="width:9%;">কক্ষ<br>নং</th>
-                                <th>${esc(getEntityLabel())}</th>
-                                <th style="width:27%;">রোল নম্বরসমূহ</th>
-                                <th style="width:8%;">সংখ্যা</th>
-                                ${showTotal ? '<th style="width:9%;">মোট<br>সংখ্যা</th>' : ''}
-                                ${showLoc ? '<th style="width:15%;">কক্ষের<br>অবস্থান</th>' : ''}
-                                ${showRemark ? '<th style="width:12%;">মন্তব্য /<br>স্বাক্ষর</th>' : ''}
+                                <th style="width:9%;" contenteditable="true" data-hlabel="rwRoom">${nl2br(getHeaderLabel('rwRoom', 'কক্ষ\nনং'))}</th>
+                                <th contenteditable="true" data-hlabel="rwEntity">${esc(getHeaderLabel('rwEntity', getEntityLabel()))}</th>
+                                <th style="width:27%;" contenteditable="true" data-hlabel="rwRoll">${esc(getHeaderLabel('rwRoll', 'রোল নম্বরসমূহ'))}</th>
+                                <th style="width:8%;" contenteditable="true" data-hlabel="rwCount">${esc(getHeaderLabel('rwCount', 'সংখ্যা'))}</th>
+                                ${showTotal ? `<th style="width:9%;" contenteditable="true" data-hlabel="rwTotal">${nl2br(getHeaderLabel('rwTotal', 'মোট\nসংখ্যা'))}</th>` : ''}
+                                ${showLoc ? `<th style="width:15%;" contenteditable="true" data-hlabel="rwLoc">${nl2br(getHeaderLabel('rwLoc', 'কক্ষের\nঅবস্থান'))}</th>` : ''}
+                                ${showRemark ? `<th style="width:12%;" contenteditable="true" data-hlabel="rwRemark">${nl2br(getHeaderLabel('rwRemark', 'মন্তব্য /\nস্বাক্ষর'))}</th>` : ''}
                             </tr>
                         </thead>
                         <tbody>
@@ -6624,9 +6640,9 @@
                 <div class="sheet-scale-shell">
                     <div class="paper-sheet one-room-page ${design.pageFrame} ${pdfCls}" style="${styleVars}">
                         <div class="sheet-inner">
-                            <div class="sheet-header" style="margin-bottom:8px;">
-                                <div class="h-inst" style="font-size:15px;">${esc(inst.name)}</div>
-                                <div class="h-exam" style="font-size:12px;">বেঞ্চ স্টিকার / ডেস্ক ট্যাগ (${formatNum(items.length, true)}টি) — পৃষ্ঠা ${formatNum(pIdx + 1, true)}/${formatNum(chunks.length, true)}</div>
+                            <div class="${getDocHeaderClass()}" style="margin-bottom:8px;">
+                                <div class="h-inst" style="font-size:15px;" contenteditable="true" data-inst="name">${esc(inst.name)}</div>
+                                <div class="h-exam" style="font-size:12px;" contenteditable="true" data-hlabel="stHeadSub">${esc(getHeaderLabel('stHeadSub', 'বেঞ্চ স্টিকার / ডেস্ক ট্যাগ'))} (${formatNum(items.length, true)}টি) — পৃষ্ঠা ${formatNum(pIdx + 1, true)}/${formatNum(chunks.length, true)}</div>
                             </div>
                             <div class="sticker-grid" style="grid-template-columns: repeat(${cfg.cols}, 1fr);">
                                 ${chunk.map(it => `
@@ -6671,21 +6687,21 @@
                     <div class="sheet-scale-shell">
                         <div class="paper-sheet one-room-page ${design.pageFrame} ${pdfCls}" style="${styleVars}">
                             <div class="sheet-inner">
-                                <div class="sheet-header" style="text-align:center; margin-bottom:8px;">
+                                <div class="${getDocHeaderClass()}" style="text-align:center; margin-bottom:8px;">
                                     <div class="h-inst" style="font-size:17px;" contenteditable="true" data-inst="name">${esc(inst.name)}</div>
                                     <div class="h-addr" style="font-size:12px;" contenteditable="true" data-inst="addr">${esc(inst.addr)}</div>
-                                    <div class="h-exam" style="font-size:13px; font-weight:700;">উপস্থিতি ও খাতা জমা নেওয়ার শিট</div>
+                                    <div class="h-exam" style="font-size:13px; font-weight:700;" contenteditable="true" data-hlabel="attSub">${esc(getHeaderLabel('attSub', 'উপস্থিতি ও খাতা জমা নেওয়ার শিট'))}</div>
                                     ${dtText ? `<div class="h-datetime" style="font-size:11.5px; margin-top:2px;">${esc(dtText)}</div>` : ''}
                                     <div class="h-room" style="font-size:13px; font-weight:800; margin-top:4px;">${esc(room.title || `কক্ষ ${formatNum(rIdx + 1, true)}`)}${room.location ? ` — ${esc((room.location || '').replace(/\n/g, ' '))}` : ''} (মোট: ${formatNum(rows.length, true)} জন)</div>
                                 </div>
                                 <table class="att-table">
                                     <thead>
                                         <tr>
-                                            <th style="width:42px;">ক্রমিক</th>
-                                            <th style="width:95px;">রোল নম্বর</th>
-                                            ${cfg.showSchool ? `<th>${esc(getEntityLabel())}</th>` : ''}
-                                            <th style="width:65px;">উপস্থিত</th>
-                                            ${cfg.showSign ? '<th style="width:150px;">খাতা নম্বর ও স্বাক্ষর</th>' : ''}
+                                            <th style="width:42px;" contenteditable="true" data-hlabel="attSl">${esc(getHeaderLabel('attSl', 'ক্রমিক'))}</th>
+                                            <th style="width:95px;" contenteditable="true" data-hlabel="attRoll">${esc(getHeaderLabel('attRoll', 'রোল নম্বর'))}</th>
+                                            ${cfg.showSchool ? `<th contenteditable="true" data-hlabel="attEntity">${esc(getHeaderLabel('attEntity', getEntityLabel()))}</th>` : ''}
+                                            <th style="width:65px;" contenteditable="true" data-hlabel="attPres">${esc(getHeaderLabel('attPres', 'উপস্থিত'))}</th>
+                                            ${cfg.showSign ? `<th style="width:150px;" contenteditable="true" data-hlabel="attSign">${esc(getHeaderLabel('attSign', 'খাতা নম্বর ও স্বাক্ষর'))}</th>` : ''}
                                         </tr>
                                     </thead>
                                     <tbody>
@@ -6747,10 +6763,10 @@
                 <div class="sheet-scale-shell">
                     <div class="paper-sheet one-room-page ${design.pageFrame} ${pdfCls}" style="${styleVars}">
                         <div class="sheet-inner">
-                            <div class="sheet-header" style="text-align:center; border-bottom:2.5px solid #0f172a; padding-bottom:8px; margin-bottom:10px;">
+                            <div class="${getDocHeaderClass()}" style="text-align:center; border-bottom:2.5px solid var(--accent-ink, #0f172a); padding-bottom:8px; margin-bottom:10px;">
                                 <div class="h-inst" style="font-size:21px; font-weight:800;" contenteditable="true" data-inst="name">${esc(inst.name)}</div>
                                 <div class="h-addr" style="font-size:13px;" contenteditable="true" data-inst="addr">${esc(inst.addr)}</div>
-                                <div class="h-exam" style="font-size:15px; font-weight:700; margin-top:2px;">নোটিশ বোর্ড — আসন বিন্যাস সূচি (মোট: ${formatNum(grandTotal, true)} জন)</div>
+                                <div class="h-exam" style="font-size:15px; font-weight:700; margin-top:2px;" contenteditable="true" data-hlabel="ntSub">${esc(getHeaderLabel('ntSub', 'নোটিশ বোর্ড — আসন বিন্যাস সূচি'))} (মোট: ${formatNum(grandTotal, true)} জন)</div>
                                 ${dtText ? `<div class="h-datetime" style="font-size:12.5px; margin-top:2px;">${esc(dtText)}</div>` : ''}
                             </div>
                             <div class="notice-grid" style="grid-template-columns: repeat(${cfg.cols}, 1fr);">
@@ -7122,6 +7138,20 @@
                 });
             });
 
+            stack.querySelectorAll('[data-hlabel]').forEach(el => {
+                el.addEventListener('blur', (e) => {
+                    const k = e.target.dataset.hlabel;
+                    let val = e.target.innerText.trim();
+                    if (k === 'stHeadSub') val = val.replace(/\s*\([^)]*\)\s*—.*$/u, '').trim();
+                    if (k === 'ntSub') val = val.replace(/\s*\(মোট:[^)]*\)\s*$/u, '').trim();
+                    if (!state.design.headerLabels) state.design.headerLabels = {};
+                    if (val) state.design.headerLabels[k] = val;
+                    else delete state.design.headerLabels[k];
+                    saveState();
+                    renderSheets();
+                });
+            });
+
             stack.querySelectorAll('[data-designk]').forEach(el => {
                 el.addEventListener('blur', (e) => {
                     const k = e.target.dataset.designk;
@@ -7402,13 +7432,7 @@
             const validModes = ['seat-plan', 'room-wise', 'stickers', 'attendance', 'notice', 'door-sign'];
             const activeMode = validModes.includes(state.viewMode) ? state.viewMode : 'seat-plan';
             document.body.dataset.viewMode = activeMode;
-            if (activeMode !== 'seat-plan') {
-                const activeTab = document.querySelector('.nav-tab.active');
-                if (activeTab && activeTab.dataset.tab === 'tab-design') {
-                    document.querySelectorAll('.nav-tab').forEach(t => t.classList.toggle('active', t.dataset.tab === 'tab-rooms'));
-                    document.querySelectorAll('.tab-pane').forEach(p => p.classList.toggle('active', p.id === 'tab-rooms'));
-                }
-            }
+            // Design tab stays accessible across all PDF modes
             document.querySelectorAll('.vm-btn').forEach(b => b.classList.toggle('active', b.dataset.mode === activeMode));
 
             renderPdfPartsManager();
@@ -7933,13 +7957,7 @@
                     state.viewMode = validModes.includes(btn.dataset.mode) ? btn.dataset.mode : 'seat-plan';
                     pdfMgrTabMode = state.viewMode;
                     document.body.dataset.viewMode = state.viewMode;
-                    if (state.viewMode !== 'seat-plan') {
-                        const activeTab = document.querySelector('.nav-tab.active');
-                        if (activeTab && activeTab.dataset.tab === 'tab-design') {
-                            document.querySelectorAll('.nav-tab').forEach(t => t.classList.toggle('active', t.dataset.tab === 'tab-rooms'));
-                            document.querySelectorAll('.tab-pane').forEach(p => p.classList.toggle('active', p.id === 'tab-rooms'));
-                        }
-                    }
+                    // Keep active tab open across all modes
                     saveState();
                     renderSidebar();
                     renderSheets();
@@ -8250,6 +8268,11 @@
                 btn.addEventListener('click', () => {
                     const mode = btn.dataset.elmode;
                     state.design.entityLabelMode = mode;
+                    if (state.design.headerLabels) {
+                        delete state.design.headerLabels.sumEntity;
+                        delete state.design.headerLabels.rwEntity;
+                        delete state.design.headerLabels.attEntity;
+                    }
                     document.querySelectorAll('[data-elmode]').forEach(b => {
                         b.classList.toggle('active', b.dataset.elmode === mode);
                     });
