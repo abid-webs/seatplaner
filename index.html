@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
-    <title>আসন বিন্যাস জেনারেটর | Developer: আবিদ আল জামী</title>
+    <title>আসন বিন্যাস জেনারেটর | ডেভেলপার আবিদ আল জামী</title>
 
     <!-- Google Fonts: Anek Bangla (Primary UI) & Bengali Document Fonts + Material Symbols -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -89,6 +89,105 @@
             --md-elev-1: 0 1px 3px rgba(0, 0, 0, 0.45);
             --md-elev-2: 0 4px 12px rgba(0, 0, 0, 0.55);
             --md-elev-3: 0 14px 36px rgba(0, 0, 0, 0.7);
+        }
+
+
+        [data-theme="emerald"] {
+            --md-primary: #047857;
+            --md-on-primary: #ffffff;
+            --md-primary-container: #d1fae5;
+            --md-on-primary-container: #022c22;
+            --md-bg: #eef7f3;
+            --md-surface: #ffffff;
+            --md-surface-low: #f6fbf9;
+            --md-surface-container: #e6f2ec;
+            --md-surface-high: #d3e8de;
+            --md-outline-variant: #b7d7c8;
+        }
+        [data-theme="teal"] {
+            --md-primary: #0f766e;
+            --md-on-primary: #ffffff;
+            --md-primary-container: #ccfbf1;
+            --md-on-primary-container: #042f2e;
+            --md-bg: #edf7f6;
+            --md-surface: #ffffff;
+            --md-surface-low: #f5fbfa;
+            --md-surface-container: #e3f1ef;
+            --md-surface-high: #cee5e2;
+            --md-outline-variant: #b2d3ce;
+        }
+        [data-theme="indigo"] {
+            --md-primary: #4338ca;
+            --md-on-primary: #ffffff;
+            --md-primary-container: #e0e7ff;
+            --md-on-primary-container: #1e1b4b;
+            --md-bg: #f1f2fb;
+            --md-surface: #ffffff;
+            --md-surface-low: #f7f8fe;
+            --md-surface-container: #eaecfa;
+            --md-surface-high: #dbe0f7;
+            --md-outline-variant: #c7cef0;
+        }
+        [data-theme="rose"] {
+            --md-primary: #9f1239;
+            --md-on-primary: #ffffff;
+            --md-primary-container: #ffe4e6;
+            --md-on-primary-container: #4c0519;
+            --md-bg: #faf0f2;
+            --md-surface: #ffffff;
+            --md-surface-low: #fdf7f8;
+            --md-surface-container: #f5e6ea;
+            --md-surface-high: #ecd5db;
+            --md-outline-variant: #dfbfc7;
+        }
+        [data-theme="amber"] {
+            --md-primary: #b45309;
+            --md-on-primary: #ffffff;
+            --md-primary-container: #fef3c7;
+            --md-on-primary-container: #451a03;
+            --md-bg: #faf4ea;
+            --md-surface: #fffdf9;
+            --md-surface-low: #fdf9f2;
+            --md-surface-container: #f5ecdd;
+            --md-surface-high: #ebddc5;
+            --md-outline-variant: #dcc7a4;
+        }
+
+        .ui-theme-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            align-items: center;
+        }
+        .ui-theme-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 5px 10px;
+            border-radius: var(--radius-full);
+            border: 1.5px solid var(--md-outline-variant);
+            background: var(--md-surface);
+            color: var(--md-on-surface);
+            font-family: var(--ui-font);
+            font-size: 0.78rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.15s ease;
+        }
+        .ui-theme-btn:hover {
+            border-color: var(--md-primary);
+        }
+        .ui-theme-btn.active {
+            border-color: var(--md-primary);
+            background: var(--md-primary-container);
+            color: var(--md-on-primary-container);
+        }
+        .ui-theme-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            flex-shrink: 0;
+            border: 1px solid rgba(0,0,0,0.18);
         }
 
         * {
@@ -2148,6 +2247,226 @@
             print-color-adjust: exact;
         }
 
+
+        /* Room-Wise Innovative Additions */
+        .rw-table tr.rw-alt-accent td.rw-shade {
+            background-color: var(--accent-soft) !important;
+            -webkit-print-color-adjust: exact;
+            print-color-adjust: exact;
+        }
+        .rw-table tr.rw-room-band td.rw-shade,
+        .rw-table tr.rw-room-band td.rw-room-no,
+        .rw-table tr.rw-room-band td.rw-total,
+        .rw-table tr.rw-room-band td.rw-loc {
+            background-color: var(--accent-soft) !important;
+            -webkit-print-color-adjust: exact;
+            print-color-adjust: exact;
+        }
+        .rw-table tr.rw-group-header td {
+            background-color: var(--accent-ink);
+            color: #ffffff;
+            font-weight: 700;
+            text-align: left;
+            padding: 4.5px 8px;
+            font-size: calc(var(--fs-summary) * var(--doc-scale) * 0.96);
+            -webkit-print-color-adjust: exact;
+            print-color-adjust: exact;
+        }
+        .rw-table td.rw-remark {
+            width: 12%;
+            text-align: center;
+            color: #475569;
+        }
+        .rw-school-sum-box {
+            margin: 10px 0 8px;
+            border: 1.5px solid var(--accent-ink);
+            border-radius: 6px;
+            overflow: hidden;
+            background: #ffffff;
+            -webkit-print-color-adjust: exact;
+            print-color-adjust: exact;
+        }
+        .rw-school-sum-title {
+            background-color: var(--accent-ink);
+            color: #ffffff;
+            padding: 4px 10px;
+            font-size: calc(var(--fs-summary) * var(--doc-scale) * 0.96);
+            font-weight: 700;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            -webkit-print-color-adjust: exact;
+            print-color-adjust: exact;
+        }
+        .rw-school-sum-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: calc(var(--fs-summary) * var(--doc-scale) * 0.92);
+        }
+        .rw-school-sum-table th,
+        .rw-school-sum-table td {
+            border: 1px solid var(--accent-border);
+            padding: 3.5px 7px;
+        }
+        .rw-school-sum-table th {
+            background: var(--accent-soft);
+            color: var(--accent-ink);
+            font-weight: 700;
+            -webkit-print-color-adjust: exact;
+            print-color-adjust: exact;
+        }
+        .rw-page-num {
+            text-align: center;
+            font-size: calc(var(--fs-sig) * var(--doc-scale) * 0.85);
+            font-weight: 600;
+            color: #475569;
+            margin-top: 6px;
+        }
+
+
+        .loc-same-chk-row {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 0.76rem;
+            font-weight: 600;
+            color: var(--md-primary);
+            cursor: pointer;
+            margin-top: 5px;
+            user-select: none;
+        }
+        .loc-same-chk-row input[type="checkbox"] {
+            width: 16px;
+            height: 16px;
+            accent-color: var(--md-primary);
+            cursor: pointer;
+        }
+        .all-loc-row {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            padding: 7px 9px;
+            border: 1px solid var(--md-outline-variant);
+            border-radius: var(--radius-sm);
+            background: var(--md-surface);
+            margin-bottom: 6px;
+        }
+        .all-loc-row:last-child {
+            margin-bottom: 0;
+        }
+        .all-loc-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            font-size: 0.8rem;
+            font-weight: 700;
+        }
+
+
+        /* Developer Facebook Link */
+        .dev-fb-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            color: inherit;
+            text-decoration: none;
+            font-weight: 600;
+            vertical-align: middle;
+        }
+        .dev-fb-link svg {
+            color: #64748b;
+            transition: color 0.15s ease;
+        }
+        .dev-fb-link:hover {
+            text-decoration: underline;
+        }
+        .dev-fb-link:hover svg {
+            color: #1877f2;
+        }
+        .dev-fb-link svg {
+            width: 13px;
+            height: 13px;
+            flex-shrink: 0;
+        }
+        .save-status-line {
+            font-size: 0.74rem;
+            color: var(--md-on-surface-variant);
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-top: 6px;
+        }
+        .saved-proj-list {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            margin-top: 8px;
+        }
+        .proj-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            padding: 7px 9px;
+            background: var(--md-surface);
+            border: 1px solid var(--md-outline-variant);
+            border-radius: var(--radius-sm);
+        }
+        .proj-meta {
+            display: flex;
+            flex-direction: column;
+            min-width: 0;
+            flex: 1;
+            cursor: pointer;
+        }
+        .proj-meta strong {
+            font-size: 0.82rem;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .proj-meta span {
+            font-size: 0.69rem;
+            color: var(--md-on-surface-variant);
+        }
+
+
+        .head-title-ico {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .head-title-ico .material-symbols-outlined {
+            font-size: 18px;
+            color: var(--md-primary);
+        }
+        .del-room-ico-btn {
+            width: 30px;
+            height: 30px;
+            border-radius: 8px;
+            border: 1px solid var(--md-outline-variant);
+            background-color: var(--md-error-container);
+            color: var(--md-on-error-container);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            flex-shrink: 0;
+            transition: transform 0.12s ease, filter 0.15s ease;
+        }
+        .del-room-ico-btn:hover {
+            filter: brightness(0.95);
+        }
+        .del-room-ico-btn:active {
+            transform: scale(0.94);
+        }
+        .del-room-ico-btn:disabled {
+            opacity: 0.4;
+            cursor: not-allowed;
+        }
+
         /* Toast Snackbar */
         .snackbar {
             position: fixed;
@@ -2258,7 +2577,7 @@
             </div>
             <div class="brand-text">
                 <span class="brand-title">আসন বিন্যাস জেনারেটর</span>
-                <span class="brand-sub">ডেভেলপার: আবিদ আল জামী</span>
+                <span class="brand-sub"><a class="dev-fb-link" href="https://fb.com/abidaljamee" target="_blank" rel="noopener noreferrer" title="Facebook এ যান">ডেভেলপার <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M22 12c0-5.52-4.48-10-10-10S2 6.48 2 12c0 4.99 3.66 9.12 8.44 9.88v-6.99H7.9v-2.89h2.54V9.8c0-2.5 1.49-3.89 3.77-3.89 1.09 0 2.24.2 2.24.2v2.46h-1.26c-1.24 0-1.63.77-1.63 1.56v1.87h2.78l-.44 2.89h-2.34v6.99C18.34 21.12 22 16.99 22 12z"/></svg><span>আবিদ আল জামী</span></a></span>
             </div>
         </div>
 
@@ -2275,7 +2594,7 @@
             </div>
 
             <label class="toggle-pill" title="প্রতি পেজে ১টি রুম অন/অফ করুন">
-                <span>প্রতি রুমে ১ পেজ</span>
+                <span>প্রতি পেজে ১টি রুম</span>
                 <input type="checkbox" id="topOneRoomToggle" checked>
                 <span class="md-switch"></span>
             </label>
@@ -2296,7 +2615,16 @@
                 </button>
             </div>
 
-            <button type="button" class="md-icon-btn" id="themeBtn" title="ডার্ক / লাইট মোড">
+            <button type="button" class="md-icon-btn" id="undoBtn" title="পূর্বাবস্থায় ফিরুন (Ctrl+Z)" disabled style="opacity:0.5;">
+                <span class="material-symbols-outlined">undo</span>
+            </button>
+
+            <button type="button" class="md-btn md-btn-tonal md-btn-sm" id="topSaveWorkBtn" title="কাজ সংরক্ষণ করুন (Ctrl+S)" style="min-height:38px;">
+                <span class="material-symbols-outlined" style="font-size:18px;">save</span>
+                সেভ করুন
+            </button>
+
+            <button type="button" class="md-icon-btn" id="themeBtn" title="ওয়েবসাইটের থিম পরিবর্তন করুন">
                 <span class="material-symbols-outlined" id="themeIcon">dark_mode</span>
             </button>
 
@@ -2338,13 +2666,21 @@
 
                     <div class="m-card">
                         <div class="m-card-head">
-                            <span>কক্ষ নির্বাচন</span>
+                            <span class="head-title-ico"><span class="material-symbols-outlined">meeting_room</span>কক্ষ নির্বাচন</span>
                             <div style="display:flex; gap:6px;">
-                                <button type="button" class="md-btn md-btn-outlined md-btn-sm" id="copyRoomBtn">কপি</button>
-                                <button type="button" class="md-btn md-btn-tonal md-btn-sm" id="addRoomBtn">+ নতুন কক্ষ</button>
+                                <button type="button" class="md-btn md-btn-outlined md-btn-sm" id="copyRoomBtn"><span class="material-symbols-outlined" style="font-size:16px;">content_copy</span>কপি</button>
+                                <button type="button" class="md-btn md-btn-tonal md-btn-sm" id="addRoomBtn"><span class="material-symbols-outlined" style="font-size:16px;">add_circle</span>নতুন কক্ষ</button>
                             </div>
                         </div>
                         <div class="chips-row" id="roomChipsMount"></div>
+                    </div>
+
+                    <div class="m-card" id="allRoomsLocCard">
+                        <div class="m-card-head">
+                            <span class="head-title-ico"><span class="material-symbols-outlined">location_on</span>কক্ষের অবস্থান (সকল কক্ষ)</span>
+                            <span style="font-size:0.74rem; color:var(--md-on-surface-variant); font-weight:600;">ভবন / তলা</span>
+                        </div>
+                        <div id="allRoomsLocMount"></div>
                     </div>
 
                     <div id="roomEditorMount"></div>
@@ -2353,7 +2689,7 @@
                 <!-- TAB 2: INSTITUTION, LOGO & CUSTOM TEXT -->
                 <div class="tab-pane" id="tab-inst">
                     <div class="m-card">
-                        <div class="m-card-head"><span>প্রতিষ্ঠান ও পরীক্ষার তথ্য</span></div>
+                        <div class="m-card-head"><span class="head-title-ico"><span class="material-symbols-outlined">apartment</span>প্রতিষ্ঠান ও পরীক্ষার তথ্য</span></div>
                         <div class="m-field">
                             <label class="m-label">প্রতিষ্ঠান / পরীক্ষার নাম</label>
                             <input type="text" id="instNameInp">
@@ -2405,14 +2741,14 @@
                     <!-- NEW: FREEDOM TO ADD CUSTOM TEXTS -->
                     <div class="m-card">
                         <div class="m-card-head">
-                            <span>কাস্টম লেখা যোগ করুন</span>
-                            <button type="button" class="md-btn md-btn-tonal md-btn-sm" id="addCustomTxtBtn">+ লেখা যোগ করুন</button>
+                            <span class="head-title-ico"><span class="material-symbols-outlined">post_add</span>কাস্টম লেখা যোগ করুন</span>
+                            <button type="button" class="md-btn md-btn-tonal md-btn-sm" id="addCustomTxtBtn"><span class="material-symbols-outlined" style="font-size:16px;">add</span>লেখা যোগ করুন</button>
                         </div>
                         <div id="customTextsMount"></div>
                     </div>
 
                     <div class="m-card">
-                        <div class="m-card-head"><span>বিদ্যালয়ের লোগো</span></div>
+                        <div class="m-card-head"><span class="head-title-ico"><span class="material-symbols-outlined">image</span>বিদ্যালয়ের লোগো</span></div>
                         <div class="m-field">
                             <div class="upload-row">
                                 <div class="logo-thumb" id="logoThumbBox"></div>
@@ -2422,7 +2758,7 @@
                                         <label style="display:inline-flex; align-items:center; gap:6px; font-size:0.82rem; font-weight:600; cursor:pointer;">
                                             <input type="checkbox" id="showLogoChk"> লোগো দেখান
                                         </label>
-                                        <button type="button" class="md-btn md-btn-danger md-btn-sm" id="clearLogoBtn">মুছুন</button>
+                                        <button type="button" class="md-btn md-btn-danger md-btn-sm" id="clearLogoBtn"><span class="material-symbols-outlined" style="font-size:16px;">delete</span>মুছুন</button>
                                     </div>
                                 </div>
                             </div>
@@ -2452,29 +2788,29 @@
                 <div class="tab-pane" id="tab-design">
                     <div class="m-card">
                         <div class="m-card-head">
-                            <span>আমার কাস্টম স্টাইল (সংরক্ষিত)</span>
+                            <span class="head-title-ico"><span class="material-symbols-outlined">bookmark</span>আমার কাস্টম স্টাইল (সংরক্ষিত)</span>
                             <div style="display:flex; gap:4px;">
-                                <button type="button" class="md-btn md-btn-outlined md-btn-sm" id="exportStylesBtn" title="কাস্টম স্টাইল JSON এক্সপোর্ট" style="min-height:28px; padding:0 8px;">সেভ</button>
-                                <button type="button" class="md-btn md-btn-outlined md-btn-sm" id="importStylesBtn" title="কাস্টম স্টাইল JSON ইমপোর্ট" style="min-height:28px; padding:0 8px;">লোড</button>
+                                <button type="button" class="md-btn md-btn-outlined md-btn-sm" id="exportStylesBtn" title="কাস্টম স্টাইল JSON এক্সপোর্ট" style="min-height:28px; padding:0 8px;"><span class="material-symbols-outlined" style="font-size:15px;">download</span>সেভ</button>
+                                <button type="button" class="md-btn md-btn-outlined md-btn-sm" id="importStylesBtn" title="কাস্টম স্টাইল JSON ইমপোর্ট" style="min-height:28px; padding:0 8px;"><span class="material-symbols-outlined" style="font-size:15px;">upload</span>লোড</button>
                             </div>
                         </div>
                         <input type="file" id="importStylesFile" accept=".json" style="display:none;">
                         <div class="custom-style-save-row">
                             <input type="text" id="customStyleNameInp" placeholder="স্টাইলের নাম লিখুন (যেমন: আমার স্কুল স্টাইল)">
-                            <button type="button" class="md-btn md-btn-filled md-btn-sm" id="saveCustomStyleBtn" style="min-height:38px;">সংরক্ষণ</button>
+                            <button type="button" class="md-btn md-btn-filled md-btn-sm" id="saveCustomStyleBtn" style="min-height:38px;"><span class="material-symbols-outlined" style="font-size:16px;">bookmark_add</span>সংরক্ষণ</button>
                         </div>
                         <div class="custom-style-list" id="customStylesListMount"></div>
                     </div>
 
                     <div class="m-card">
                         <div class="m-card-head">
-                            <span>ডিজাইন টেমপ্লেট (১০টি স্টাইল)</span>
+                            <span class="head-title-ico"><span class="material-symbols-outlined">auto_awesome_mosaic</span>ডিজাইন টেমপ্লেট (১০টি স্টাইল)</span>
                         </div>
                         <div class="preset-grid" id="presetGridMount"></div>
                     </div>
 
                     <div class="m-card">
-                        <div class="m-card-head"><span>হিসাব, বর্ডার ও রঙ কাস্টমাইজেশন</span></div>
+                        <div class="m-card-head"><span class="head-title-ico"><span class="material-symbols-outlined">tune</span>হিসাব, বর্ডার ও রঙ কাস্টমাইজেশন</span></div>
 
                         <div class="m-field">
                             <label class="m-label">মোট হিসাবের ডিজাইন</label>
@@ -2590,9 +2926,13 @@
                 <!-- TAB 4: PAGE, FONT & BACKUP -->
                 <div class="tab-pane" id="tab-page">
                     <div class="m-card">
-                        <div class="m-card-head"><span>পেজ সেটআপ</span></div>
+                        <div class="m-card-head"><span class="head-title-ico"><span class="material-symbols-outlined">palette</span>ওয়েবসাইটের থিম</span></div>
+                        <div class="ui-theme-grid" id="uiThemeGridMount"></div>
+                    </div>
+                    <div class="m-card">
+                        <div class="m-card-head"><span class="head-title-ico"><span class="material-symbols-outlined">description</span>পেজ সেটআপ</span></div>
                         <label class="switch-line" style="margin-bottom:8px;">
-                            <span>রুম = ১ পেজ (প্রতি পেজে ১টি রুম)</span>
+                            <span>প্রতি পেজে ১টি রুম</span>
                             <input type="checkbox" id="panelOneRoomToggle">
                         </label>
                         <div class="row-2 m-field">
@@ -2616,7 +2956,10 @@
                     </div>
 
                     <div class="m-card">
-                        <div class="m-card-head"><span>কক্ষ ভিত্তিক তালিকা সেটিংস</span></div>
+                        <div class="m-card-head">
+                            <span class="head-title-ico"><span class="material-symbols-outlined">table_rows</span>কক্ষ ভিত্তিক তালিকা সেটিংস</span>
+                            <button type="button" class="md-btn md-btn-tonal md-btn-sm" id="exportRwCsvBtn" title="Excel/CSV হিসেবে ডাউনলোড করুন" style="min-height:28px; padding:0 9px; font-size:0.74rem;"><span class="material-symbols-outlined" style="font-size:15px;">download</span>Excel / CSV</button>
+                        </div>
                         <div class="m-field">
                             <label class="m-label">তালিকার শিরোনাম (সাব-হেডার)</label>
                             <input type="text" id="rwSubtitleInp" placeholder="কক্ষ ভিত্তিক আসন বিন্যাস:">
@@ -2635,29 +2978,66 @@
                                 </select>
                             </div>
                             <div>
-                                <label class="m-label">রোল দেখানোর ধরন</label>
+                                <label class="m-label">সংখ্যা ফরম্যাট</label>
                                 <select id="rwRollPadSel">
                                     <option value="2">২ অঙ্ক (০১, ০৭)</option>
                                     <option value="0">সাধারণ (১, ৭)</option>
                                 </select>
                             </div>
                         </div>
-                        <label class="switch-line" style="min-height:30px;">
-                            <span>বিকল্প সারিতে ধূসর শেড</span>
-                            <input type="checkbox" id="rwAltShadeChk">
-                        </label>
-                        <label class="switch-line" style="min-height:30px;">
-                            <span>কক্ষ নং শুধু সংখ্যায় (১০১)</span>
-                            <input type="checkbox" id="rwShortRoomNoChk">
-                        </label>
-                        <label class="switch-line" style="min-height:30px;">
-                            <span>নিচে সর্বমোট (Grand Total) সারি</span>
-                            <input type="checkbox" id="rwShowGrandTotalChk">
-                        </label>
+                        <div class="m-field">
+                            <label class="m-label">টেবিলের শেড স্টাইল</label>
+                            <select id="rwShadeModeSel">
+                                <option value="alt-row">বিকল্প সারিতে ধূসর শেড</option>
+                                <option value="alt-room">প্রতি কক্ষ পরপর হালকা শেড</option>
+                                <option value="accent-tint">থিম রঙের হালকা শেড</option>
+                                <option value="clean-white">সাদাকালো ক্লিন (শেড ছাড়া)</option>
+                            </select>
+                        </div>
+                        <div class="row-2">
+                            <label class="switch-line" style="min-height:28px; font-size:0.78rem;">
+                                <span>অবস্থান কলাম</span>
+                                <input type="checkbox" id="rwShowLocColChk">
+                            </label>
+                            <label class="switch-line" style="min-height:28px; font-size:0.78rem;">
+                                <span>মোট সংখ্যা কলাম</span>
+                                <input type="checkbox" id="rwShowTotalColChk">
+                            </label>
+                        </div>
+                        <div class="row-2">
+                            <label class="switch-line" style="min-height:28px; font-size:0.78rem;">
+                                <span>মন্তব্য / স্বাক্ষর কলাম</span>
+                                <input type="checkbox" id="rwShowRemarkColChk">
+                            </label>
+                            <label class="switch-line" style="min-height:28px; font-size:0.78rem;">
+                                <span>ভবন অনুযায়ী সাজান</span>
+                                <input type="checkbox" id="rwGroupByLocChk">
+                            </label>
+                        </div>
+                        <div class="row-2">
+                            <label class="switch-line" style="min-height:28px; font-size:0.78rem;">
+                                <span>প্রতিষ্ঠানভিত্তিক সারাংশ</span>
+                                <input type="checkbox" id="rwShowSchoolSumChk">
+                            </label>
+                            <label class="switch-line" style="min-height:28px; font-size:0.78rem;">
+                                <span>পৃষ্ঠা নম্বর (১/২)</span>
+                                <input type="checkbox" id="rwShowPageNumChk">
+                            </label>
+                        </div>
+                        <div class="row-2">
+                            <label class="switch-line" style="min-height:28px; font-size:0.78rem;">
+                                <span>কক্ষ শুধু সংখ্যা (১০১)</span>
+                                <input type="checkbox" id="rwShortRoomNoChk">
+                            </label>
+                            <label class="switch-line" style="min-height:28px; font-size:0.78rem;">
+                                <span>সর্বমোট সারি</span>
+                                <input type="checkbox" id="rwShowGrandTotalChk">
+                            </label>
+                        </div>
                     </div>
 
                     <div class="m-card">
-                        <div class="m-card-head"><span>ফন্ট ও ঘরের উচ্চতা</span></div>
+                        <div class="m-card-head"><span class="head-title-ico"><span class="material-symbols-outlined">font_download</span>ফন্ট ও ঘরের উচ্চতা</span></div>
                         <div class="m-field">
                             <label class="m-label">ডকুমেন্টের ফন্ট</label>
                             <select id="fontFamilySel">
@@ -2702,18 +3082,45 @@
                     <!-- NEW: INDIVIDUAL FONT SIZE CONTROLS FOR EVERY PDF PREVIEW ELEMENT -->
                     <div class="m-card">
                         <div class="m-card-head">
-                            <span>বিস্তারিত ফন্ট সাইজ (PDF প্রিভিউ)</span>
-                            <button type="button" class="md-btn md-btn-outlined md-btn-sm" id="resetFontSizesBtn">রিসেট</button>
+                            <span class="head-title-ico"><span class="material-symbols-outlined">format_size</span>বিস্তারিত ফন্ট সাইজ (PDF প্রিভিউ)</span>
+                            <button type="button" class="md-btn md-btn-outlined md-btn-sm" id="resetFontSizesBtn"><span class="material-symbols-outlined" style="font-size:15px;">restart_alt</span>রিসেট</button>
                         </div>
                         <div class="mini-slider-grid" id="fontSlidersMount"></div>
                     </div>
 
                     <div class="m-card">
-                        <div class="m-card-head"><span>ব্যাকআপ ও রিসেট</span></div>
-                        <div class="row-3">
-                            <button type="button" class="md-btn md-btn-outlined md-btn-sm" id="exportJsonBtn">সেভ JSON</button>
-                            <button type="button" class="md-btn md-btn-outlined md-btn-sm" id="importJsonBtn">লোড JSON</button>
-                            <button type="button" class="md-btn md-btn-danger md-btn-sm" id="resetDemoBtn">রিসেট</button>
+                        <div class="m-card-head">
+                            <span class="head-title-ico"><span class="material-symbols-outlined">cloud_done</span>কাজ সংরক্ষণ ও ডিফল্ট</span>
+                            <span class="badge-pill" id="defaultBadge" style="display:none;">ডিফল্ট সেট আছে</span>
+                        </div>
+                        <div class="row-2 m-field">
+                            <button type="button" class="md-btn md-btn-filled md-btn-sm" id="saveWorkBtn">
+                                <span class="material-symbols-outlined" style="font-size:17px;">save</span>
+                                আমার কাজ সেভ করুন
+                            </button>
+                            <button type="button" class="md-btn md-btn-tonal md-btn-sm" id="setDefaultBtn">
+                                <span class="material-symbols-outlined" style="font-size:17px;">bookmark_added</span>
+                                ডিফল্ট হিসেবে সেট
+                            </button>
+                        </div>
+                        <div class="save-status-line">
+                            <span id="lastSavedLabel">সর্বশেষ সেভ: এখনো করা হয়নি</span>
+                            <button type="button" id="clearDefaultBtn" style="display:none; border:none; background:none; color:var(--md-error); font-family:var(--ui-font); font-size:0.74rem; font-weight:700; cursor:pointer;">ডিফল্ট মুছুন</button>
+                        </div>
+
+                        <div class="m-field" style="margin-top:10px; padding-top:8px; border-top:1px dashed var(--md-outline-variant);">
+                            <label class="m-label">সংরক্ষিত কাজসমূহ (একাধিক প্রজেক্ট)</label>
+                            <div class="custom-style-save-row" style="margin-bottom:4px;">
+                                <input type="text" id="projectNameInp" placeholder="যেমন: এসএসসি ২০২৬ কেন্দ্র-১">
+                                <button type="button" class="md-btn md-btn-outlined md-btn-sm" id="saveNamedProjBtn" style="min-height:38px;"><span class="material-symbols-outlined" style="font-size:16px;">create_new_folder</span>সংরক্ষণ</button>
+                            </div>
+                            <div class="saved-proj-list" id="savedProjectsMount"></div>
+                        </div>
+
+                        <div class="row-3 m-field" style="margin-top:10px; padding-top:8px; border-top:1px dashed var(--md-outline-variant);">
+                            <button type="button" class="md-btn md-btn-outlined md-btn-sm" id="exportJsonBtn"><span class="material-symbols-outlined" style="font-size:15px;">download</span>সেভ JSON</button>
+                            <button type="button" class="md-btn md-btn-outlined md-btn-sm" id="importJsonBtn"><span class="material-symbols-outlined" style="font-size:15px;">upload</span>লোড JSON</button>
+                            <button type="button" class="md-btn md-btn-danger md-btn-sm" id="resetDemoBtn"><span class="material-symbols-outlined" style="font-size:15px;">restart_alt</span>ডিফল্ট রিসেট</button>
                         </div>
                         <input type="file" id="importJsonFile" accept=".json" style="display:none;">
                     </div>
@@ -2721,7 +3128,7 @@
             </div>
 
             <div class="sidebar-footer">
-                <span>Developer: আবিদ আল জামী</span>
+                <span style="display:inline-flex; align-items:center; gap:5px; flex-wrap:wrap;"><a class="dev-fb-link" href="https://fb.com/abidaljamee" target="_blank" rel="noopener noreferrer" title="Facebook এ যান">ডেভেলপার <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M22 12c0-5.52-4.48-10-10-10S2 6.48 2 12c0 4.99 3.66 9.12 8.44 9.88v-6.99H7.9v-2.89h2.54V9.8c0-2.5 1.49-3.89 3.77-3.89 1.09 0 2.24.2 2.24.2v2.46h-1.26c-1.24 0-1.63.77-1.63 1.56v1.87h2.78l-.44 2.89h-2.34v6.99C18.34 21.12 22 16.99 22 12z"/></svg><span>আবিদ আল জামী</span></a></span>
                 <span id="footerSummaryText">Material UI</span>
             </div>
         </aside>
@@ -2756,6 +3163,47 @@
            ===================================================================== */
         const EN_BN = {'0':'০','1':'১','2':'২','3':'৩','4':'৪','5':'৫','6':'৬','7':'৭','8':'৮','9':'৯'};
         const BN_EN = {'০':'0','১':'1','২':'2','৩':'3','৪':'4','৫':'5','৬':'6','৭':'7','৮':'8','৯':'9'};
+
+
+        const UI_THEMES = [
+            { id: 'light',   name: 'ক্ল্যাসিক লাইট',  color: '#1a56db', icon: 'dark_mode' },
+            { id: 'dark',    name: 'ডার্ক মোড',      color: '#0f172a', icon: 'light_mode' },
+            { id: 'emerald', name: 'এমেরাল্ড',        color: '#047857', icon: 'palette' },
+            { id: 'teal',    name: 'টিল ওশান',       color: '#0f766e', icon: 'palette' },
+            { id: 'indigo',  name: 'রয়্যাল ইন্ডিগো',  color: '#4338ca', icon: 'palette' },
+            { id: 'rose',    name: 'রোজ ম্যারুন',     color: '#9f1239', icon: 'palette' },
+            { id: 'amber',   name: 'ওয়ার্ম অ্যাম্বার', color: '#b45309', icon: 'palette' }
+        ];
+
+        function applyUITheme(themeId, notify = false) {
+            const found = UI_THEMES.find(t => t.id === themeId) || UI_THEMES[0];
+            state.theme = found.id;
+            document.documentElement.setAttribute('data-theme', found.id);
+            const icon = document.getElementById('themeIcon');
+            if (icon) icon.textContent = found.id === 'dark' ? 'light_mode' : (found.id === 'light' ? 'dark_mode' : 'palette');
+            const mount = document.getElementById('uiThemeGridMount');
+            if (mount) {
+                mount.querySelectorAll('.ui-theme-btn').forEach(btn => {
+                    btn.classList.toggle('active', btn.dataset.uitheme === found.id);
+                });
+            }
+            saveState(true);
+            if (notify) toast(`থিম: "${found.name}" চালু হয়েছে`);
+        }
+
+        function renderUIThemes() {
+            const mount = document.getElementById('uiThemeGridMount');
+            if (!mount) return;
+            mount.innerHTML = UI_THEMES.map(t => `
+                <button type="button" class="ui-theme-btn ${state.theme === t.id ? 'active' : ''}" data-uitheme="${t.id}">
+                    <span class="ui-theme-dot" style="background-color:${t.color};"></span>
+                    <span>${esc(t.name)}</span>
+                </button>
+            `).join('');
+            mount.querySelectorAll('.ui-theme-btn').forEach(btn => {
+                btn.addEventListener('click', () => applyUITheme(btn.dataset.uitheme, true));
+            });
+        }
 
         const PAPER_MAP = {
             A4:     { w: 210, h: 297, css: 'A4' },
@@ -3081,6 +3529,13 @@
                     subtitle: 'কক্ষ ভিত্তিক আসন বিন্যাস:',
                     perPage: 6,
                     altShade: true,
+                    shadeMode: 'alt-row',
+                    showLocCol: true,
+                    showTotalCol: true,
+                    showRemarkCol: false,
+                    groupByLoc: false,
+                    showSchoolSummary: true,
+                    showPageNum: true,
                     shortRoomNo: true,
                     showGrandTotal: true,
                     padCount: 2
@@ -3237,6 +3692,8 @@
                     if (parsed && parsed.rooms && parsed.inst && parsed.design) return migrateState(parsed);
                 }
             } catch (e) {}
+            const userDef = getUserDefault();
+            if (userDef && userDef.rooms && userDef.inst) return migrateState(userDef);
             return getDefaultState();
         })();
 
@@ -3291,9 +3748,149 @@
             };
         }
 
-        function saveState() {
+
+        const USER_DEFAULT_KEY = 'seat_plan_user_default_v1';
+        const SAVED_PROJECTS_KEY = 'seat_plan_saved_projects_v1';
+        const LAST_SAVED_KEY = 'seat_plan_last_saved_v1';
+        const undoStack = [];
+        let isUndoing = false;
+
+        function pushUndoSnapshot() {
+            if (isUndoing) return;
+            try {
+                const snap = JSON.stringify(state);
+                if (undoStack.length && undoStack[undoStack.length - 1] === snap) return;
+                undoStack.push(snap);
+                if (undoStack.length > 20) undoStack.shift();
+                updateUndoButton();
+            } catch (e) {}
+        }
+
+        function updateUndoButton() {
+            const btn = document.getElementById('undoBtn');
+            if (!btn) return;
+            const has = undoStack.length > 1;
+            btn.disabled = !has;
+            btn.style.opacity = has ? '1' : '0.45';
+        }
+
+        function performUndo() {
+            if (undoStack.length <= 1) return;
+            isUndoing = true;
+            undoStack.pop();
+            const prev = JSON.parse(undoStack[undoStack.length - 1]);
+            state = migrateState(prev);
+            saveState(true);
+            renderSidebar();
+            renderSheets();
+            isUndoing = false;
+            updateUndoButton();
+            toast('পূর্বাবস্থায় ফিরে যাওয়া হয়েছে');
+        }
+
+        function loadSavedProjects() {
+            try {
+                const raw = localStorage.getItem(SAVED_PROJECTS_KEY);
+                const list = raw ? JSON.parse(raw) : [];
+                return Array.isArray(list) ? list : [];
+            } catch (e) { return []; }
+        }
+
+        function persistSavedProjects(list) {
+            try { localStorage.setItem(SAVED_PROJECTS_KEY, JSON.stringify(list)); } catch (e) {}
+        }
+
+        function getUserDefault() {
+            try {
+                const raw = localStorage.getItem(USER_DEFAULT_KEY);
+                return raw ? JSON.parse(raw) : null;
+            } catch (e) { return null; }
+        }
+
+        function updateSaveMetaUI() {
+            const lbl = document.getElementById('lastSavedLabel');
+            const badge = document.getElementById('defaultBadge');
+            const clearBtn = document.getElementById('clearDefaultBtn');
+            const ts = localStorage.getItem(LAST_SAVED_KEY);
+            if (lbl) lbl.textContent = ts ? `সর্বশেষ সেভ: ${ts}` : 'স্বয়ংক্রিয়ভাবে ব্রাউজারে সেভ হচ্ছে';
+            const hasDef = !!getUserDefault();
+            if (badge) badge.style.display = hasDef ? 'inline-block' : 'none';
+            if (clearBtn) clearBtn.style.display = hasDef ? 'inline-block' : 'none';
+        }
+
+        function renderSavedProjectsUI() {
+            const mount = document.getElementById('savedProjectsMount');
+            if (!mount) return;
+            const list = loadSavedProjects();
+            if (!list.length) {
+                mount.innerHTML = `<div style="font-size:0.74rem; color:var(--md-on-surface-variant);">কোনো সংরক্ষিত প্রজেক্ট নেই। নাম লিখে সংরক্ষণ করুন।</div>`;
+                return;
+            }
+            mount.innerHTML = list.map((p, idx) => `
+                <div class="proj-item">
+                    <div class="proj-meta" data-loadproj="${idx}" title="এই কাজটি লোড করুন">
+                        <strong>${esc(p.name)}</strong>
+                        <span>${esc(p.savedAt || '')} • ${formatNum((p.data && p.data.rooms ? p.data.rooms.length : 0), true)}টি কক্ষ</span>
+                    </div>
+                    <div class="cs-actions">
+                        <button type="button" class="cs-icon-btn" data-updproj="${idx}" title="বর্তমান কাজ দিয়ে আপডেট করুন">
+                            <span class="material-symbols-outlined" style="font-size:15px;">sync</span>
+                        </button>
+                        <button type="button" class="cs-icon-btn danger" data-delproj="${idx}" title="মুছুন">
+                            <span class="material-symbols-outlined" style="font-size:15px;">delete</span>
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+
+            mount.querySelectorAll('[data-loadproj]').forEach(el => {
+                el.addEventListener('click', () => {
+                    const p = list[+el.dataset.loadproj];
+                    if (p && p.data) {
+                        state = migrateState(JSON.parse(JSON.stringify(p.data)));
+                        saveState();
+                        renderSidebar();
+                        renderSheets();
+                        toast(`"${p.name}" লোড হয়েছে`);
+                    }
+                });
+            });
+            mount.querySelectorAll('[data-updproj]').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const idx = +btn.dataset.updproj;
+                    if (list[idx]) {
+                        list[idx].data = JSON.parse(JSON.stringify(state));
+                        list[idx].savedAt = new Date().toLocaleTimeString('bn-BD', { hour: '2-digit', minute: '2-digit' });
+                        persistSavedProjects(list);
+                        renderSavedProjectsUI();
+                        toast(`"${list[idx].name}" আপডেট হয়েছে`);
+                    }
+                });
+            });
+            mount.querySelectorAll('[data-delproj]').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const idx = +btn.dataset.delproj;
+                    const nm = list[idx] ? list[idx].name : '';
+                    list.splice(idx, 1);
+                    persistSavedProjects(list);
+                    renderSavedProjectsUI();
+                    toast(`"${nm}" মুছে ফেলা হয়েছে`);
+                });
+            });
+        }
+
+        function saveMyWorkExplicit() {
+            const stamp = new Date().toLocaleString('bn-BD', { hour: '2-digit', minute: '2-digit', day: '2-digit', month: 'short' });
+            localStorage.setItem(LAST_SAVED_KEY, stamp);
+            saveState(true);
+            updateSaveMetaUI();
+            toast(`আপনার কাজ সংরক্ষিত হয়েছে (${stamp})`);
+        }
+
+        function saveState(skipUndo = false) {
             try {
                 localStorage.setItem('seat_plan_responsive_md3_v3', JSON.stringify(state));
+                if (!skipUndo) pushUndoSnapshot();
             } catch (e) {}
         }
 
@@ -3813,6 +4410,14 @@
             return formatNum(s, useBn);
         }
 
+        function cascadeRoomLocations() {
+            for (let i = 1; i < state.rooms.length; i++) {
+                if (state.rooms[i].sameLocAsPrev) {
+                    state.rooms[i].location = state.rooms[i - 1].location || '';
+                }
+            }
+        }
+
         function formatRoomNoForList(title, shortMode) {
             if (!shortMode) return title || '';
             const stripped = String(title || '').replace(/^.*?কক্ষ\s*নং\s*[–—:-]*\s*/u, '').trim();
@@ -3879,12 +4484,65 @@
             };
         }
 
-        function renderRoomWisePageHTML(roomEntries, showGrandTotalRow, grandTotalNum) {
+        function getInstitutionSummaryAcrossRooms() {
+            const map = new Map();
+            state.rooms.forEach(room => {
+                const rw = getRoomWiseRows(room);
+                rw.rows.forEach(r => {
+                    if (!map.has(r.label)) map.set(r.label, { total: 0, rooms: new Set() });
+                    const entry = map.get(r.label);
+                    entry.total += r.countNum;
+                    entry.rooms.add(room.id || room.title);
+                });
+            });
+            return Array.from(map.entries()).map(([label, data]) => ({
+                label,
+                total: data.total,
+                roomCount: data.rooms.size
+            }));
+        }
+
+        function exportRoomWiseCSV() {
+            const rwCfg = state.roomWise || {};
+            const useBn = state.design.bnDigits;
+            const pad = (rwCfg.padCount != null) ? +rwCfg.padCount : 2;
+            const rows = [['কক্ষ নং', 'বিদ্যালয়ের নাম', 'রোল নম্বরসমূহ', 'সংখ্যা', 'মোট সংখ্যা', 'কক্ষের অবস্থান']];
+            state.rooms.forEach(room => {
+                const rw = getRoomWiseRows(room);
+                const rNo = formatRoomNoForList(room.title, rwCfg.shortRoomNo);
+                const loc = (room.location || '').replace(/\n/g, ' ').trim();
+                rw.rows.forEach((r, idx) => {
+                    rows.push([
+                        idx === 0 ? rNo : '',
+                        r.label,
+                        r.rollText.replace(/\s*=\s*$/, ''),
+                        padCountNum(r.countNum, pad, useBn),
+                        idx === 0 ? padCountNum(rw.totalNum, pad, useBn) : '',
+                        idx === 0 ? loc : ''
+                    ]);
+                });
+            });
+            const csvBody = '\uFEFF' + rows.map(r => r.map(v => `"${String(v || '').replace(/"/g, '""')}"`).join(',')).join('\r\n');
+            const blob = new Blob([csvBody], { type: 'text/csv;charset=utf-8;' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `RoomWise_SeatPlan_${new Date().toISOString().slice(0, 10)}.csv`;
+            a.click();
+            URL.revokeObjectURL(url);
+            toast('Excel/CSV ফাইল ডাউনলোড হয়েছে');
+        }
+
+        function renderRoomWisePageHTML(roomEntries, isLastPage, grandTotalNum, pageNum, totalPages) {
             const { inst, design, roomWise } = state;
             const useBn = design.bnDigits;
             const pad = (roomWise && roomWise.padCount != null) ? +roomWise.padCount : 2;
             const hasLogo = inst.showLogo && inst.logo;
             const lSize = inst.logoSize || 64;
+            const shadeMode = roomWise.shadeMode || (roomWise.altShade ? 'alt-row' : 'clean-white');
+            const showLoc = roomWise.showLocCol !== false;
+            const showTotal = roomWise.showTotalCol !== false;
+            const showRemark = !!roomWise.showRemarkCol;
 
             const leftLogoHTML = (hasLogo && inst.logoPos === 'left')
                 ? `<div class="header-logo-box"><img src="${inst.logo}" style="width:${lSize}px; height:${lSize}px;" alt="Logo"></div>`
@@ -3896,35 +4554,87 @@
                 ? `<div class="header-logo-box" style="width:${lSize}px; visibility:hidden;" aria-hidden="true"></div>`
                 : '';
 
+            const colCount = 3 + (showTotal ? 1 : 0) + (showLoc ? 1 : 0) + (showRemark ? 1 : 0);
+
             let rowCounter = 0;
-            const bodyRowsHTML = roomEntries.map(({ room, idx }) => {
+            let lastLocGroup = null;
+            const bodyRowsHTML = roomEntries.map(({ room, idx }, roomOrderIdx) => {
                 const rw = getRoomWiseRows(room);
                 const rList = rw.rows.length ? rw.rows : [{ label: '—', rollText: '—', countStr: padCountNum(0, pad, useBn) }];
                 const span = rList.length;
                 const roomNoDisp = formatRoomNoForList(room.title, roomWise.shortRoomNo);
-                const locDisp = (room.location || '').trim() || '—';
+                const locDisp = (room.location || '').trim() || 'নির্ধারিত নয়';
+                const locSingle = locDisp.replace(/\n/g, ' ').trim();
 
-                return rList.map((r, rPos) => {
-                    const altCls = (roomWise.altShade && rowCounter % 2 === 0) ? 'rw-alt-row' : '';
+                let groupDivider = '';
+                if (roomWise.groupByLoc && locSingle !== lastLocGroup) {
+                    groupDivider = `<tr class="rw-group-header"><td colspan="${colCount}">অবস্থান: ${esc(locSingle)}</td></tr>`;
+                    lastLocGroup = locSingle;
+                }
+
+                const rowsHtml = rList.map((r, rPos) => {
+                    let rowCls = '';
+                    if (shadeMode === 'alt-row' && rowCounter % 2 === 0) rowCls = 'rw-alt-row';
+                    else if (shadeMode === 'accent-tint' && rowCounter % 2 === 0) rowCls = 'rw-alt-accent';
+                    else if (shadeMode === 'alt-room' && roomOrderIdx % 2 === 1) rowCls = 'rw-room-band';
                     rowCounter++;
-                    return `<tr class="${altCls}">
+                    return `<tr class="${rowCls}">
                         ${rPos === 0 ? `<td class="rw-room-no" rowspan="${span}" contenteditable="true" data-ridx="${idx}" data-roomtitle="1">${esc(roomNoDisp)}</td>` : ''}
                         <td class="rw-shade" contenteditable="true" data-ridx="${idx}" data-sumk="label-${rPos}">${esc(r.label)}</td>
                         <td class="rw-roll rw-shade">${esc(r.rollText)}</td>
                         <td class="rw-cnt rw-shade">${esc(r.countStr)}</td>
-                        ${rPos === 0 ? `<td class="rw-total" rowspan="${span}">${esc(rw.totalStr)}</td>` : ''}
-                        ${rPos === 0 ? `<td class="rw-loc" rowspan="${span}" contenteditable="true" data-ridx="${idx}" data-roomloc="1">${nl2br(locDisp)}</td>` : ''}
+                        ${(showTotal && rPos === 0) ? `<td class="rw-total" rowspan="${span}">${esc(rw.totalStr)}</td>` : ''}
+                        ${(showLoc && rPos === 0) ? `<td class="rw-loc" rowspan="${span}" contenteditable="true" data-ridx="${idx}" data-roomloc="1">${nl2br(locDisp)}</td>` : ''}
+                        ${(showRemark && rPos === 0) ? `<td class="rw-remark" rowspan="${span}" contenteditable="true"></td>` : ''}
                     </tr>`;
                 }).join('');
+
+                return groupDivider + rowsHtml;
             }).join('');
 
-            const grandRowHTML = showGrandTotalRow ? `
+            const grandRowHTML = (isLastPage && roomWise.showGrandTotal) ? `
                 <tr class="rw-grand-row">
-                    <td colspan="4" style="text-align:right;">সর্বমোট পরীক্ষার্থী (${formatNum(state.rooms.length, useBn)}টি কক্ষ)</td>
-                    <td style="text-align:center;">${esc(padCountNum(grandTotalNum, pad, useBn))}</td>
-                    <td></td>
+                    <td colspan="${showTotal ? 4 : 3}" style="text-align:right;">সর্বমোট পরীক্ষার্থী (${formatNum(state.rooms.length, useBn)}টি কক্ষ)</td>
+                    ${showTotal ? `<td style="text-align:center;">${esc(padCountNum(grandTotalNum, pad, useBn))}</td>` : `<td style="text-align:center;">${esc(padCountNum(grandTotalNum, pad, useBn))}</td>`}
+                    ${showLoc ? '<td></td>' : ''}
+                    ${showRemark ? '<td></td>' : ''}
                 </tr>
             ` : '';
+
+            let schoolSumHTML = '';
+            if (isLastPage && roomWise.showSchoolSummary) {
+                const instRows = getInstitutionSummaryAcrossRooms();
+                if (instRows.length) {
+                    schoolSumHTML = `
+                        <div class="rw-school-sum-box">
+                            <div class="rw-school-sum-title">
+                                <span>প্রতিষ্ঠানভিত্তিক মোট পরীক্ষার্থী সারাংশ</span>
+                                <span>মোট প্রতিষ্ঠান: ${formatNum(instRows.length, useBn)}টি</span>
+                            </div>
+                            <table class="rw-school-sum-table">
+                                <thead>
+                                    <tr>
+                                        <th style="width:40px; text-align:center;">ক্র.</th>
+                                        <th style="text-align:left;">বিদ্যালয়ের নাম</th>
+                                        <th style="width:90px; text-align:center;">কক্ষ সংখ্যা</th>
+                                        <th style="width:110px; text-align:center;">মোট পরীক্ষার্থী</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    ${instRows.map((it, i) => `
+                                        <tr>
+                                            <td style="text-align:center; font-weight:600;">${formatNum(i + 1, useBn)}</td>
+                                            <td style="font-weight:600;">${esc(it.label)}</td>
+                                            <td style="text-align:center;">${formatNum(it.roomCount, useBn)}টি</td>
+                                            <td style="text-align:center; font-weight:700;">${esc(padCountNum(it.total, pad, useBn))} জন</td>
+                                        </tr>
+                                    `).join('')}
+                                </tbody>
+                            </table>
+                        </div>
+                    `;
+                }
+            }
 
             const sigBlock = `
                 <div class="sig-block">
@@ -3940,6 +4650,10 @@
                     <div class="sig-name" contenteditable="true" data-inst="invigSigTitle">${esc(inst.invigSigTitle || 'কক্ষ পরিদর্শকের স্বাক্ষর')}</div>
                 </div>
             ` : '';
+
+            const pageNumHTML = (roomWise.showPageNum && totalPages > 1)
+                ? `<div class="rw-page-num">পৃষ্ঠা ${formatNum(pageNum, useBn)} / ${formatNum(totalPages, useBn)}</div>`
+                : '';
 
             return `
                 <div>
@@ -3966,11 +4680,12 @@
                         <thead>
                             <tr>
                                 <th style="width:9%;">কক্ষ<br>নং</th>
-                                <th style="width:31%;">বিদ্যালয়ের নাম</th>
+                                <th>বিদ্যালয়ের নাম</th>
                                 <th style="width:27%;">রোল নম্বরসমূহ</th>
                                 <th style="width:8%;">সংখ্যা</th>
-                                <th style="width:9%;">মোট<br>সংখ্যা</th>
-                                <th style="width:16%;">কক্ষের<br>অবস্থান</th>
+                                ${showTotal ? '<th style="width:9%;">মোট<br>সংখ্যা</th>' : ''}
+                                ${showLoc ? '<th style="width:15%;">কক্ষের<br>অবস্থান</th>' : ''}
+                                ${showRemark ? '<th style="width:12%;">মন্তব্য /<br>স্বাক্ষর</th>' : ''}
                             </tr>
                         </thead>
                         <tbody>
@@ -3978,11 +4693,13 @@
                             ${grandRowHTML}
                         </tbody>
                     </table>
+                    ${schoolSumHTML}
                     ${renderCustomTextsAt('table-bottom')}
                 </div>
                 <div class="sheet-footer">
                     <div class="sig-row ${inst.showInvigSig ? 'dual-sig' : ''}">${invigSigBlock}${sigBlock}</div>
                     ${renderCustomTextsAt('footer-bottom')}
+                    ${pageNumHTML}
                 </div>
             `;
         }
@@ -4001,6 +4718,13 @@
                 const styleVars = buildStyleVars(1);
                 const perPage = parseInt(state.roomWise.perPage, 10) || 0;
                 const indexed = state.rooms.map((room, idx) => ({ room, idx }));
+                if (state.roomWise.groupByLoc) {
+                    indexed.sort((a, b) => {
+                        const la = (a.room.location || '').replace(/\n/g, ' ').trim();
+                        const lb = (b.room.location || '').replace(/\n/g, ' ').trim();
+                        return la.localeCompare(lb, 'bn');
+                    });
+                }
                 const chunks = [];
                 if (perPage > 0) {
                     for (let i = 0; i < indexed.length; i += perPage) {
@@ -4011,15 +4735,16 @@
                 }
                 let grandTotal = 0;
                 state.rooms.forEach(r => grandTotal += getRoomWiseRows(r).totalNum);
+                const totalPages = chunks.length;
 
                 stack.innerHTML = chunks.map((chunk, pIdx) => {
-                    const isLast = pIdx === chunks.length - 1;
+                    const isLast = pIdx === totalPages - 1;
                     return `
                         <div class="sheet-scale-shell">
                             <div class="paper-sheet one-room-page ${design.pageFrame}" style="${styleVars}">
                                 ${wmHTML}
                                 <div class="sheet-inner">
-                                    ${renderRoomWisePageHTML(chunk, isLast && !!state.roomWise.showGrandTotal, grandTotal)}
+                                    ${renderRoomWisePageHTML(chunk, isLast, grandTotal, pIdx + 1, totalPages)}
                                 </div>
                             </div>
                         </div>
@@ -4219,7 +4944,7 @@
                 <div class="custom-txt-card">
                     <div class="col-card-top">
                         <span>লেখা #${formatNum(idx + 1, true)}</span>
-                        <button type="button" class="md-btn md-btn-danger md-btn-sm" data-delct="${idx}" style="min-height:28px; padding:0 10px;">মুছুন</button>
+                        <button type="button" class="md-btn md-btn-danger md-btn-sm" data-delct="${idx}" style="min-height:28px; padding:0 10px;"><span class="material-symbols-outlined" style="font-size:15px;">delete</span>মুছুন</button>
                     </div>
                     <div class="m-field">
                         <textarea rows="2" data-cttext="${idx}" placeholder="আপনার লেখা লিখুন...">${esc(item.text)}</textarea>
@@ -4293,6 +5018,76 @@
             });
         }
 
+
+
+        function renderAllRoomsLocUI() {
+            const mount = document.getElementById('allRoomsLocMount');
+            if (!mount) return;
+            mount.innerHTML = state.rooms.map((r, i) => {
+                const prevLoc = i > 0 ? (state.rooms[i - 1].location || '').replace(/\n/g, ' ').trim() : '';
+                const curLoc = (r.location || '').replace(/\n/g, ' ');
+                return `
+                    <div class="all-loc-row">
+                        <div class="all-loc-head">
+                            <span>${esc(r.title || `কক্ষ ${formatNum(i + 1, true)}`)}</span>
+                            ${i > 0 ? `
+                                <label class="loc-same-chk-row" style="margin-top:0;">
+                                    <input type="checkbox" data-locsame="${i}" ${r.sameLocAsPrev ? 'checked' : ''}>
+                                    <span>পূর্বের স্থান</span>
+                                </label>
+                            ` : '<span style="font-size:0.7rem; color:var(--md-on-surface-variant); font-weight:600;">প্রথম কক্ষ</span>'}
+                        </div>
+                        <input type="text" data-locinp="${i}" value="${esc(curLoc)}" placeholder="${prevLoc ? `যেমন: ${esc(prevLoc)}` : 'যেমন: একাডেমিক ভবন নিচতলা'}" style="min-height:34px; padding:5px 9px; font-size:0.84rem;">
+                    </div>
+                `;
+            }).join('');
+
+            mount.querySelectorAll('[data-locinp]').forEach(inp => {
+                inp.addEventListener('input', (e) => {
+                    const idx = +e.target.dataset.locinp;
+                    state.rooms[idx].location = e.target.value;
+                    state.rooms[idx].sameLocAsPrev = false;
+                    const chk = mount.querySelector(`[data-locsame="${idx}"]`);
+                    if (chk) chk.checked = false;
+                    cascadeRoomLocations();
+                    // Sync active room editor input if open
+                    if (idx === state.activeRoom) {
+                        const rInp = document.getElementById('roomLocationInp');
+                        if (rInp) rInp.value = e.target.value;
+                        const rChk = document.getElementById('sameLocPrevChk');
+                        if (rChk) rChk.checked = false;
+                    }
+                    // Update cascaded following inputs in place without losing focus
+                    for (let j = idx + 1; j < state.rooms.length; j++) {
+                        if (state.rooms[j].sameLocAsPrev) {
+                            const jInp = mount.querySelector(`[data-locinp="${j}"]`);
+                            if (jInp) jInp.value = (state.rooms[j].location || '').replace(/\n/g, ' ');
+                            if (j === state.activeRoom) {
+                                const rInp = document.getElementById('roomLocationInp');
+                                if (rInp) rInp.value = (state.rooms[j].location || '').replace(/\n/g, ' ');
+                            }
+                        }
+                    }
+                    saveState();
+                    renderSheets();
+                });
+            });
+
+            mount.querySelectorAll('[data-locsame]').forEach(chk => {
+                chk.addEventListener('change', (e) => {
+                    const idx = +e.target.dataset.locsame;
+                    state.rooms[idx].sameLocAsPrev = e.target.checked;
+                    if (e.target.checked && idx > 0) {
+                        state.rooms[idx].location = state.rooms[idx - 1].location || '';
+                        cascadeRoomLocations();
+                    }
+                    saveState();
+                    renderSidebar();
+                    renderSheets();
+                    if (e.target.checked) toast('পূর্বের কক্ষের অবস্থান বসানো হয়েছে');
+                });
+            });
+        }
 
         function renderCustomStylesUI() {
             const mount = document.getElementById('customStylesListMount');
@@ -4395,7 +5190,13 @@
             document.getElementById('rwSubtitleInp').value = state.roomWise.subtitle || 'কক্ষ ভিত্তিক আসন বিন্যাস:';
             document.getElementById('rwPerPageSel').value = String(state.roomWise.perPage != null ? state.roomWise.perPage : 6);
             document.getElementById('rwRollPadSel').value = String(state.roomWise.padCount != null ? state.roomWise.padCount : 2);
-            document.getElementById('rwAltShadeChk').checked = !!state.roomWise.altShade;
+            document.getElementById('rwShadeModeSel').value = state.roomWise.shadeMode || (state.roomWise.altShade ? 'alt-row' : 'clean-white');
+            document.getElementById('rwShowLocColChk').checked = state.roomWise.showLocCol !== false;
+            document.getElementById('rwShowTotalColChk').checked = state.roomWise.showTotalCol !== false;
+            document.getElementById('rwShowRemarkColChk').checked = !!state.roomWise.showRemarkCol;
+            document.getElementById('rwGroupByLocChk').checked = !!state.roomWise.groupByLoc;
+            document.getElementById('rwShowSchoolSumChk').checked = state.roomWise.showSchoolSummary !== false;
+            document.getElementById('rwShowPageNumChk').checked = state.roomWise.showPageNum !== false;
             document.getElementById('rwShortRoomNoChk').checked = !!state.roomWise.shortRoomNo;
             document.getElementById('rwShowGrandTotalChk').checked = !!state.roomWise.showGrandTotal;
             document.getElementById('topOneRoomToggle').checked = !!state.oneRoomPerPage;
@@ -4407,6 +5208,8 @@
             chipsMount.innerHTML = state.rooms.map((r, i) => `
                 <button type="button" class="m-chip ${i === state.activeRoom ? 'active' : ''}" data-r="${i}">${esc(r.title || `কক্ষ ${i + 1}`)}</button>
             `).join('');
+
+            renderAllRoomsLocUI();
 
             chipsMount.querySelectorAll('.m-chip').forEach(btn => {
                 btn.addEventListener('click', () => {
@@ -4465,9 +5268,9 @@
                     return `
                         <div class="m-card">
                             <div class="m-card-head">
-                                <span>টেবিল / কলাম গ্রুপ ${formatNum(bIdx + 1, true)}</span>
+                                <span class="head-title-ico"><span class="material-symbols-outlined">table_chart</span>টেবিল / কলাম গ্রুপ ${formatNum(bIdx + 1, true)}</span>
                                 <div style="display:flex; align-items:center; gap:6px;">
-                                    <button type="button" class="md-btn md-btn-tonal md-btn-sm" data-addgrp="${bIdx}" style="min-height:30px; padding:0 9px; font-size:0.76rem;">+ গ্রুপ</button>
+                                    <button type="button" class="md-btn md-btn-tonal md-btn-sm" data-addgrp="${bIdx}" style="min-height:30px; padding:0 9px; font-size:0.76rem;"><span class="material-symbols-outlined" style="font-size:15px;">group_add</span>গ্রুপ</button>
                                     <span style="font-size:0.78rem; color:var(--md-on-surface-variant);">বেঞ্চ:</span>
                                     <input type="number" min="1" max="25" value="${blk.rows}" data-rows="${bIdx}" style="width:56px; min-height:30px; padding:4px 6px; font-size:0.84rem;">
                                 </div>
@@ -4480,10 +5283,13 @@
                 editorMount.innerHTML = `
                     <div class="m-card">
                         <div class="m-card-head">
-                            <span>কক্ষ সেটিংস</span>
+                            <span class="head-title-ico">
+                                <span class="material-symbols-outlined">settings</span>
+                                <span>কক্ষ সেটিংস</span>
+                            </span>
                             <div style="display:flex; gap:6px;">
-                                ${ovCount > 0 ? `<button type="button" class="md-btn md-btn-outlined md-btn-sm" id="clearOvBtn">এডিট রিসেট</button>` : ''}
-                                ${state.rooms.length > 1 ? `<button type="button" class="md-btn md-btn-danger md-btn-sm" id="delRoomBtn">মুছুন</button>` : ''}
+                                ${ovCount > 0 ? `<button type="button" class="md-btn md-btn-outlined md-btn-sm" id="clearOvBtn"><span class="material-symbols-outlined" style="font-size:16px;">restart_alt</span>এডিট রিসেট</button>` : ''}
+                                ${state.rooms.length > 1 ? `<button type="button" class="md-btn md-btn-danger md-btn-sm" id="delRoomBtn"><span class="material-symbols-outlined" style="font-size:16px;">delete</span>মুছুন</button>` : ''}
                             </div>
                         </div>
                         <div class="row-3 m-field">
@@ -4512,8 +5318,14 @@
                             </div>
                         </div>
                         <div class="m-field">
-                            <label class="m-label">কক্ষের অবস্থান (তালিকার জন্য)</label>
+                            <label class="m-label">কক্ষের অবস্থান (ভবন ও তলা)</label>
                             <input type="text" id="roomLocationInp" value="${esc((room.location || '').replace(/\n/g, ' '))}" placeholder="যেমন: একাডেমিক ভবন নিচতলা">
+                            ${state.activeRoom > 0 ? `
+                                <label class="loc-same-chk-row">
+                                    <input type="checkbox" id="sameLocPrevChk" ${room.sameLocAsPrev ? 'checked' : ''}>
+                                    <span>পূর্বের কক্ষের অবস্থান বসাও${(state.rooms[state.activeRoom - 1].location || '').trim() ? ` (${esc((state.rooms[state.activeRoom - 1].location || '').replace(/\n/g, ' ').trim())})` : ''}</span>
+                                </label>
+                            ` : ''}
                         </div>
                         <div class="m-field">
                             <label class="m-label">
@@ -4521,9 +5333,9 @@
                                 <button type="button" id="applyPatAllBtn" style="border:none; background:none; color:var(--md-primary); font-family:var(--ui-font); font-size:0.74rem; font-weight:700; cursor:pointer;">সব কক্ষে প্রয়োগ</button>
                             </label>
                             <div class="seg-group">
-                                <button type="button" class="seg-btn ${room.pattern === 'column' ? 'active' : ''}" data-pat="column">কলাম অনুযায়ী</button>
-                                <button type="button" class="seg-btn ${room.pattern === 'zigzag' ? 'active' : ''}" data-pat="zigzag">Zigzag পদ্ধতি</button>
-                                <button type="button" class="seg-btn ${room.pattern === 'bench' ? 'active' : ''}" data-pat="bench">বেঞ্চ অনুযায়ী</button>
+                                <button type="button" class="seg-btn ${room.pattern === 'column' ? 'active' : ''}" data-pat="column"><span class="material-symbols-outlined" style="font-size:15px; margin-right:3px;">view_column</span>কলাম অনুযায়ী</button>
+                                <button type="button" class="seg-btn ${room.pattern === 'zigzag' ? 'active' : ''}" data-pat="zigzag"><span class="material-symbols-outlined" style="font-size:15px; margin-right:3px;">swap_horiz</span>Zigzag পদ্ধতি</button>
+                                <button type="button" class="seg-btn ${room.pattern === 'bench' ? 'active' : ''}" data-pat="bench"><span class="material-symbols-outlined" style="font-size:15px; margin-right:3px;">view_stream</span>বেঞ্চ অনুযায়ী</button>
                             </div>
                         </div>
                     </div>
@@ -4532,9 +5344,29 @@
 
                 document.getElementById('roomLocationInp').addEventListener('input', (e) => {
                     room.location = e.target.value;
+                    room.sameLocAsPrev = false;
+                    const chk = document.getElementById('sameLocPrevChk');
+                    if (chk) chk.checked = false;
+                    cascadeRoomLocations();
                     saveState();
+                    renderAllRoomsLocUI();
                     renderSheets();
                 });
+
+                const sameLocChk = document.getElementById('sameLocPrevChk');
+                if (sameLocChk) {
+                    sameLocChk.addEventListener('change', (e) => {
+                        room.sameLocAsPrev = e.target.checked;
+                        if (e.target.checked && state.activeRoom > 0) {
+                            room.location = state.rooms[state.activeRoom - 1].location || '';
+                            cascadeRoomLocations();
+                        }
+                        saveState();
+                        renderSidebar();
+                        renderSheets();
+                        if (e.target.checked) toast('পূর্বের কক্ষের অবস্থান বসানো হয়েছে');
+                    });
+                }
 
                 document.getElementById('roomTitleInp').addEventListener('input', (e) => {
                     room.title = e.target.value;
@@ -4790,6 +5622,8 @@
             document.getElementById('tableGapVal').textContent = design.tableGap || 12;
             renderFontSlidersUI();
             updateGlobalStatsUI();
+            updateSaveMetaUI();
+            renderSavedProjectsUI();
         }
 
         /* =====================================================================
@@ -4820,16 +5654,13 @@
                 });
             });
 
-            // Theme Toggle
-            const setTheme = (t) => {
-                document.documentElement.setAttribute('data-theme', t);
-                document.getElementById('themeIcon').textContent = t === 'dark' ? 'light_mode' : 'dark_mode';
-            };
-            setTheme(state.theme || 'light');
+            // Theme Picker & Top-Bar Cycler
+            renderUIThemes();
+            applyUITheme(state.theme || 'light', false);
             document.getElementById('themeBtn').addEventListener('click', () => {
-                state.theme = state.theme === 'dark' ? 'light' : 'dark';
-                setTheme(state.theme);
-                saveState();
+                const idx = UI_THEMES.findIndex(t => t.id === state.theme);
+                const next = UI_THEMES[(idx + 1) % UI_THEMES.length];
+                applyUITheme(next.id, true);
             });
 
             // View Mode Switcher (Seat Plan vs Room-Wise Summary)
@@ -4859,8 +5690,40 @@
                 saveState();
                 renderSheets();
             });
-            document.getElementById('rwAltShadeChk').addEventListener('change', (e) => {
-                state.roomWise.altShade = e.target.checked;
+            document.getElementById('exportRwCsvBtn').addEventListener('click', () => exportRoomWiseCSV());
+            document.getElementById('rwShadeModeSel').addEventListener('change', (e) => {
+                state.roomWise.shadeMode = e.target.value;
+                state.roomWise.altShade = e.target.value === 'alt-row';
+                saveState();
+                renderSheets();
+            });
+            document.getElementById('rwShowLocColChk').addEventListener('change', (e) => {
+                state.roomWise.showLocCol = e.target.checked;
+                saveState();
+                renderSheets();
+            });
+            document.getElementById('rwShowTotalColChk').addEventListener('change', (e) => {
+                state.roomWise.showTotalCol = e.target.checked;
+                saveState();
+                renderSheets();
+            });
+            document.getElementById('rwShowRemarkColChk').addEventListener('change', (e) => {
+                state.roomWise.showRemarkCol = e.target.checked;
+                saveState();
+                renderSheets();
+            });
+            document.getElementById('rwGroupByLocChk').addEventListener('change', (e) => {
+                state.roomWise.groupByLoc = e.target.checked;
+                saveState();
+                renderSheets();
+            });
+            document.getElementById('rwShowSchoolSumChk').addEventListener('change', (e) => {
+                state.roomWise.showSchoolSummary = e.target.checked;
+                saveState();
+                renderSheets();
+            });
+            document.getElementById('rwShowPageNumChk').addEventListener('change', (e) => {
+                state.roomWise.showPageNum = e.target.checked;
                 saveState();
                 renderSheets();
             });
@@ -4875,7 +5738,7 @@
                 renderSheets();
             });
 
-            // "রুম = ১ পেজ" Toggle Sync
+            // "প্রতি পেজে ১টি রুম" Toggle Sync
             const handleOneRoomToggle = (checked) => {
                 state.oneRoomPerPage = checked;
                 document.getElementById('topOneRoomToggle').checked = checked;
@@ -5297,12 +6160,61 @@
                 r.readAsText(f);
             });
 
+            document.getElementById('undoBtn').addEventListener('click', () => performUndo());
+            document.getElementById('topSaveWorkBtn').addEventListener('click', () => saveMyWorkExplicit());
+            document.getElementById('saveWorkBtn').addEventListener('click', () => saveMyWorkExplicit());
+
+            document.getElementById('setDefaultBtn').addEventListener('click', () => {
+                try {
+                    localStorage.setItem(USER_DEFAULT_KEY, JSON.stringify(state));
+                    updateSaveMetaUI();
+                    toast('বর্তমান সেটিংস আপনার ডিফল্ট হিসেবে সেট হয়েছে');
+                } catch (e) {
+                    toast('ডিফল্ট সেভ করা যায়নি');
+                }
+            });
+
+            document.getElementById('clearDefaultBtn').addEventListener('click', () => {
+                localStorage.removeItem(USER_DEFAULT_KEY);
+                updateSaveMetaUI();
+                toast('ব্যক্তিগত ডিফল্ট মুছে ফেলা হয়েছে');
+            });
+
+            document.getElementById('saveNamedProjBtn').addEventListener('click', () => {
+                const inp = document.getElementById('projectNameInp');
+                const list = loadSavedProjects();
+                const name = inp.value.trim() || `${state.inst.name || 'প্রজেক্ট'} (${formatNum(list.length + 1, true)})`;
+                const stamp = new Date().toLocaleTimeString('bn-BD', { hour: '2-digit', minute: '2-digit' });
+                list.unshift({ id: 'p-' + Date.now(), name, savedAt: stamp, data: JSON.parse(JSON.stringify(state)) });
+                persistSavedProjects(list);
+                inp.value = '';
+                renderSavedProjectsUI();
+                toast(`"${name}" সংরক্ষিত হয়েছে`);
+            });
+
             document.getElementById('resetDemoBtn').addEventListener('click', () => {
-                state = getDefaultState();
+                const userDef = getUserDefault();
+                if (userDef && userDef.rooms && userDef.inst) {
+                    state = migrateState(JSON.parse(JSON.stringify(userDef)));
+                    toast('আপনার সংরক্ষিত ডিফল্টে রিসেট হয়েছে');
+                } else {
+                    state = getDefaultState();
+                    toast('মূল ডিফল্ট সেটিংসে রিসেট হয়েছে');
+                }
                 saveState();
                 renderSidebar();
                 renderSheets();
-                toast('ডিফল্ট সেটিংসে রিসেট হয়েছে');
+            });
+
+            // Keyboard Shortcuts: Ctrl+S (Save Work), Ctrl+Z (Undo)
+            window.addEventListener('keydown', (e) => {
+                if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 's') {
+                    e.preventDefault();
+                    saveMyWorkExplicit();
+                } else if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z' && !['INPUT', 'TEXTAREA'].includes(document.activeElement.tagName) && !document.activeElement.isContentEditable) {
+                    e.preventDefault();
+                    performUndo();
+                }
             });
 
             // ResizeObserver for Responsive Auto-Fit Paper Scaling
@@ -5316,6 +6228,7 @@
 
         window.addEventListener('DOMContentLoaded', () => {
             initEvents();
+            pushUndoSnapshot();
             renderSidebar();
             renderSheets();
         });
