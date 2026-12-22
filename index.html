@@ -405,6 +405,262 @@
             border: 1px solid var(--md-outline-variant);
         }
 
+
+        /* BUNDLE LABEL MODE (খাতার বান্ডিল / খামের লেবেল) */
+        .bundle-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 8px; }
+        .bundle-card {
+            border: 2px solid var(--accent-ink, #0f172a); border-radius: 10px; padding: 12px 14px;
+            background: #fff; break-inside: avoid; page-break-inside: avoid;
+            display: flex; flex-direction: column; justify-content: space-between; gap: 8px;
+        }
+        .bundle-head {
+            border-bottom: 1.5px solid var(--accent-ink, #0f172a); padding-bottom: 6px; text-align: center;
+        }
+        .bundle-room-badge {
+            display: inline-block; background: var(--accent-ink, #0f172a); color: #fff;
+            padding: 2px 14px; border-radius: 999px; font-weight: 800; font-size: 14px; margin-top: 4px;
+            -webkit-print-color-adjust: exact; print-color-adjust: exact;
+        }
+        .bundle-stats {
+            display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; text-align: center;
+        }
+        .bundle-stat {
+            border: 1px solid var(--accent-border, #cbd5e1); border-radius: 6px; padding: 4px 6px;
+            background: var(--accent-soft, #f8fafc);
+            -webkit-print-color-adjust: exact; print-color-adjust: exact;
+        }
+        .bundle-stat span { display: block; font-size: 10px; font-weight: 600; color: #475569; }
+        .bundle-stat strong { font-size: 15px; font-weight: 800; color: var(--accent-ink, #0f172a); }
+        .bundle-sign-row {
+            display: flex; justify-content: space-between; gap: 10px; font-size: 11px;
+            padding-top: 22px; margin-top: 4px; border-top: 1px dashed var(--accent-border, #94a3b8);
+        }
+
+        /* BLACKBOARD / TEACHER TABLE BANNER */
+        .room-board-bar {
+            width: 70%; margin: 4px auto 10px; padding: 4px 14px;
+            border: 1.5px solid var(--accent-ink, #0f172a); border-radius: 6px;
+            background: var(--accent-soft, #f1f5f9); color: var(--accent-ink, #0f172a);
+            text-align: center; font-size: calc(var(--fs-summary) * var(--doc-scale) * 0.92);
+            font-weight: 700; letter-spacing: 0.3px;
+            -webkit-print-color-adjust: exact; print-color-adjust: exact;
+        }
+
+        /* BENCH NUMBER CELL */
+        .bench-num-th, .bench-num-td {
+            width: 34px !important; font-size: calc(var(--fs-cell) * var(--doc-scale) * 0.72) !important;
+            color: #475569 !important; background: var(--accent-soft, #f8fafc) !important;
+            font-weight: 700 !important; white-space: nowrap;
+            -webkit-print-color-adjust: exact; print-color-adjust: exact;
+        }
+
+        /* TABLES FLEX AREA (Horizontal & Vertical Alignment Support) */
+        .sheet-main-body {
+            flex: 1 1 auto; display: flex; flex-direction: column;
+        }
+        .tables-flex-wrap {
+            flex: 1 1 auto; display: flex; flex-direction: column;
+            justify-content: var(--tables-valign, flex-start);
+        }
+        .tables-flex {
+            justify-content: var(--tables-halign, space-between) !important;
+        }
+        .tables-flex.h-space-between {
+            justify-content: space-between !important;
+        }
+        .tables-flex.h-space-between .table-col {
+            flex: 1 1 0%; min-width: 0;
+        }
+        .tables-flex.h-center,
+        .tables-flex.h-flex-start,
+        .tables-flex.h-flex-end {
+            flex-wrap: wrap;
+        }
+        .tables-flex.h-center { justify-content: center !important; }
+        .tables-flex.h-flex-start { justify-content: flex-start !important; }
+        .tables-flex.h-flex-end { justify-content: flex-end !important; }
+        .tables-flex.h-center .table-col,
+        .tables-flex.h-flex-start .table-col,
+        .tables-flex.h-flex-end .table-col {
+            flex: 0 1 auto !important;
+            width: auto !important;
+            min-width: 0 !important;
+            max-width: 100%;
+        }
+        .tables-flex.h-center .seat-table,
+        .tables-flex.h-flex-start .seat-table,
+        .tables-flex.h-flex-end .seat-table {
+            width: auto !important;
+            table-layout: auto !important;
+        }
+        .tables-flex.h-center .seat-table th,
+        .tables-flex.h-center .seat-table td,
+        .tables-flex.h-flex-start .seat-table th,
+        .tables-flex.h-flex-start .seat-table td,
+        .tables-flex.h-flex-end .seat-table th,
+        .tables-flex.h-flex-end .seat-table td {
+            padding-left: 10px;
+            padding-right: 10px;
+            min-width: 54px;
+            white-space: nowrap;
+        }
+
+        /* ROOM RANGE INLINE BAR (in কক্ষ নির্বাচন) */
+        .room-range-bar {
+            display: flex; align-items: center; gap: 6px; margin-top: 9px;
+            padding-top: 8px; border-top: 1px dashed var(--md-outline-variant);
+            flex-wrap: wrap;
+        }
+        .room-range-bar .rr-lbl {
+            font-size: 0.75rem; font-weight: 700; color: var(--md-on-surface-variant); white-space: nowrap;
+        }
+        .room-range-bar input[type="number"],
+        .room-range-bar input[type="text"] {
+            width: 68px !important; min-height: 30px !important; padding: 3px 6px !important;
+            font-size: 0.8rem !important; text-align: center;
+        }
+
+        /* ABSENT / PRESENT ATTENDANCE CHIPS */
+        .att-chip-grid { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+        .att-roll-chip {
+            padding: 5px 10px; border-radius: 999px; font-family: var(--ui-font);
+            font-size: 0.8rem; font-weight: 700; cursor: pointer;
+            border: 1.5px solid #86efac; background: #f0fdf4; color: #166534;
+            transition: all 0.14s ease;
+        }
+        .att-roll-chip.absent {
+            border-color: #f87171; background: #fef2f2; color: #991b1b; text-decoration: line-through;
+        }
+        [data-theme="dark"] .att-roll-chip {
+            background: rgba(22, 163, 74, 0.16); color: #bbf7d0; border-color: rgba(74, 222, 128, 0.45);
+        }
+        [data-theme="dark"] .att-roll-chip.absent {
+            background: rgba(220, 38, 38, 0.18); color: #fecaca; border-color: rgba(248, 113, 113, 0.5);
+        }
+
+        /* FLOATING INLINE-EDIT MINI TOOLBAR */
+        .inline-mini-toolbar {
+            position: fixed; z-index: 1150; display: none; align-items: center; gap: 4px;
+            background: #0f172a; color: #fff; border-radius: 999px; padding: 4px 8px;
+            box-shadow: 0 10px 26px rgba(0, 0, 0, 0.35); border: 1px solid rgba(255,255,255,0.16);
+        }
+        .inline-mini-toolbar.open { display: inline-flex; }
+        .imt-btn {
+            min-width: 26px; height: 26px; padding: 0 6px; border: none; border-radius: 6px;
+            background: transparent; color: #f8fafc; font-family: var(--ui-font);
+            font-size: 0.78rem; font-weight: 700; cursor: pointer;
+            display: inline-flex; align-items: center; justify-content: center;
+        }
+        .imt-btn:hover { background: rgba(255, 255, 255, 0.18); }
+        .imt-color {
+            width: 20px; height: 20px; border: 1px solid #fff; border-radius: 50%;
+            padding: 0; background: transparent; cursor: pointer;
+        }
+        @media print { .inline-mini-toolbar { display: none !important; } }
+
+        body[data-view-mode="bundle-label"] [data-mode-only]:not([data-mode-only~="bundle-label"]) {
+            display: none !important;
+        }
+        .sticker-name, .att-stu-name { font-size: 9.5px; font-weight: 600; color: #334155; }
+
+
+        /* FULL DIY PDF FLEXIBILITY OVERRIDES (Works across ALL themes & 7 modes) */
+        .paper-sheet.pro-active {
+            background-color: var(--pro-page-bg, #ffffff) !important;
+            color: var(--pro-text-color, #000000) !important;
+            line-height: var(--pro-line-h, 1.35) !important;
+            letter-spacing: var(--pro-letter-sp, 0px) !important;
+        }
+        .paper-sheet.pro-active .sheet-header {
+            margin-bottom: var(--pro-head-gap, 12px) !important;
+        }
+        .paper-sheet.pro-active .sheet-footer {
+            margin-top: var(--pro-foot-gap, 8px) !important;
+        }
+        .paper-sheet.pro-active .seat-table,
+        .paper-sheet.pro-active .rw-table,
+        .paper-sheet.pro-active .att-table,
+        .paper-sheet.pro-active .sum-grid-table,
+        .paper-sheet.pro-active .notice-card,
+        .paper-sheet.pro-active .bundle-card,
+        .paper-sheet.pro-active .sticker-card {
+            border-width: var(--pro-bw, 1px) !important;
+            border-style: var(--pro-bs, solid) !important;
+            border-radius: var(--pro-radius, 0px) !important;
+        }
+        .paper-sheet.pro-active .seat-table th,
+        .paper-sheet.pro-active .seat-table td,
+        .paper-sheet.pro-active .rw-table th,
+        .paper-sheet.pro-active .rw-table td,
+        .paper-sheet.pro-active .att-table th,
+        .paper-sheet.pro-active .att-table td,
+        .paper-sheet.pro-active .sum-grid-table th,
+        .paper-sheet.pro-active .sum-grid-table td {
+            padding: var(--pro-cell-py, 4px) var(--pro-cell-px, 4px) !important;
+            border-width: var(--pro-bw, 1px) !important;
+            border-style: var(--pro-bs, solid) !important;
+            line-height: var(--pro-line-h, 1.25) !important;
+            letter-spacing: var(--pro-letter-sp, 0px) !important;
+        }
+        .paper-sheet.pro-active.pro-has-border-col .seat-table,
+        .paper-sheet.pro-active.pro-has-border-col .seat-table th,
+        .paper-sheet.pro-active.pro-has-border-col .seat-table td,
+        .paper-sheet.pro-active.pro-has-border-col .rw-table,
+        .paper-sheet.pro-active.pro-has-border-col .rw-table th,
+        .paper-sheet.pro-active.pro-has-border-col .rw-table td,
+        .paper-sheet.pro-active.pro-has-border-col .att-table,
+        .paper-sheet.pro-active.pro-has-border-col .att-table th,
+        .paper-sheet.pro-active.pro-has-border-col .att-table td,
+        .paper-sheet.pro-active.pro-has-border-col .sum-grid-table,
+        .paper-sheet.pro-active.pro-has-border-col .sum-grid-table th,
+        .paper-sheet.pro-active.pro-has-border-col .sum-grid-table td,
+        .paper-sheet.pro-active.pro-has-border-col .notice-card,
+        .paper-sheet.pro-active.pro-has-border-col .bundle-card,
+        .paper-sheet.pro-active.pro-has-border-col .sticker-card {
+            border-color: var(--pro-border-col) !important;
+        }
+        .paper-sheet.pro-active.pro-has-th-bg .seat-table th,
+        .paper-sheet.pro-active.pro-has-th-bg .rw-table th,
+        .paper-sheet.pro-active.pro-has-th-bg .att-table th,
+        .paper-sheet.pro-active.pro-has-th-bg .sum-grid-table th,
+        .paper-sheet.pro-active.pro-has-th-bg .notice-card-head {
+            background-color: var(--pro-th-bg) !important;
+            -webkit-print-color-adjust: exact; print-color-adjust: exact;
+        }
+        .paper-sheet.pro-active.pro-has-th-text .seat-table th,
+        .paper-sheet.pro-active.pro-has-th-text .rw-table th,
+        .paper-sheet.pro-active.pro-has-th-text .att-table th,
+        .paper-sheet.pro-active.pro-has-th-text .sum-grid-table th,
+        .paper-sheet.pro-active.pro-has-th-text .notice-card-head {
+            color: var(--pro-th-text) !important;
+        }
+        .paper-sheet.pro-active.pro-has-shade .zigzag-fill,
+        .paper-sheet.pro-active.pro-has-shade .zebra-fill,
+        .paper-sheet.pro-active.pro-has-shade .rw-alt-row td.rw-shade,
+        .paper-sheet.pro-active.pro-has-shade .rw-alt-accent td.rw-shade {
+            background-color: var(--pro-shade-col) !important;
+            -webkit-print-color-adjust: exact; print-color-adjust: exact;
+        }
+        .paper-sheet.pro-active.pro-has-weight .seat-table td,
+        .paper-sheet.pro-active.pro-has-weight .rw-table td,
+        .paper-sheet.pro-active.pro-has-weight .att-table td,
+        .paper-sheet.pro-active.pro-has-weight .sum-grid-table td,
+        .paper-sheet.pro-active.pro-has-weight .notice-card-body {
+            font-weight: var(--pro-font-w) !important;
+        }
+        .pro-color-row {
+            display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-bottom: 8px;
+        }
+        @media (max-width: 420px) { .pro-color-row { grid-template-columns: repeat(2, 1fr); } }
+        .pro-color-item {
+            display: flex; flex-direction: column; gap: 3px; font-size: 0.72rem; font-weight: 700;
+            color: var(--md-on-surface-variant); background: var(--md-surface);
+            border: 1px solid var(--md-outline-variant); border-radius: 8px; padding: 5px 6px;
+        }
+        .pro-color-item input[type="color"] {
+            width: 100%; height: 24px; border: none; background: transparent; padding: 0; cursor: pointer;
+        }
+
         /* EXTRA MODE SCOPING */
         body[data-view-mode="stickers"] [data-mode-only]:not([data-mode-only~="stickers"]),
         body[data-view-mode="attendance"] [data-mode-only]:not([data-mode-only~="attendance"]),
@@ -2602,6 +2858,20 @@
             padding-top: var(--sig-pad-top, 52px);
         }
 
+
+        .sig-img-preview {
+            display: block; margin: 0 auto 2px; max-width: 170px; object-fit: contain;
+            height: var(--sig-img-h, 44px);
+        }
+        .paper-sheet[data-align-foot="left"] .sig-img-preview { margin-left: 0; margin-right: auto; }
+        .sig-thumb-box {
+            width: 84px; height: 42px; border-radius: var(--radius-sm);
+            border: 1px solid var(--md-outline-variant); background: #fff;
+            display: flex; align-items: center; justify-content: center;
+            overflow: hidden; flex-shrink: 0; font-size: 0.68rem; color: #64748b;
+        }
+        .sig-thumb-box img { max-width: 100%; max-height: 100%; object-fit: contain; }
+
         .sig-line {
             width: 190px;
             margin: 0 auto 5px;
@@ -3825,6 +4095,10 @@
                     <span class="material-symbols-outlined" style="font-size:16px;">door_front</span>
                     দরজার পোস্টার
                 </button>
+                <button type="button" class="vm-btn" id="vmBundleBtn" data-mode="bundle-label" title="খাতার বান্ডিল / খামের লেবেল">
+                    <span class="material-symbols-outlined" style="font-size:16px;">inventory_2</span>
+                    বান্ডিল লেবেল
+                </button>
             </div>
 
             <label class="toggle-pill" data-mode-only="seat-plan" title="প্রতি পেজে ১টি রুম অন/অফ করুন">
@@ -3913,6 +4187,15 @@
                             </div>
                         </div>
                         <div class="chips-row" id="roomChipsMount"></div>
+                        <div class="room-range-bar">
+                            <span class="rr-lbl">কক্ষ রেঞ্জ:</span>
+                            <input type="number" id="roomRangeStartInp" min="1" max="9999" value="101" placeholder="শুরু">
+                            <span class="rr-lbl">থেকে</span>
+                            <input type="number" id="roomRangeEndInp" min="1" max="9999" value="105" placeholder="শেষ">
+                            <button type="button" class="md-btn md-btn-tonal md-btn-sm" id="genRoomRangeBtn" style="min-height:30px; padding:0 10px; font-size:0.75rem;">
+                                <span class="material-symbols-outlined" style="font-size:15px;">bolt</span>তৈরি করুন
+                            </button>
+                        </div>
                     </div>
 
                     <div class="m-card" id="allRoomsLocCard" data-mode-only="room-wise">
@@ -3983,6 +4266,27 @@
                         <div class="m-field" id="sigSpaceWrap">
                             <label class="m-label"><span>স্বাক্ষরের উপরের ফাঁকা জায়গা</span><span class="m-val-chip"><span id="sigSpaceVal">52</span>px</span></label>
                             <input type="range" id="sigSpaceRng" min="24" max="100" step="2" value="52">
+                        </div>
+                        <div class="m-field">
+                            <label class="m-label">স্বাক্ষরের ছবি (ঐচ্ছিক)</label>
+                            <div class="upload-row">
+                                <div class="sig-thumb-box" id="sigThumbBox">ছবি নেই</div>
+                                <div style="flex:1; min-width:0;">
+                                    <input type="file" id="sigImgFileInp" accept="image/*" style="font-size:0.78rem; padding:5px;">
+                                    <div style="display:flex; align-items:center; justify-content:space-between; gap:6px; margin-top:6px; flex-wrap:wrap;">
+                                        <label style="display:inline-flex; align-items:center; gap:5px; font-size:0.78rem; font-weight:600; cursor:pointer;">
+                                            <input type="checkbox" id="showSigImgChk"> স্বাক্ষর দেখান
+                                        </label>
+                                        <button type="button" class="md-btn md-btn-danger md-btn-sm" id="clearSigImgBtn" style="min-height:26px; padding:0 8px; font-size:0.72rem;">
+                                            <span class="material-symbols-outlined" style="font-size:14px;">delete</span>মুছুন
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="m-field" id="sigImgSizeWrap" style="display:none;">
+                            <label class="m-label"><span>স্বাক্ষরের উচ্চতা</span><span class="m-val-chip"><span id="sigImgSizeVal">44</span>px</span></label>
+                            <input type="range" id="sigImgSizeRng" min="24" max="90" value="44">
                         </div>
                         <label class="switch-line">
                             <span>স্বাক্ষরের উপরের দাগ (Line)</span>
@@ -4190,9 +4494,93 @@
 
                     <div class="m-card">
                         <div class="m-card-head">
-                            <span class="head-title-ico"><span class="material-symbols-outlined">auto_awesome_mosaic</span>ডিজাইন টেমপ্লেট (১০টি স্টাইল)</span>
+                            <span class="head-title-ico"><span class="material-symbols-outlined">auto_awesome_mosaic</span>ডিজাইন টেমপ্লেট (২০টি স্টাইল)</span>
                         </div>
                         <div class="preset-grid" id="presetGridMount"></div>
+                    </div>
+
+                    <div class="m-card" id="proPdfControlCard">
+                        <div class="m-card-head">
+                            <span class="head-title-ico"><span class="material-symbols-outlined">build_circle</span>ফুল PDF কন্ট্রোল (সব থিম)</span>
+                            <div style="display:flex; align-items:center; gap:6px;">
+                                <label style="display:inline-flex; align-items:center; gap:4px; font-size:0.74rem; font-weight:700; cursor:pointer;">
+                                    <input type="checkbox" id="proEnableChk"> চালু
+                                </label>
+                                <button type="button" class="md-btn md-btn-outlined md-btn-sm" id="proResetBtn" style="min-height:24px; padding:0 8px; font-size:0.7rem;">রিসেট</button>
+                            </div>
+                        </div>
+                        <div id="proControlBody" style="opacity:0.65;">
+                            <div class="pro-color-row">
+                                <label class="pro-color-item"><span>পেজ ব্যাকগ্রাউন্ড</span><input type="color" id="proPageBgInp" value="#ffffff"></label>
+                                <label class="pro-color-item"><span>মূল টেক্সট রঙ</span><input type="color" id="proTextColInp" value="#0f172a"></label>
+                                <label class="pro-color-item"><span>বর্ডার রঙ</span><input type="color" id="proBorderColInp" value="#0f172a"></label>
+                                <label class="pro-color-item"><span>হেডার ব্যাকগ্রাউন্ড</span><input type="color" id="proThBgInp" value="#f1f5f9"></label>
+                                <label class="pro-color-item"><span>হেডার টেক্সট</span><input type="color" id="proThTextInp" value="#0f172a"></label>
+                                <label class="pro-color-item"><span>শেড/জেব্রা রঙ</span><input type="color" id="proShadeColInp" value="#dcdcdc"></label>
+                            </div>
+                            <div class="row-2 m-field">
+                                <div>
+                                    <label class="m-label"><span>বর্ডার পুরুত্ব</span><span class="m-val-chip"><span id="proBwVal">1</span>px</span></label>
+                                    <input type="range" id="proBwRng" min="0" max="4" step="0.5" value="1">
+                                </div>
+                                <div>
+                                    <label class="m-label">বর্ডার ধরন</label>
+                                    <select id="proBsSel">
+                                        <option value="solid">Solid (টানা)</option>
+                                        <option value="dashed">Dashed (ড্যাশ)</option>
+                                        <option value="dotted">Dotted (ডট)</option>
+                                        <option value="double">Double (ডাবল)</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="row-2 m-field">
+                                <div>
+                                    <label class="m-label"><span>কোনার গোলাকৃতি</span><span class="m-val-chip"><span id="proRadiusVal">0</span>px</span></label>
+                                    <input type="range" id="proRadiusRng" min="0" max="20" step="1" value="0">
+                                </div>
+                                <div>
+                                    <label class="m-label">ফন্ট ওয়েট (বোল্ড)</label>
+                                    <select id="proWeightSel">
+                                        <option value="">থিম ডিফল্ট</option>
+                                        <option value="400">Normal (৪০০)</option>
+                                        <option value="500">Medium (৫০০)</option>
+                                        <option value="600">Semi-Bold (৬০০)</option>
+                                        <option value="700">Bold (৭০০)</option>
+                                        <option value="800">Extra-Bold (৮০০)</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="row-2 m-field">
+                                <div>
+                                    <label class="m-label"><span>সেল প্যাডিং (উপর-নিচ)</span><span class="m-val-chip"><span id="proPadYVal">4</span>px</span></label>
+                                    <input type="range" id="proPadYRng" min="1" max="14" step="1" value="4">
+                                </div>
+                                <div>
+                                    <label class="m-label"><span>সেল প্যাডিং (ডান-বাম)</span><span class="m-val-chip"><span id="proPadXVal">4</span>px</span></label>
+                                    <input type="range" id="proPadXRng" min="1" max="18" step="1" value="4">
+                                </div>
+                            </div>
+                            <div class="row-2 m-field">
+                                <div>
+                                    <label class="m-label"><span>লাইন হাইট</span><span class="m-val-chip" id="proLineHVal">1.35</span></label>
+                                    <input type="range" id="proLineHRng" min="1.0" max="2.0" step="0.05" value="1.35">
+                                </div>
+                                <div>
+                                    <label class="m-label"><span>অক্ষরের ফাঁকা</span><span class="m-val-chip"><span id="proLetterSpVal">0</span>px</span></label>
+                                    <input type="range" id="proLetterSpRng" min="-0.5" max="4" step="0.25" value="0">
+                                </div>
+                            </div>
+                            <div class="row-2 m-field">
+                                <div>
+                                    <label class="m-label"><span>হেডার → টেবিল ফাঁকা</span><span class="m-val-chip"><span id="proHeadGapVal">12</span>px</span></label>
+                                    <input type="range" id="proHeadGapRng" min="0" max="40" step="1" value="12">
+                                </div>
+                                <div>
+                                    <label class="m-label"><span>টেবিল → ফুটার ফাঁকা</span><span class="m-val-chip"><span id="proFootGapVal">8</span>px</span></label>
+                                    <input type="range" id="proFootGapRng" min="0" max="50" step="1" value="8">
+                                </div>
+                            </div>
+                        </div>
                     </div>
 
                     <div class="m-card" id="alignmentCard">
@@ -4368,6 +4756,33 @@
                             <span>আসন শিটে QR কোড দেখান</span>
                             <input type="checkbox" id="showSheetQrChk">
                         </label>
+                        <label class="switch-line" style="min-height:30px; font-size:0.82rem;">
+                            <span>ব্ল্যাকবোর্ড / শিক্ষকের টেবিল ব্যানার</span>
+                            <input type="checkbox" id="showBoardBarChk">
+                        </label>
+                        <label class="switch-line" style="min-height:30px; font-size:0.82rem;">
+                            <span>বেঞ্চ নম্বর (বেঞ্চ ১, ২...)</span>
+                            <input type="checkbox" id="showBenchNumsChk">
+                        </label>
+                        <div class="row-2 m-field" style="margin-top:6px;">
+                            <div>
+                                <label class="m-label">টেবিল আনুভূমিক (Horizontal)</label>
+                                <select id="tablesHAlignSel">
+                                    <option value="space-between">সমান দূরত্ব</option>
+                                    <option value="center">মাঝে (Center)</option>
+                                    <option value="flex-start">বামে (Left)</option>
+                                    <option value="flex-end">ডানে (Right)</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="m-label">টেবিল উল্লম্ব (Vertical)</label>
+                                <select id="tablesVAlignSel">
+                                    <option value="flex-start">উপরে (Top)</option>
+                                    <option value="center">মাঝে (Middle)</option>
+                                    <option value="flex-end">নিচে (Bottom)</option>
+                                </select>
+                            </div>
+                        </div>
                         <div class="seat-hint-strip">
                             <span class="material-symbols-outlined" style="font-size:16px;">drag_indicator</span>
                             <span>ড্র্যাগ করে আসন বদলান • রাইট-ক্লিক করে সংরক্ষিত/ফাঁকা করুন</span>
@@ -4575,6 +4990,15 @@
 
     <div class="snackbar" id="snackbar"></div>
 
+    <!-- FLOATING INLINE EDIT MINI-TOOLBAR -->
+    <div class="inline-mini-toolbar" id="inlineMiniToolbar" role="toolbar" aria-label="টেক্সট ফরম্যাটিং">
+        <button type="button" class="imt-btn" id="imtBoldBtn" title="Bold"><strong>B</strong></button>
+        <button type="button" class="imt-btn" id="imtSmallerBtn" title="ফন্ট ছোট করুন">A−</button>
+        <button type="button" class="imt-btn" id="imtLargerBtn" title="ফন্ট বড় করুন">A+</button>
+        <input type="color" class="imt-color" id="imtColorInp" value="#0f172a" title="রঙ পরিবর্তন">
+        <button type="button" class="imt-btn" id="imtCloseBtn" title="বন্ধ করুন">✕</button>
+    </div>
+
     <!-- SMART TOOLS MODAL -->
     <div class="st-modal-backdrop" id="smartToolsModal" role="dialog" aria-modal="true" aria-label="স্মার্ট টুলস">
         <div class="st-modal">
@@ -4606,6 +5030,9 @@
                 </button>
                 <button type="button" class="st-tab" data-sttab="st-shifts" role="tab">
                     <span class="material-symbols-outlined" style="font-size:16px;">schedule</span>শিফট
+                </button>
+                <button type="button" class="st-tab" data-sttab="st-absent" role="tab">
+                    <span class="material-symbols-outlined" style="font-size:16px;">how_to_reg</span>হাজিরা হিসাব
                 </button>
                 <button type="button" class="st-tab" data-sttab="st-share" role="tab">
                     <span class="material-symbols-outlined" style="font-size:16px;">share</span>সারাংশ কপি
@@ -4751,6 +5178,18 @@
                     <div id="stShiftsListMount"></div>
                 </div>
 
+                <div class="st-pane" id="st-absent">
+                    <div class="st-section-card">
+                        <div class="m-card-head" style="margin-bottom:6px;">
+                            <span style="font-size:0.88rem; font-weight:700;">পরীক্ষার দিনের উপস্থিত-অনুপস্থিত হিসাব</span>
+                            <button type="button" class="md-btn md-btn-outlined md-btn-sm" id="stClearAbsentBtn" style="min-height:26px; padding:0 9px;">সব উপস্থিত করুন</button>
+                        </div>
+                        <div style="font-size:0.78rem; color:var(--md-on-surface-variant); margin-bottom:8px;">কোনো রোল নম্বরে ট্যাপ করলে সেটি <strong>অনুপস্থিত</strong> হিসেবে চিহ্নিত হবে এবং বান্ডিল লেবেল ও মোট হিসাবে আপডেট হবে।</div>
+                        <div class="st-summary-strip" id="stAbsentSummaryStrip"></div>
+                        <div id="stAbsentRoomsMount"></div>
+                    </div>
+                </div>
+
                 <div class="st-pane" id="st-share">
                     <p style="font-size:0.84rem; color:var(--md-on-surface-variant); margin-bottom:10px;">শিক্ষকদের WhatsApp বা Messenger গ্রুপে সরাসরি শেয়ার করার জন্য কক্ষ ভিত্তিক বাংলা সারাংশ নিচে তৈরি করা হয়েছে।</p>
                     <div class="row-2 m-field" style="margin-bottom:8px;">
@@ -4770,6 +5209,9 @@
                         </button>
                         <button type="button" class="md-btn md-btn-outlined" id="stRefreshSummaryBtn">
                             <span class="material-symbols-outlined" style="font-size:18px;">refresh</span>রিফ্রেশ
+                        </button>
+                        <button type="button" class="md-btn md-btn-tonal" id="stPrintExamPackBtn" style="width:100%;">
+                            <span class="material-symbols-outlined" style="font-size:18px;">library_books</span>পূর্ণাঙ্গ প্যাক প্রিন্ট (Notice + তালিকা + পোস্টার + আসন + হাজিরা + বান্ডিল)
                         </button>
                     </div>
                 </div>
@@ -4799,6 +5241,15 @@
                         </div>
                         <div style="font-size:0.79rem; color:var(--md-on-surface-variant); font-weight:600;">প্রয়োজনীয় কলাম ক্রম (প্রথম সারি হেডার):</div>
                         <code class="st-csv-code">কক্ষ নম্বর,অবস্থান,বিদ্যালয়ের নাম,শুরুর রোল,শেষ রোল,অনুপস্থিত রোল</code>
+                    </div>
+                    <div class="st-section-card" style="margin-top:10px;">
+                        <div class="m-card-head" style="margin-bottom:6px;">
+                            <span style="font-size:0.86rem; font-weight:700;">Excel / Google Sheets থেকে সরাসরি পেস্ট করুন</span>
+                        </div>
+                        <textarea id="stExcelPasteInp" rows="4" placeholder="কক্ষ নং	অবস্থান	বিদ্যালয়/শ্রেণি	শুরুর রোল	শেষ রোল	বাদ	নাম(ঐচ্ছিক)"></textarea>
+                        <button type="button" class="md-btn md-btn-tonal md-btn-sm" id="stImportPasteBtn" style="margin-top:8px; width:100%; min-height:36px;">
+                            <span class="material-symbols-outlined" style="font-size:16px;">content_paste_go</span>পেস্ট করা ডেটা ইমপোর্ট করুন
+                        </button>
                     </div>
                     <div id="stCsvStatus" class="st-status-box"></div>
                 </div>
@@ -5186,7 +5637,207 @@
                     s.design.summaryStyle = 'compact-strip';
                     s.design.accentColor = '#000000';
                 }
-            }
+            },
+            {
+                id: 'indigo-exec',
+                group: 'creative',
+                icon: 'diamond',
+                color: '#3730a3',
+                name: 'ইন্ডিগো এক্সিকিউটিভ',
+                desc: 'রিবন হেডার, আধুনিক টেবিল ও কার্ড হিসাব',
+                apply: (s) => {
+                    s.design.presetId = 'indigo-exec';
+                    s.design.headerStyle = 'head-ribbon';
+                    s.design.tableBorder = 'b-modern';
+                    s.design.pageFrame = 'frame-accent-top';
+                    s.design.zigzagShade = false;
+                    s.design.zebraTint = true;
+                    s.design.showColHead = true;
+                    s.design.summaryStyle = 'kpi-cards';
+                    s.design.fontFamily = "'Hind Siliguri', sans-serif";
+                    s.design.accentColor = '#3730a3';
+                }
+            },
+            {
+                id: 'rose-classic',
+                group: 'creative',
+                icon: 'auto_stories',
+                color: '#9f1239',
+                name: 'রোজ ম্যারুন একাডেমিক',
+                desc: 'ডাবল রুল হেডার, হেরিটেজ টেবিল ও ডাবল ফ্রেম',
+                apply: (s) => {
+                    s.design.presetId = 'rose-classic';
+                    s.design.headerStyle = 'head-crest';
+                    s.design.tableBorder = 'b-heritage';
+                    s.design.pageFrame = 'frame-double';
+                    s.design.zigzagShade = false;
+                    s.design.zebraTint = true;
+                    s.design.showColHead = true;
+                    s.design.summaryStyle = 'table-grid';
+                    s.design.fontFamily = "'Noto Serif Bengali', serif";
+                    s.design.accentColor = '#9f1239';
+                }
+            },
+            {
+                id: 'amber-gold',
+                group: 'creative',
+                icon: 'military_tech',
+                color: '#b45309',
+                name: 'ওয়ার্ম অ্যাম্বার সনদ',
+                desc: 'অরনেট ফ্রেম, স্ট্রাইপ টেবিল ও পাশাপাশি হিসাব',
+                apply: (s) => {
+                    s.design.presetId = 'amber-gold';
+                    s.design.headerStyle = 'head-crest';
+                    s.design.tableBorder = 'b-stripe';
+                    s.design.pageFrame = 'frame-ornate';
+                    s.design.zigzagShade = false;
+                    s.design.zebraTint = true;
+                    s.design.showColHead = true;
+                    s.design.summaryStyle = 'colon-split';
+                    s.design.fontFamily = "'Tiro Bangla', serif";
+                    s.design.accentColor = '#b45309';
+                }
+            },
+            {
+                id: 'cyan-tech',
+                group: 'creative',
+                icon: 'grid_4x4',
+                color: '#0e7490',
+                name: 'সায়ান ক্লিন গ্রিড',
+                desc: 'ব্লুপ্রিন্ট হেডার ও ড্যাশড গ্রিড টেবিল',
+                apply: (s) => {
+                    s.design.presetId = 'cyan-tech';
+                    s.design.headerStyle = 'head-blueprint';
+                    s.design.tableBorder = 'b-blueprint';
+                    s.design.pageFrame = 'frame-single';
+                    s.design.zigzagShade = false;
+                    s.design.zebraTint = false;
+                    s.design.showColHead = true;
+                    s.design.summaryStyle = 'compact-strip';
+                    s.design.fontFamily = "'Anek Bangla', sans-serif";
+                    s.design.accentColor = '#0e7490';
+                }
+            },
+            {
+                id: 'violet-soft',
+                group: 'creative',
+                icon: 'style',
+                color: '#6d28d9',
+                name: 'ভায়োলেট সফট কার্ড',
+                desc: 'স্প্লিট হেডার ও পিল-আকৃতির আলাদা সেল',
+                apply: (s) => {
+                    s.design.presetId = 'violet-soft';
+                    s.design.headerStyle = 'head-split';
+                    s.design.tableBorder = 'b-soft';
+                    s.design.pageFrame = 'frame-dashed';
+                    s.design.zigzagShade = false;
+                    s.design.zebraTint = false;
+                    s.design.showColHead = true;
+                    s.design.summaryStyle = 'kpi-cards';
+                    s.design.fontFamily = "'Hind Siliguri', sans-serif";
+                    s.design.accentColor = '#6d28d9';
+                }
+            },
+            {
+                id: 'charcoal-sharp',
+                group: 'classic',
+                icon: 'receipt_long',
+                color: '#1f2937',
+                name: 'চারকোল শার্প লেজার',
+                desc: 'লেফট স্ট্রাইপ হেডার ও মিনিমাল লেজার ছক',
+                apply: (s) => {
+                    s.design.presetId = 'charcoal-sharp';
+                    s.design.headerStyle = 'head-stripe';
+                    s.design.tableBorder = 'b-minimal';
+                    s.design.pageFrame = 'frame-single';
+                    s.design.zigzagShade = false;
+                    s.design.zebraTint = false;
+                    s.design.showColHead = true;
+                    s.design.summaryStyle = 'table-grid';
+                    s.design.fontFamily = "'Anek Bangla', sans-serif";
+                    s.design.accentColor = '#1f2937';
+                }
+            },
+            {
+                id: 'forest-official',
+                group: 'classic',
+                icon: 'account_tree',
+                color: '#14532d',
+                name: 'ফরেস্ট সরকারি অফিসিয়াল',
+                desc: 'ব্যানার হেডার, ডাবল বর্ডার ও কর্নার ফ্রেম',
+                apply: (s) => {
+                    s.design.presetId = 'forest-official';
+                    s.design.headerStyle = 'banner';
+                    s.design.tableBorder = 'b-double';
+                    s.design.pageFrame = 'frame-corner';
+                    s.design.zigzagShade = false;
+                    s.design.zebraTint = true;
+                    s.design.showColHead = true;
+                    s.design.summaryStyle = 'colon-split';
+                    s.design.fontFamily = "'Noto Serif Bengali', serif";
+                    s.design.accentColor = '#14532d';
+                }
+            },
+            {
+                id: 'crimson-formal',
+                group: 'classic',
+                icon: 'shield',
+                color: '#7f1d1d',
+                name: 'ক্রিমসন ফরমাল ব্যানার',
+                desc: 'গাঢ় রিবন হেডার ও রাউন্ডেড টেবিল',
+                apply: (s) => {
+                    s.design.presetId = 'crimson-formal';
+                    s.design.headerStyle = 'head-ribbon';
+                    s.design.tableBorder = 'b-ribbon';
+                    s.design.pageFrame = 'frame-single';
+                    s.design.zigzagShade = false;
+                    s.design.zebraTint = true;
+                    s.design.showColHead = true;
+                    s.design.summaryStyle = 'kpi-cards';
+                    s.design.fontFamily = "'Hind Siliguri', sans-serif";
+                    s.design.accentColor = '#7f1d1d';
+                }
+            },
+            {
+                id: 'slate-minimal',
+                group: 'classic',
+                icon: 'format_list_bulleted',
+                color: '#334155',
+                name: 'স্লেট আল্ট্রা মিনিমাল',
+                desc: 'ফ্রেম ছাড়া পরিচ্ছন্ন স্ট্রাইপ প্রিন্ট স্টাইল',
+                apply: (s) => {
+                    s.design.presetId = 'slate-minimal';
+                    s.design.headerStyle = 'classic';
+                    s.design.tableBorder = 'b-stripe';
+                    s.design.pageFrame = 'frame-none';
+                    s.design.zigzagShade = false;
+                    s.design.zebraTint = false;
+                    s.design.showColHead = true;
+                    s.design.summaryStyle = 'compact-strip';
+                    s.design.fontFamily = "'Anek Bangla', sans-serif";
+                    s.design.accentColor = '#334155';
+                }
+            },
+            {
+                id: 'navy-bordered',
+                group: 'classic',
+                icon: 'school',
+                color: '#172554',
+                name: 'নেভি কর্নার এলিগ্যান্ট',
+                desc: 'ব্যানার হেডার, হেরিটেজ ছক ও কর্নার ব্র্যাকেট',
+                apply: (s) => {
+                    s.design.presetId = 'navy-bordered';
+                    s.design.headerStyle = 'banner';
+                    s.design.tableBorder = 'b-heritage';
+                    s.design.pageFrame = 'frame-corner';
+                    s.design.zigzagShade = false;
+                    s.design.zebraTint = true;
+                    s.design.showColHead = true;
+                    s.design.summaryStyle = 'table-grid';
+                    s.design.fontFamily = "'Tiro Bangla', serif";
+                    s.design.accentColor = '#172554';
+                }
+            },
         ];
 
         /* =====================================================================
@@ -5221,6 +5872,8 @@
                 invigilators: [],
                 shifts: [],
                 activeShiftId: '',
+                absentRolls: {},
+                studentNames: {},
                 page: {
                     size: 'A4',
                     orientation: 'portrait'
@@ -5240,6 +5893,9 @@
                     sigExtraSpace: true,
                     sigSpacePx: 52,
                     showSigLine: true,
+                    sigImg: '',
+                    showSigImg: false,
+                    sigImgHeight: 44,
                     logo: DEFAULT_LOGO,
                     showLogo: true,
                     logoPos: 'left',
@@ -5257,6 +5913,10 @@
                     zebraTint: false,
                     showColHead: false,
                     showSheetQr: false,
+                    showBoardBar: false,
+                    showBenchNums: false,
+                    tablesHAlign: 'space-between',
+                    tablesVAlign: 'flex-start',
                     summaryStyle: 'kpi-cards',
                     showSummary: true,
                     showSumRange: true,
@@ -5264,6 +5924,25 @@
                     entityLabelMode: 'auto',
                     align: { header: 'center', body: 'center', summary: 'left', footer: 'right' },
                     headerLabels: {},
+                    proStyle: {
+                        enabled: false,
+                        pageBg: '#ffffff',
+                        textColor: '#0f172a',
+                        borderColor: '',
+                        thBg: '',
+                        thText: '',
+                        shadeColor: '',
+                        borderW: 1,
+                        borderStyle: 'solid',
+                        radius: 0,
+                        fontWeight: '',
+                        padY: 4,
+                        padX: 4,
+                        lineH: 1.35,
+                        letterSp: 0,
+                        headGap: 12,
+                        footGap: 8
+                    },
                     summaryTitle: 'ছাত্রছাত্রীদের মোট হিসাব',
                     summaryTotalLabel: 'সর্বমোট পরীক্ষার্থী',
                     bnDigits: true,
@@ -5359,7 +6038,7 @@
         function migrateState(parsed) {
             const def = getDefaultState();
             parsed.inst = { ...def.inst, ...(parsed.inst || {}) };
-            const validModes = ['seat-plan', 'room-wise', 'stickers', 'attendance', 'notice', 'door-sign'];
+            const validModes = ['seat-plan', 'room-wise', 'stickers', 'attendance', 'notice', 'door-sign', 'bundle-label'];
             parsed.viewMode = validModes.includes(parsed.viewMode) ? parsed.viewMode : 'seat-plan';
             parsed.stickers = { ...def.stickers, ...(parsed.stickers || {}) };
             parsed.attendance = { ...def.attendance, ...(parsed.attendance || {}) };
@@ -5368,6 +6047,8 @@
             if (!Array.isArray(parsed.invigilators)) parsed.invigilators = [];
             if (!Array.isArray(parsed.shifts)) parsed.shifts = [];
             if (typeof parsed.activeShiftId !== 'string') parsed.activeShiftId = '';
+            if (!parsed.absentRolls || typeof parsed.absentRolls !== 'object') parsed.absentRolls = {};
+            if (!parsed.studentNames || typeof parsed.studentNames !== 'object') parsed.studentNames = {};
             parsed.roomWise = { ...def.roomWise, ...(parsed.roomWise || {}) };
             if (!Array.isArray(parsed.inst.customTexts)) parsed.inst.customTexts = [];
             parsed.design = { ...def.design, ...(parsed.design || {}) };
@@ -5376,6 +6057,7 @@
             if (!parsed.design.headerLabels || typeof parsed.design.headerLabels !== 'object') {
                 parsed.design.headerLabels = {};
             }
+            parsed.design.proStyle = { ...def.design.proStyle, ...(parsed.design.proStyle || {}) };
             parsed.design.fontSizes = { ...getDefaultFontSizes(), ...(parsed.design.fontSizes || {}) };
             parsed.design.pdfParts = { ...def.design.pdfParts, ...(parsed.design.pdfParts || {}) };
             if (parsed.design.summaryStyle === 'arrow' || parsed.design.summaryStyle === 'boxed') {
@@ -5626,6 +6308,18 @@
                 return raw ? JSON.parse(raw) : null;
             } catch (e) { return null; }
         }
+        function getProClasses() {
+            const p = state && state.design && state.design.proStyle;
+            if (!p || !p.enabled) return '';
+            const cls = ['pro-active'];
+            if (p.borderColor) cls.push('pro-has-border-col');
+            if (p.thBg) cls.push('pro-has-th-bg');
+            if (p.thText) cls.push('pro-has-th-text');
+            if (p.shadeColor) cls.push('pro-has-shade');
+            if (p.fontWeight) cls.push('pro-has-weight');
+            return cls.join(' ');
+        }
+
         function getPaperAlignAttrs() {
             const a = (state && state.design && state.design.align) || { header: 'center', body: 'center', summary: 'left', footer: 'right' };
             return `data-align-head="${esc(a.header || 'center')}" data-align-body="${esc(a.body || 'center')}" data-align-sum="${esc(a.summary || 'left')}" data-align-foot="${esc(a.footer || 'right')}"`;
@@ -6193,6 +6887,7 @@
             const useBn = design.bnDigits;
             const sigBlock = `
                 <div class="sig-block">
+                    ${(inst.showSigImg && inst.sigImg) ? `<img src="${inst.sigImg}" class="sig-img-preview" alt="স্বাক্ষর">` : ''}
                     <div class="sig-line"></div>
                     <div class="sig-name" contenteditable="true" data-inst="sigName">${esc(inst.sigName)}</div>
                     <div contenteditable="true" data-inst="sigDetails">${nl2br(inst.sigDetails)}</div>
@@ -6387,11 +7082,12 @@
 
             const tablesHTML = room.blocks.map((blk, bIdx) => {
                 const { cols, grid } = buildMatrix(room, blk, bIdx);
+                const bNumTh = design.showBenchNums ? `<th class="bench-num-th">বেঞ্চ</th>` : '';
                 const thead = design.showColHead
-                    ? `<thead><tr>${cols.map((c, cIdx) => `<th contenteditable="true" data-ridx="${roomIdx}" data-b="${bIdx}" data-c="${cIdx}" data-head="1">${nl2br(c.head)}</th>`).join('')}</tr></thead>`
+                    ? `<thead><tr>${bNumTh}${cols.map((c, cIdx) => `<th contenteditable="true" data-ridx="${roomIdx}" data-b="${bIdx}" data-c="${cIdx}" data-head="1">${nl2br(c.head)}</th>`).join('')}</tr></thead>`
                     : '';
 
-                const tbody = grid.map((row, rIdx) => `<tr>${row.map((cell, cIdx) => {
+                const tbody = grid.map((row, rIdx) => `<tr>${design.showBenchNums ? `<td class="bench-num-td">${formatNum(rIdx + 1, design.bnDigits)}</td>` : ''}${row.map((cell, cIdx) => {
                     let shade = '';
                     if (design.zigzagShade && cell.shaded && cell.text) shade = 'zigzag-fill';
                     else if (design.zebraTint && cell.zebra && cell.text) shade = 'zebra-fill';
@@ -6418,7 +7114,7 @@
             const footerHTML = renderSummaryHTML(summary, inst, design, extraBullets, centerCodeLine, roomIdx) + qrBlock;
 
             return `
-                <div>
+                <div class="sheet-main-body">
                     ${renderCustomTextsAt('header-top')}
                     <div class="${headerClass}">${headerInner}</div>
                     ${(inst.examDate || inst.examTime) ? `<div class="exam-meta-strip">
@@ -6426,7 +7122,8 @@
                         ${inst.examTime ? `<span contenteditable="true" data-inst="examTime">সময়: ${esc(inst.examTime)}</span>` : ''}
                     </div>` : ''}
                     ${renderCustomTextsAt('header-bottom')}
-                    <div class="tables-flex">${tablesHTML}</div>
+                    ${design.showBoardBar ? `<div class="room-board-bar" contenteditable="true" data-hlabel="boardBarText">${esc(getHeaderLabel('boardBarText', 'শিক্ষকের টেবিল / ব্ল্যাকবোর্ড (সামনের দিক)'))}</div>` : ''}
+                    <div class="tables-flex-wrap"><div class="tables-flex h-${design.tablesHAlign || 'space-between'}">${tablesHTML}</div></div>
                 </div>
                 ${footerHTML}
             `;
@@ -6451,7 +7148,26 @@
                 --cell-h: ${scaleMult < 1 ? Math.max(22, Math.round((design.cellHeight || 34) * scaleMult)) : (design.cellHeight || 34)}px;
                 --sheet-pad: ${design.sheetPad || 10}mm;
                 --table-gap: ${design.tableGap || 12}px;
-                --sig-pad-top: ${state.inst.sigExtraSpace !== false ? (parseInt(state.inst.sigSpacePx, 10) || 52) : 18}px;
+                --sig-pad-top: ${(state.inst.showSigImg && state.inst.sigImg) ? 8 : (state.inst.sigExtraSpace !== false ? (parseInt(state.inst.sigSpacePx, 10) || 52) : 18)}px;
+                --sig-img-h: ${parseInt(state.inst.sigImgHeight, 10) || 44}px;
+                --tables-halign: ${design.tablesHAlign || 'space-between'};
+                --tables-valign: ${design.tablesVAlign || 'flex-start'};
+                --pro-page-bg: ${(design.proStyle && design.proStyle.pageBg) || '#ffffff'};
+                --pro-text-color: ${(design.proStyle && design.proStyle.textColor) || '#0f172a'};
+                --pro-border-col: ${(design.proStyle && design.proStyle.borderColor) || '#0f172a'};
+                --pro-th-bg: ${(design.proStyle && design.proStyle.thBg) || '#f1f5f9'};
+                --pro-th-text: ${(design.proStyle && design.proStyle.thText) || '#0f172a'};
+                --pro-shade-col: ${(design.proStyle && design.proStyle.shadeColor) || '#dcdcdc'};
+                --pro-bw: ${(design.proStyle && design.proStyle.borderW != null) ? design.proStyle.borderW : 1}px;
+                --pro-bs: ${(design.proStyle && design.proStyle.borderStyle) || 'solid'};
+                --pro-radius: ${(design.proStyle && design.proStyle.radius) || 0}px;
+                --pro-font-w: ${(design.proStyle && design.proStyle.fontWeight) || 'inherit'};
+                --pro-cell-py: ${(design.proStyle && design.proStyle.padY != null) ? design.proStyle.padY : 4}px;
+                --pro-cell-px: ${(design.proStyle && design.proStyle.padX != null) ? design.proStyle.padX : 4}px;
+                --pro-line-h: ${(design.proStyle && design.proStyle.lineH) || 1.35};
+                --pro-letter-sp: ${(design.proStyle && design.proStyle.letterSp) || 0}px;
+                --pro-head-gap: ${(design.proStyle && design.proStyle.headGap != null) ? design.proStyle.headGap : 12}px;
+                --pro-foot-gap: ${(design.proStyle && design.proStyle.footGap != null) ? design.proStyle.footGap : 8}px;
                 --accent-ink: ${accentHex};
                 --accent-soft: ${getSoftColor(accentHex)};
                 --accent-border: ${hexToRgba(accentHex, 0.36)};
@@ -6696,6 +7412,7 @@
 
             const sigBlock = `
                 <div class="sig-block">
+                    ${(inst.showSigImg && inst.sigImg) ? `<img src="${inst.sigImg}" class="sig-img-preview" alt="স্বাক্ষর">` : ''}
                     <div class="sig-line"></div>
                     <div class="sig-name" contenteditable="true" data-inst="sigName">${esc(inst.sigName)}</div>
                     <div contenteditable="true" data-inst="sigDetails">${nl2br(inst.sigDetails)}</div>
@@ -6833,6 +7550,15 @@
                 ]
             },
             {
+                id: 'bundle-label', label: 'বান্ডিল লেবেল',
+                parts: [
+                    { key: 'showInst', label: 'প্রতিষ্ঠানের নাম', cls: 'pdf-hide-inst', core: true },
+                    { key: 'showDateTime', label: 'তারিখ ও সময়', cls: 'pdf-hide-datetime', core: false },
+                    { key: 'showSig', label: 'স্বাক্ষর অংশ', cls: 'pdf-hide-sig', core: true },
+                    { key: 'showFrame', label: 'পেজ ফ্রেম', cls: 'pdf-hide-frame', core: false }
+                ]
+            },
+            {
                 id: 'door-sign', label: 'দরজার পোস্টার',
                 parts: [
                     { key: 'showInst', label: 'প্রতিষ্ঠানের নাম', cls: 'pdf-hide-inst', core: true },
@@ -6880,6 +7606,8 @@
                 if (store[p.key] === false) cls.push(p.cls);
             });
             if (state.inst && state.inst.showSigLine === false) cls.push('pdf-hide-sig-line');
+            const pc = getProClasses();
+            if (pc) cls.push(pc);
             return cls.join(' ');
         }
 
@@ -7064,6 +7792,7 @@
                                     <div class="sticker-card">
                                         <div class="sticker-room h-room">${esc(it.roomTitle)}</div>
                                         <div class="sticker-roll">${esc(it.roll)}</div>
+                                        ${(state.studentNames && state.studentNames[formatNum(it.roll, false).trim()]) ? `<div class="sticker-name">${esc(state.studentNames[formatNum(it.roll, false).trim()])}</div>` : ''}
                                         ${cfg.showSchool && it.school ? `<div class="sticker-school">${esc(it.school)}</div>` : ''}
                                         ${cfg.showSeatPos ? `<div class="sticker-seat">${esc(it.seatPos)}</div>` : ''}
                                     </div>
@@ -7123,7 +7852,7 @@
                                         ${rows.map((r, idx) => `
                                             <tr>
                                                 <td>${formatNum(idx + 1, design.bnDigits)}</td>
-                                                <td style="font-weight:700;">${esc(r.roll)}</td>
+                                                <td style="font-weight:700;">${esc(r.roll)}${(state.studentNames && state.studentNames[formatNum(r.roll, false).trim()]) ? `<div class="att-stu-name">${esc(state.studentNames[formatNum(r.roll, false).trim()])}</div>` : ''}</td>
                                                 ${cfg.showSchool ? `<td class="left">${esc(r.school)}</td>` : ''}
                                                 <td><span class="att-chk-box"></span></td>
                                                 ${cfg.showSign ? '<td></td>' : ''}
@@ -7134,6 +7863,7 @@
                                 <div class="sig-row" style="display:flex; justify-content:space-between; margin-top:var(--sig-pad-top, 52px); font-size:12px;">
                                     <div>কক্ষ পরিদর্শকের স্বাক্ষর${room.invigilator ? `<div class="invig-chip-line">${esc(room.invigilator)}</div>` : ''}</div>
                                     <div style="text-align:center;">
+                                        ${(inst.showSigImg && inst.sigImg) ? `<img src="${inst.sigImg}" class="sig-img-preview" alt="স্বাক্ষর">` : ''}
                                         <strong contenteditable="true" data-inst="sigName">${esc(inst.sigName)}</strong>
                                         <div class="sig-code" contenteditable="true" data-inst="centerCode">${esc(inst.centerCode || '')}</div>
                                     </div>
@@ -7191,6 +7921,7 @@
                             <div class="sig-row" style="display:flex; align-items:flex-end; justify-content:space-between; gap:12px; margin-top:var(--sig-pad-top, 52px); font-size:12px;">
                                 ${cfg.showQr !== false ? renderQrBox(buildNoticeQrText(), 'QR সূচি', 72) : '<span></span>'}
                                 <div style="text-align:right;">
+                                    ${(inst.showSigImg && inst.sigImg) ? `<img src="${inst.sigImg}" class="sig-img-preview" alt="স্বাক্ষর">` : ''}
                                     <strong contenteditable="true" data-inst="sigName">${esc(inst.sigName)}</strong>
                                     <div class="sig-code" contenteditable="true" data-inst="centerCode">${esc(inst.centerCode || '')}</div>
                                 </div>
@@ -7252,6 +7983,70 @@
             }).join('');
         }
 
+        function getRoomAbsentCount(room) {
+            let abs = 0;
+            const map = state.absentRolls || {};
+            (room.blocks || []).forEach((blk, bIdx) => {
+                const { grid } = buildMatrix(room, blk, bIdx);
+                grid.forEach(row => row.forEach(cell => {
+                    if (cell.num !== null && map[String(cell.num)]) abs++;
+                }));
+            });
+            return abs;
+        }
+
+        function renderBundleLabelsHTML() {
+            const { inst, design } = state;
+            const styleVars = buildStyleVars(1);
+            const pdfCls = getPdfPartClasses('bundle-label');
+            const dtText = [inst.examDate, inst.examTime].filter(Boolean).join(' | ');
+            const chunks = [];
+            for (let i = 0; i < state.rooms.length; i += 4) chunks.push(state.rooms.slice(i, i + 4));
+            if (!chunks.length) chunks.push([]);
+            return chunks.map((chunk, pIdx) => `
+                <div class="sheet-scale-shell">
+                    <div ${getPaperAlignAttrs()} class="paper-sheet one-room-page ${design.pageFrame} ${pdfCls}" style="${styleVars}">
+                        <div class="sheet-inner">
+                            <div class="${getDocHeaderClass()}" style="margin-bottom:8px;">
+                                <div class="h-inst" style="font-size:17px;" contenteditable="true" data-inst="name">${esc(inst.name)}</div>
+                                <div class="h-exam" style="font-size:13px;" contenteditable="true" data-hlabel="blSub">${esc(getHeaderLabel('blSub', 'উত্তরপত্র বান্ডিল / খামের লেবেল'))} — পৃষ্ঠা ${formatNum(pIdx + 1, true)}/${formatNum(chunks.length, true)}</div>
+                            </div>
+                            <div class="bundle-grid">
+                                ${chunk.map(room => {
+                                    const rw = getRoomWiseRows(room);
+                                    const absCnt = getRoomAbsentCount(room);
+                                    const presCnt = Math.max(0, rw.totalNum - absCnt);
+                                    return `
+                                        <div class="bundle-card">
+                                            <div>
+                                                <div class="bundle-head">
+                                                    <div style="font-size:13px; font-weight:800;">${esc(inst.name)}</div>
+                                                    ${dtText ? `<div style="font-size:10.5px; color:#475569;">${esc(dtText)}</div>` : ''}
+                                                    <div class="bundle-room-badge">${esc(room.title || 'কক্ষ')}</div>
+                                                </div>
+                                                <div style="font-size:11.5px; margin:7px 0; line-height:1.4;">
+                                                    ${rw.rows.map(it => `<div><strong>${esc(it.label)}:</strong> ${esc((it.rollText || '').replace(/\s*=\s*$/, ''))} (${formatNum(it.countNum, true)})</div>`).join('')}
+                                                </div>
+                                                <div class="bundle-stats">
+                                                    <div class="bundle-stat"><span>মোট</span><strong>${formatNum(rw.totalNum, true)}</strong></div>
+                                                    <div class="bundle-stat"><span>উপস্থিত</span><strong>${formatNum(presCnt, true)}</strong></div>
+                                                    <div class="bundle-stat"><span>অনুপস্থিত</span><strong>${formatNum(absCnt, true)}</strong></div>
+                                                </div>
+                                            </div>
+                                            <div class="bundle-sign-row">
+                                                <span>পরিদর্শকের স্বাক্ষর</span>
+                                                <span>কেন্দ্র সচিবের স্বাক্ষর</span>
+                                            </div>
+                                        </div>
+                                    `;
+                                }).join('')}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
         function renderSheets() {
             applyPageCSS();
             updateGlobalStatsUI();
@@ -7284,6 +8079,12 @@
             }
             if (state.viewMode === 'door-sign') {
                 stack.innerHTML = renderDoorSignSheetsHTML();
+                bindSheetEditEvents();
+                updateScaleLayout();
+                return;
+            }
+            if (state.viewMode === 'bundle-label') {
+                stack.innerHTML = renderBundleLabelsHTML();
                 bindSheetEditEvents();
                 updateScaleLayout();
                 return;
@@ -7844,7 +8645,7 @@
         function renderSidebar() {
             const { inst, design, page } = state;
 
-            const validModes = ['seat-plan', 'room-wise', 'stickers', 'attendance', 'notice', 'door-sign'];
+            const validModes = ['seat-plan', 'room-wise', 'stickers', 'attendance', 'notice', 'door-sign', 'bundle-label'];
             const activeMode = validModes.includes(state.viewMode) ? state.viewMode : 'seat-plan';
             document.body.dataset.viewMode = activeMode;
             // Design tab stays accessible across all PDF modes
@@ -7873,6 +8674,14 @@
             if (dsAr && state.rooms[state.activeRoom]) dsAr.value = state.rooms[state.activeRoom].arrow || '';
             const shQr = document.getElementById('showSheetQrChk');
             if (shQr) shQr.checked = !!state.design.showSheetQr;
+            const bbChk = document.getElementById('showBoardBarChk');
+            if (bbChk) bbChk.checked = !!state.design.showBoardBar;
+            const bnChk = document.getElementById('showBenchNumsChk');
+            if (bnChk) bnChk.checked = !!state.design.showBenchNums;
+            const thSel = document.getElementById('tablesHAlignSel');
+            if (thSel) thSel.value = state.design.tablesHAlign || 'space-between';
+            const tvSel = document.getElementById('tablesVAlignSel');
+            if (tvSel) tvSel.value = state.design.tablesVAlign || 'flex-start';
             document.getElementById('rwSubtitleInp').value = state.roomWise.subtitle || 'কক্ষ ভিত্তিক আসন বিন্যাস:';
             document.getElementById('rwPerPageSel').value = String(state.roomWise.perPage != null ? state.roomWise.perPage : 6);
             document.getElementById('rwRollPadSel').value = String(state.roomWise.padCount != null ? state.roomWise.padCount : 2);
@@ -8204,6 +9013,17 @@
             document.querySelectorAll('[data-elmode]').forEach(btn => {
                 btn.classList.toggle('active', btn.dataset.elmode === elMode);
             });
+            const sigThumb = document.getElementById('sigThumbBox');
+            if (sigThumb) sigThumb.innerHTML = inst.sigImg ? `<img src="${inst.sigImg}" alt="স্বাক্ষর">` : 'ছবি নেই';
+            const showSigImgChk = document.getElementById('showSigImgChk');
+            if (showSigImgChk) showSigImgChk.checked = !!inst.showSigImg;
+            const sigImgSizeWrap = document.getElementById('sigImgSizeWrap');
+            if (sigImgSizeWrap) sigImgSizeWrap.style.display = (inst.sigImg && inst.showSigImg) ? 'block' : 'none';
+            const sigImgSizeRng = document.getElementById('sigImgSizeRng');
+            const sigH = parseInt(inst.sigImgHeight, 10) || 44;
+            if (sigImgSizeRng) sigImgSizeRng.value = sigH;
+            const sigImgSizeVal = document.getElementById('sigImgSizeVal');
+            if (sigImgSizeVal) sigImgSizeVal.textContent = sigH;
             const showSigLineChk = document.getElementById('showSigLineChk');
             if (showSigLineChk) showSigLineChk.checked = inst.showSigLine !== false;
             const sigExtraChk = document.getElementById('sigExtraSpaceChk');
@@ -8251,9 +9071,9 @@
 
             const presetMount = document.getElementById('presetGridMount');
             presetMount.innerHTML = `
-                <div class="preset-group-label">সৃজনশীল ডিজাইন (৫টি)</div>
+                <div class="preset-group-label">সৃজনশীল ডিজাইন (১০টি)</div>
                 ${creativePresets.map(renderPresetBtn).join('')}
-                <div class="preset-group-label" style="margin-top:6px;">প্রচলিত ক্ল্যাসিক ডিজাইন (৫টি)</div>
+                <div class="preset-group-label" style="margin-top:6px;">প্রচলিত ক্ল্যাসিক ডিজাইন (১০টি)</div>
                 ${classicPresets.map(renderPresetBtn).join('')}
             `;
 
@@ -8290,6 +9110,29 @@
             renderCustomStylesUI();
             renderAlignControlsUI();
             updateStorageUsageUI();
+            const ps = state.design.proStyle || {};
+            const pe = document.getElementById('proEnableChk');
+            if (pe) pe.checked = !!ps.enabled;
+            const pb = document.getElementById('proControlBody');
+            if (pb) pb.style.opacity = ps.enabled ? '1' : '0.62';
+            const setV = (id, v) => { const el = document.getElementById(id); if (el) el.value = v; };
+            const setT = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
+            setV('proPageBgInp', ps.pageBg || '#ffffff');
+            setV('proTextColInp', ps.textColor || '#0f172a');
+            setV('proBorderColInp', ps.borderColor || '#0f172a');
+            setV('proThBgInp', ps.thBg || '#f1f5f9');
+            setV('proThTextInp', ps.thText || '#0f172a');
+            setV('proShadeColInp', ps.shadeColor || '#dcdcdc');
+            setV('proBwRng', ps.borderW != null ? ps.borderW : 1); setT('proBwVal', ps.borderW != null ? ps.borderW : 1);
+            setV('proBsSel', ps.borderStyle || 'solid');
+            setV('proRadiusRng', ps.radius || 0); setT('proRadiusVal', ps.radius || 0);
+            setV('proWeightSel', ps.fontWeight || '');
+            setV('proPadYRng', ps.padY != null ? ps.padY : 4); setT('proPadYVal', ps.padY != null ? ps.padY : 4);
+            setV('proPadXRng', ps.padX != null ? ps.padX : 4); setT('proPadXVal', ps.padX != null ? ps.padX : 4);
+            setV('proLineHRng', ps.lineH || 1.35); setT('proLineHVal', ps.lineH || 1.35);
+            setV('proLetterSpRng', ps.letterSp || 0); setT('proLetterSpVal', ps.letterSp || 0);
+            setV('proHeadGapRng', ps.headGap != null ? ps.headGap : 12); setT('proHeadGapVal', ps.headGap != null ? ps.headGap : 12);
+            setV('proFootGapRng', ps.footGap != null ? ps.footGap : 8); setT('proFootGapVal', ps.footGap != null ? ps.footGap : 8);
             document.getElementById('summaryStyleSel').value = design.summaryStyle || 'kpi-cards';
             document.getElementById('showSummaryChk').checked = design.showSummary !== false;
             document.getElementById('showSumRangeChk').checked = design.showSumRange !== false;
@@ -8372,7 +9215,7 @@
             // View Mode Switcher (Seat Plan vs Room-Wise Summary)
             document.querySelectorAll('.vm-btn').forEach(btn => {
                 btn.addEventListener('click', () => {
-                    const validModes = ['seat-plan', 'room-wise', 'stickers', 'attendance', 'notice', 'door-sign'];
+                    const validModes = ['seat-plan', 'room-wise', 'stickers', 'attendance', 'notice', 'door-sign', 'bundle-label'];
                     state.viewMode = validModes.includes(btn.dataset.mode) ? btn.dataset.mode : 'seat-plan';
                     pdfMgrTabMode = state.viewMode;
                     document.body.dataset.viewMode = state.viewMode;
@@ -8386,7 +9229,8 @@
                         'stickers': 'বেঞ্চ স্টিকার মোড চালু হয়েছে',
                         'attendance': 'হাজিরা শিট মোড চালু হয়েছে',
                         'notice': 'নোটিশ বোর্ড মোড চালু হয়েছে',
-                        'door-sign': 'দরজার পোস্টার মোড চালু হয়েছে'
+                        'door-sign': 'দরজার পোস্টার মোড চালু হয়েছে',
+                        'bundle-label': 'খাতার বান্ডিল লেবেল মোড চালু হয়েছে'
                     };
                     toast(modeMsgs[state.viewMode] || 'মোড পরিবর্তিত হয়েছে');
                 });
@@ -8700,6 +9544,42 @@
                     toast(`হিসাবের লেবেল: "${getEntityLabel()}"`);
                 });
             });
+            document.getElementById('sigImgFileInp').addEventListener('change', (e) => {
+                const f = e.target.files[0];
+                if (!f) return;
+                const r = new FileReader();
+                r.onload = (ev) => {
+                    state.inst.sigImg = ev.target.result;
+                    state.inst.showSigImg = true;
+                    saveState();
+                    renderSidebar();
+                    renderSheets();
+                    toast('স্বাক্ষরের ছবি যুক্ত হয়েছে');
+                };
+                r.readAsDataURL(f);
+            });
+            document.getElementById('showSigImgChk').addEventListener('change', (e) => {
+                state.inst.showSigImg = e.target.checked;
+                saveState();
+                renderSidebar();
+                renderSheets();
+            });
+            document.getElementById('clearSigImgBtn').addEventListener('click', () => {
+                state.inst.sigImg = '';
+                state.inst.showSigImg = false;
+                document.getElementById('sigImgFileInp').value = '';
+                saveState();
+                renderSidebar();
+                renderSheets();
+                toast('স্বাক্ষরের ছবি মুছে ফেলা হয়েছে');
+            });
+            document.getElementById('sigImgSizeRng').addEventListener('input', (e) => {
+                state.inst.sigImgHeight = parseInt(e.target.value, 10) || 44;
+                document.getElementById('sigImgSizeVal').textContent = state.inst.sigImgHeight;
+                saveState();
+                renderSheets();
+            });
+
             document.getElementById('showSigLineChk').addEventListener('change', (e) => {
                 state.inst.showSigLine = e.target.checked;
                 saveState();
@@ -8779,6 +9659,64 @@
                 saveState();
                 renderSheets();
             });
+            const ensurePro = () => {
+                if (!state.design.proStyle) state.design.proStyle = {};
+                state.design.proStyle.enabled = true;
+                const pe = document.getElementById('proEnableChk'); if (pe) pe.checked = true;
+                const pb = document.getElementById('proControlBody'); if (pb) pb.style.opacity = '1';
+                return state.design.proStyle;
+            };
+            document.getElementById('proEnableChk').addEventListener('change', e => {
+                if (!state.design.proStyle) state.design.proStyle = {};
+                state.design.proStyle.enabled = e.target.checked;
+                document.getElementById('proControlBody').style.opacity = e.target.checked ? '1' : '0.62';
+                saveState(); renderSheets();
+                toast(e.target.checked ? 'ফুল PDF কন্ট্রোল চালু হয়েছে' : 'থিম ডিফল্ট চালু হয়েছে');
+            });
+            document.getElementById('proResetBtn').addEventListener('click', () => {
+                state.design.proStyle = {
+                    enabled: false, pageBg: '#ffffff', textColor: '#0f172a', borderColor: '',
+                    thBg: '', thText: '', shadeColor: '', borderW: 1, borderStyle: 'solid',
+                    radius: 0, fontWeight: '', padY: 4, padX: 4, lineH: 1.35, letterSp: 0,
+                    headGap: 12, footGap: 8
+                };
+                saveState(); renderSidebar(); renderSheets();
+                toast('ফুল PDF কন্ট্রোল ডিফল্টে রিসেট হয়েছে');
+            });
+            [
+                ['proPageBgInp', 'pageBg', null],
+                ['proTextColInp', 'textColor', null],
+                ['proBorderColInp', 'borderColor', null],
+                ['proThBgInp', 'thBg', null],
+                ['proThTextInp', 'thText', null],
+                ['proShadeColInp', 'shadeColor', null],
+                ['proBsSel', 'borderStyle', null],
+                ['proWeightSel', 'fontWeight', null],
+                ['proBwRng', 'borderW', 'proBwVal'],
+                ['proRadiusRng', 'radius', 'proRadiusVal'],
+                ['proPadYRng', 'padY', 'proPadYVal'],
+                ['proPadXRng', 'padX', 'proPadXVal'],
+                ['proLineHRng', 'lineH', 'proLineHVal'],
+                ['proLetterSpRng', 'letterSp', 'proLetterSpVal'],
+                ['proHeadGapRng', 'headGap', 'proHeadGapVal'],
+                ['proFootGapRng', 'footGap', 'proFootGapVal']
+            ].forEach(([id, key, valId]) => {
+                const el = document.getElementById(id);
+                if (!el) return;
+                const evt = el.tagName === 'SELECT' ? 'change' : 'input';
+                el.addEventListener(evt, e => {
+                    const ps = ensurePro();
+                    const isNum = el.type === 'range';
+                    ps[key] = isNum ? parseFloat(e.target.value) : e.target.value;
+                    if (valId) {
+                        const vb = document.getElementById(valId);
+                        if (vb) vb.textContent = ps[key];
+                    }
+                    saveState();
+                    renderSheets();
+                });
+            });
+
             document.getElementById('resetAlignBtn').addEventListener('click', () => {
                 state.design.align = { header: 'center', body: 'center', summary: 'left', footer: 'right' };
                 saveAlignPrefs(state.design.align);
@@ -9361,9 +10299,227 @@
                 }
                 if (tab.dataset.sttab === 'st-duty') renderInvigilatorsUI();
                 if (tab.dataset.sttab === 'st-shifts') renderShiftsUI();
+                if (tab.dataset.sttab === 'st-absent') renderAbsentCounterUI();
                 if (tab.dataset.sttab === 'st-share') refreshWhatsAppSummary();
             });
         });
+        document.getElementById('genRoomRangeBtn').addEventListener('click', () => {
+            const startN = parseIntSmart(document.getElementById('roomRangeStartInp').value);
+            const endN = parseIntSmart(document.getElementById('roomRangeEndInp').value);
+            if (isNaN(startN) || isNaN(endN) || startN < 1 || endN < startN) {
+                toast('সঠিক শুরুর ও শেষ কক্ষ নম্বর দিন');
+                return;
+            }
+            const count = endN - startN + 1;
+            if (count > 100) {
+                toast('একবারে সর্বোচ্চ ১০০টি কক্ষ তৈরি করা যাবে');
+                return;
+            }
+            pushUndoSnapshot();
+            const template = JSON.parse(JSON.stringify(state.rooms[state.activeRoom] || state.rooms[0]));
+            const created = [];
+            for (let num = startN; num <= endN; num++) {
+                const rm = JSON.parse(JSON.stringify(template));
+                rm.id = 'r-rng-' + Date.now() + '-' + num;
+                rm.title = `কক্ষ নং – ${formatNum(num, true)}`;
+                rm.overrides = {};
+                rm.summaryOverrides = {};
+                created.push(rm);
+            }
+            state.rooms = created;
+            state.activeRoom = 0;
+            saveState();
+            renderSidebar();
+            renderSheets();
+            toast(`${formatNum(created.length, true)}টি কক্ষ (${formatNum(startN, true)}–${formatNum(endN, true)}) তৈরি হয়েছে!`);
+        });
+
+        document.getElementById('showBoardBarChk').addEventListener('change', e => { state.design.showBoardBar = e.target.checked; saveState(); renderSheets(); });
+        document.getElementById('showBenchNumsChk').addEventListener('change', e => { state.design.showBenchNums = e.target.checked; saveState(); renderSheets(); });
+        document.getElementById('tablesHAlignSel').addEventListener('change', e => { state.design.tablesHAlign = e.target.value; saveState(); renderSheets(); });
+        document.getElementById('tablesVAlignSel').addEventListener('change', e => { state.design.tablesVAlign = e.target.value; saveState(); renderSheets(); });
+
+        function renderAbsentCounterUI() {
+            const strip = document.getElementById('stAbsentSummaryStrip');
+            const mount = document.getElementById('stAbsentRoomsMount');
+            if (!strip || !mount) return;
+            if (!state.absentRolls) state.absentRolls = {};
+            let total = 0, absent = 0;
+            const roomHtml = state.rooms.map((room, rIdx) => {
+                const rolls = [];
+                (room.blocks || []).forEach((blk, bIdx) => {
+                    const { grid } = buildMatrix(room, blk, bIdx);
+                    grid.forEach(row => row.forEach(cell => {
+                        if (cell.num !== null && !rolls.includes(cell.num)) rolls.push(cell.num);
+                    }));
+                });
+                rolls.sort((a, b) => a - b);
+                total += rolls.length;
+                const rAbs = rolls.filter(n => !!state.absentRolls[String(n)]).length;
+                absent += rAbs;
+                return `
+                    <div style="margin-top:10px; padding-top:8px; border-top:1px dashed var(--md-outline-variant);">
+                        <div style="display:flex; justify-content:space-between; font-size:0.82rem; font-weight:700;">
+                            <span>${esc(room.title || 'কক্ষ ' + formatNum(rIdx + 1, true))}</span>
+                            <span>উপস্থিত: ${formatNum(rolls.length - rAbs, true)} | অনুপস্থিত: ${formatNum(rAbs, true)}</span>
+                        </div>
+                        <div class="att-chip-grid">
+                            ${rolls.map(n => {
+                                const isAbs = !!state.absentRolls[String(n)];
+                                return `<button type="button" class="att-roll-chip ${isAbs ? 'absent' : ''}" data-togabs="${n}">${formatNum(n, state.design.bnDigits)}</button>`;
+                            }).join('')}
+                        </div>
+                    </div>
+                `;
+            }).join('');
+            strip.innerHTML = `
+                <div class="st-stat-tile"><span>মোট পরীক্ষার্থী</span><strong>${formatNum(total, true)}</strong></div>
+                <div class="st-stat-tile"><span>উপস্থিত</span><strong style="color:#16a34a;">${formatNum(total - absent, true)}</strong></div>
+                <div class="st-stat-tile ${absent ? 'has-err' : ''}"><span>অনুপস্থিত</span><strong>${formatNum(absent, true)}</strong></div>
+            `;
+            mount.innerHTML = roomHtml;
+            mount.querySelectorAll('[data-togabs]').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const key = btn.dataset.togabs;
+                    if (state.absentRolls[key]) delete state.absentRolls[key];
+                    else state.absentRolls[key] = true;
+                    saveState();
+                    renderAbsentCounterUI();
+                    if (state.viewMode === 'bundle-label') renderSheets();
+                });
+            });
+        }
+
+        document.getElementById('stClearAbsentBtn').addEventListener('click', () => {
+            state.absentRolls = {};
+            saveState();
+            renderAbsentCounterUI();
+            if (state.viewMode === 'bundle-label') renderSheets();
+            toast('সবাইকে উপস্থিত হিসেবে চিহ্নিত করা হয়েছে');
+        });
+
+        document.getElementById('stImportPasteBtn').addEventListener('click', () => {
+            const raw = (document.getElementById('stExcelPasteInp').value || '').trim();
+            if (!raw) { setCsvStatus('প্রথমে Excel বা Google Sheets থেকে কপি করা ডেটা পেস্ট করুন।', true); return; }
+            const mode = (document.getElementById('stCsvModeSel') && document.getElementById('stCsvModeSel').value) || 'replace';
+            const lines = raw.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+            const byRoom = new Map();
+            let studentCount = 0;
+            lines.forEach((line, idx) => {
+                const parts = line.includes('\t') ? line.split('\t').map(s => s.trim()) : parseCsvLine(line);
+                if (parts.length < 5) return;
+                const [roomTitle, loc, school, startRaw, endRaw, skipRaw = '', nameRaw = ''] = parts;
+                if (idx === 0 && /কক্ষ|room/i.test(roomTitle) && isNaN(parseIntSmart(startRaw))) return;
+                const start = formatNum(startRaw, false);
+                const end = formatNum(endRaw, false);
+                const skip = formatNum(skipRaw, false);
+                if (!roomTitle || !school || isNaN(parseIntSmart(start)) || isNaN(parseIntSmart(end))) return;
+                if (!byRoom.has(roomTitle)) {
+                    byRoom.set(roomTitle, {
+                        id: 'r-xl-' + Date.now() + '-' + byRoom.size,
+                        title: roomTitle, location: loc || '', sameLocAsPrev: false,
+                        pattern: 'column', seatsPerBench: 2, blocks: [{ rows: 1, cols: [] }],
+                        overrides: {}, summaryOverrides: {}
+                    });
+                }
+                byRoom.get(roomTitle).blocks[0].cols.push({ head: school, label: school, start, end, skip });
+                if (nameRaw && start === end) {
+                    if (!state.studentNames) state.studentNames = {};
+                    state.studentNames[start] = nameRaw;
+                }
+            });
+            const imported = Array.from(byRoom.values());
+            if (!imported.length) { setCsvStatus('কোনো বৈধ সারি পাওয়া যায়নি। কলাম ক্রম যাচাই করুন।', true); return; }
+            imported.forEach(r => {
+                const cols = r.blocks[0].cols;
+                r.seatsPerBench = Math.max(1, Math.min(12, cols.length));
+                r.blocks[0].rows = Math.max(1, ...cols.map(c => { const n = getRollList(c).length; studentCount += n; return n; }));
+            });
+            pushUndoSnapshot();
+            if (mode === 'append') {
+                state.rooms = [...state.rooms, ...imported];
+                state.activeRoom = state.rooms.length - imported.length;
+            } else {
+                state.rooms = imported;
+                state.activeRoom = 0;
+            }
+            saveState();
+            renderSidebar();
+            renderSheets();
+            setCsvStatus(`${formatNum(imported.length, true)}টি কক্ষ (${formatNum(studentCount, true)} জন) পেস্ট থেকে ইমপোর্ট হয়েছে!`);
+            toast(`${formatNum(imported.length, true)}টি কক্ষ ইমপোর্ট হয়েছে`);
+        });
+
+        document.getElementById('stPrintExamPackBtn').addEventListener('click', () => {
+            const stack = document.getElementById('sheetsStack');
+            if (!stack) return;
+            const prevMode = state.viewMode;
+            const parts = [];
+            parts.push(renderNoticeBoardHTML());
+            state.viewMode = 'room-wise';
+            const styleVars = buildStyleVars(1);
+            let grandTotal = 0;
+            state.rooms.forEach(r => grandTotal += getRoomWiseRows(r).totalNum);
+            parts.push(`<div class="sheet-scale-shell"><div ${getPaperAlignAttrs()} class="paper-sheet one-room-page ${state.design.pageFrame} ${getPdfPartClasses('room-wise')}" style="${styleVars}"><div class="sheet-inner">${renderRoomWisePageHTML(state.rooms.map((room, idx) => ({ room, idx })), true, grandTotal, 1, 1)}</div></div></div>`);
+            state.viewMode = 'door-sign';
+            parts.push(renderDoorSignSheetsHTML());
+            state.viewMode = 'seat-plan';
+            parts.push(state.rooms.map((room, idx) => `<div class="sheet-scale-shell"><div ${getPaperAlignAttrs()} class="paper-sheet one-room-page ${state.design.pageFrame} ${getPdfPartClasses('seat-plan')}" style="${styleVars}"><div class="sheet-inner">${renderSingleRoomContent(room, idx, false)}</div></div></div>`).join(''));
+            state.viewMode = 'attendance';
+            parts.push(renderAttendanceSheetsHTML());
+            state.viewMode = 'bundle-label';
+            parts.push(renderBundleLabelsHTML());
+            state.viewMode = prevMode;
+            stack.innerHTML = parts.join('');
+            document.getElementById('smartToolsModal').classList.remove('open');
+            applyPageCSS();
+            window.print();
+            setTimeout(() => renderSheets(), 400);
+        });
+
+        const imtEl = document.getElementById('inlineMiniToolbar');
+        let _activeEditableEl = null;
+        document.addEventListener('focusin', (e) => {
+            const target = e.target;
+            if (target && target.getAttribute && target.getAttribute('contenteditable') === 'true' && target.closest('#sheetsStack')) {
+                _activeEditableEl = target;
+                const rect = target.getBoundingClientRect();
+                imtEl.style.top = Math.max(8, rect.top - 42) + 'px';
+                imtEl.style.left = Math.max(8, Math.min(window.innerWidth - 210, rect.left)) + 'px';
+                imtEl.classList.add('open');
+            }
+        });
+        document.getElementById('imtBoldBtn').addEventListener('mousedown', (e) => {
+            e.preventDefault();
+            if (!_activeEditableEl) return;
+            const cur = window.getComputedStyle(_activeEditableEl).fontWeight;
+            _activeEditableEl.style.fontWeight = (cur === '700' || parseInt(cur, 10) >= 600) ? '400' : '700';
+        });
+        document.getElementById('imtLargerBtn').addEventListener('mousedown', (e) => {
+            e.preventDefault();
+            if (!_activeEditableEl) return;
+            const cur = parseFloat(window.getComputedStyle(_activeEditableEl).fontSize) || 14;
+            _activeEditableEl.style.fontSize = Math.min(48, cur + 1.5) + 'px';
+        });
+        document.getElementById('imtSmallerBtn').addEventListener('mousedown', (e) => {
+            e.preventDefault();
+            if (!_activeEditableEl) return;
+            const cur = parseFloat(window.getComputedStyle(_activeEditableEl).fontSize) || 14;
+            _activeEditableEl.style.fontSize = Math.max(8, cur - 1.5) + 'px';
+        });
+        document.getElementById('imtColorInp').addEventListener('input', (e) => {
+            if (_activeEditableEl) _activeEditableEl.style.color = e.target.value;
+        });
+        document.getElementById('imtCloseBtn').addEventListener('mousedown', (e) => {
+            e.preventDefault();
+            imtEl.classList.remove('open');
+        });
+        document.addEventListener('mousedown', (e) => {
+            if (imtEl.classList.contains('open') && !imtEl.contains(e.target) && !(e.target.closest && e.target.closest('[contenteditable="true"]'))) {
+                imtEl.classList.remove('open');
+            }
+        });
+
         /* =====================================================================
            INVIGILATOR DUTY ROSTER, MULTI-SHIFT SWITCHER & WHATSAPP SUMMARY
            ===================================================================== */
