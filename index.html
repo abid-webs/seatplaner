@@ -50,6 +50,66 @@
         .paper-sheet.pdf-hide-frame::before,
         .paper-sheet.pdf-hide-frame::after { display: none !important; }
 
+
+        /* PER-MODE PDF PARTS MANAGER (ACTIVE / REMOVE) */
+        .pdf-mode-tabs {
+            display: flex; gap: 5px; overflow-x: auto; scrollbar-width: none;
+            padding-bottom: 6px; margin-bottom: 8px;
+            border-bottom: 1px solid var(--md-outline-variant);
+        }
+        .pdf-mode-tabs::-webkit-scrollbar { display: none; }
+        .pdf-mtab {
+            border: 1px solid var(--md-outline-variant); background: var(--md-surface);
+            color: var(--md-on-surface-variant); border-radius: 999px;
+            padding: 4px 10px; font-family: var(--ui-font); font-size: 0.74rem; font-weight: 700;
+            cursor: pointer; white-space: nowrap; flex-shrink: 0; transition: all 0.14s ease;
+        }
+        .pdf-mtab.active {
+            background: var(--md-primary); color: var(--md-on-primary); border-color: var(--md-primary);
+        }
+        .pdf-parts-grid {
+            display: grid; grid-template-columns: 1fr 1fr; gap: 6px;
+        }
+        @media (max-width: 420px) { .pdf-parts-grid { grid-template-columns: 1fr; } }
+        .pdf-part-chip {
+            display: flex; align-items: center; justify-content: space-between; gap: 6px;
+            padding: 6px 9px; border-radius: 10px; cursor: pointer; user-select: none;
+            border: 1.5px solid var(--md-primary); background: var(--md-primary-container);
+            color: var(--md-on-primary-container); font-family: var(--ui-font);
+            font-size: 0.77rem; font-weight: 700; transition: all 0.14s ease; text-align: left;
+        }
+        .pdf-part-chip .pp-state {
+            font-size: 0.66rem; padding: 1px 6px; border-radius: 999px;
+            background: var(--md-primary); color: var(--md-on-primary); flex-shrink: 0;
+        }
+        .pdf-part-chip.removed {
+            border-color: var(--md-outline-variant); background: var(--md-surface);
+            color: var(--md-on-surface-variant); text-decoration: line-through; opacity: 0.78;
+        }
+        .pdf-part-chip.removed .pp-state {
+            background: var(--md-error-container); color: var(--md-on-error-container);
+            text-decoration: none;
+        }
+        .pdf-parts-actions {
+            display: flex; gap: 6px; margin-top: 8px; flex-wrap: wrap;
+        }
+
+        /* EXTRA HIDE CLASSES FOR MODE-SPECIFIC PDF PARTS */
+        .paper-sheet.pdf-hide-qr .qr-mini-box,
+        .paper-sheet.pdf-hide-qr .seat-sheet-qr { display: none !important; }
+        .paper-sheet.pdf-hide-st-school .sticker-school { display: none !important; }
+        .paper-sheet.pdf-hide-st-pos .sticker-seat { display: none !important; }
+        .paper-sheet.pdf-hide-st-head .sheet-header { display: none !important; }
+        .paper-sheet.pdf-hide-ds-arrow .door-poster-arrow { display: none !important; }
+        .paper-sheet.pdf-hide-ds-loc .door-poster-loc { display: none !important; }
+        .paper-sheet.pdf-hide-ds-total .door-total-pill { display: none !important; }
+        .paper-sheet.pdf-hide-ds-invig .door-invig-line { display: none !important; }
+        .paper-sheet.pdf-hide-ds-room .door-poster-room-wrap { display: none !important; }
+        .paper-sheet.pdf-hide-rw-schoolsum .rw-school-sum-box { display: none !important; }
+        .paper-sheet.pdf-hide-rw-pagenum .rw-page-num { display: none !important; }
+        .paper-sheet.pdf-hide-rw-grand .rw-grand-row { display: none !important; }
+        .paper-sheet.pdf-hide-rw-subtitle .rw-subtitle { display: none !important; }
+
         /* EXTRA MODE SCOPING */
         body[data-view-mode="stickers"] [data-mode-only]:not([data-mode-only~="stickers"]),
         body[data-view-mode="attendance"] [data-mode-only]:not([data-mode-only~="attendance"]),
@@ -3705,21 +3765,20 @@
                         </label>
                     </div>
 
-                    <div class="m-card">
+                    <div class="m-card" id="pdfPartsManagerCard">
                         <div class="m-card-head">
-                            <span class="head-title-ico"><span class="material-symbols-outlined">visibility</span>PDF-এর অংশসমূহ (অন/অফ)</span>
+                            <span class="head-title-ico"><span class="material-symbols-outlined">tune</span>PDF অংশ নিয়ন্ত্রণ (Active / Remove)</span>
+                            <span class="mode-ctx-badge" id="pdfMgrActiveCount">সব চালু</span>
                         </div>
-                        <div class="row-2">
-                            <label class="switch-line" style="min-height:28px; font-size:0.78rem;"><span>প্রতিষ্ঠানের নাম</span><input type="checkbox" id="pdfPartInstChk"></label>
-                            <label class="switch-line" style="min-height:28px; font-size:0.78rem;"><span>কেন্দ্র / ঠিকানা</span><input type="checkbox" id="pdfPartAddrChk"></label>
-                            <label class="switch-line" style="min-height:28px; font-size:0.78rem;"><span>উপ-শিরোনাম</span><input type="checkbox" id="pdfPartExamChk"></label>
-                            <label class="switch-line" style="min-height:28px; font-size:0.78rem;"><span>তারিখ ও সময়</span><input type="checkbox" id="pdfPartDateTimeChk"></label>
-                            <label class="switch-line" style="min-height:28px; font-size:0.78rem;"><span>কক্ষ নম্বর ব্যাজ</span><input type="checkbox" id="pdfPartRoomChk"></label>
-                            <label class="switch-line" style="min-height:28px; font-size:0.78rem;"><span>বুলেট নোট</span><input type="checkbox" id="pdfPartNotesChk"></label>
-                            <label class="switch-line" style="min-height:28px; font-size:0.78rem;"><span>স্বাক্ষর অংশ</span><input type="checkbox" id="pdfPartSigChk"></label>
-                            <label class="switch-line" style="min-height:28px; font-size:0.78rem;"><span>কেন্দ্র কোড</span><input type="checkbox" id="pdfPartCodeChk"></label>
-                            <label class="switch-line" style="min-height:28px; font-size:0.78rem;"><span>কাস্টম লেখা</span><input type="checkbox" id="pdfPartCustomChk"></label>
-                            <label class="switch-line" style="min-height:28px; font-size:0.78rem;"><span>পেজ ফ্রেম</span><input type="checkbox" id="pdfPartFrameChk"></label>
+                        <div class="pdf-mode-tabs" id="pdfModeTabsMount"></div>
+                        <div class="pdf-parts-grid" id="pdfPartsGridMount"></div>
+                        <div class="pdf-parts-actions">
+                            <button type="button" class="md-btn md-btn-tonal md-btn-sm" id="pdfPartsEnableAllBtn" style="flex:1; min-height:30px;">
+                                <span class="material-symbols-outlined" style="font-size:15px;">check_circle</span>সব Active করুন
+                            </button>
+                            <button type="button" class="md-btn md-btn-outlined md-btn-sm" id="pdfPartsMinimalBtn" style="flex:1; min-height:30px;">
+                                <span class="material-symbols-outlined" style="font-size:15px;">filter_alt</span>ন্যূনতম প্রিন্ট
+                            </button>
                         </div>
                     </div>
 
@@ -6236,20 +6295,170 @@
         }
 
 
-        function getPdfPartClasses() {
-            const p = state.design.pdfParts || {};
+        const PDF_MODE_DEFS = [
+            {
+                id: 'seat-plan', label: 'আসন বিন্যাস',
+                parts: [
+                    { key: 'showInst', label: 'প্রতিষ্ঠানের নাম', cls: 'pdf-hide-inst', core: true },
+                    { key: 'showAddr', label: 'কেন্দ্র / ঠিকানা', cls: 'pdf-hide-addr', core: false },
+                    { key: 'showExam', label: 'উপ-শিরোনাম', cls: 'pdf-hide-exam', core: false },
+                    { key: 'showDateTime', label: 'তারিখ ও সময়', cls: 'pdf-hide-datetime', core: false },
+                    { key: 'showRoom', label: 'কক্ষ নম্বর ব্যাজ', cls: 'pdf-hide-room', core: true },
+                    { key: 'showNotes', label: 'বুলেট নোট', cls: 'pdf-hide-notes', core: false },
+                    { key: 'showCustom', label: 'কাস্টম লেখা', cls: 'pdf-hide-custom', core: false },
+                    { key: 'showQr', label: 'QR কোড', cls: 'pdf-hide-qr', core: false },
+                    { key: 'showSig', label: 'স্বাক্ষর অংশ', cls: 'pdf-hide-sig', core: true },
+                    { key: 'showCode', label: 'কেন্দ্র কোড', cls: 'pdf-hide-center-code', core: false },
+                    { key: 'showFrame', label: 'পেজ ফ্রেম', cls: 'pdf-hide-frame', core: false }
+                ]
+            },
+            {
+                id: 'room-wise', label: 'কক্ষ ভিত্তিক তালিকা',
+                parts: [
+                    { key: 'showInst', label: 'প্রতিষ্ঠানের নাম', cls: 'pdf-hide-inst', core: true },
+                    { key: 'showAddr', label: 'কেন্দ্র / ঠিকানা', cls: 'pdf-hide-addr', core: false },
+                    { key: 'showSubtitle', label: 'তালিকার শিরোনাম', cls: 'pdf-hide-rw-subtitle', core: true },
+                    { key: 'showDateTime', label: 'তারিখ ও সময়', cls: 'pdf-hide-datetime', core: false },
+                    { key: 'showGrand', label: 'সর্বমোট সারি', cls: 'pdf-hide-rw-grand', core: true },
+                    { key: 'showSchoolSum', label: 'বিদ্যালয়/শ্রেণি সারাংশ', cls: 'pdf-hide-rw-schoolsum', core: false },
+                    { key: 'showPageNum', label: 'পৃষ্ঠা নম্বর', cls: 'pdf-hide-rw-pagenum', core: false },
+                    { key: 'showSig', label: 'স্বাক্ষর অংশ', cls: 'pdf-hide-sig', core: true },
+                    { key: 'showCode', label: 'কেন্দ্র কোড', cls: 'pdf-hide-center-code', core: false },
+                    { key: 'showFrame', label: 'পেজ ফ্রেম', cls: 'pdf-hide-frame', core: false }
+                ]
+            },
+            {
+                id: 'stickers', label: 'স্টিকার',
+                parts: [
+                    { key: 'showStHead', label: 'উপরের শিরোনাম', cls: 'pdf-hide-st-head', core: false },
+                    { key: 'showRoom', label: 'কক্ষ নম্বর', cls: 'pdf-hide-room', core: true },
+                    { key: 'showStSchool', label: 'বিদ্যালয় / শ্রেণির নাম', cls: 'pdf-hide-st-school', core: true },
+                    { key: 'showStPos', label: 'আসন অবস্থান (টেবিল/বেঞ্চ)', cls: 'pdf-hide-st-pos', core: false },
+                    { key: 'showFrame', label: 'পেজ ফ্রেম', cls: 'pdf-hide-frame', core: false }
+                ]
+            },
+            {
+                id: 'attendance', label: 'হাজিরা শিট',
+                parts: [
+                    { key: 'showInst', label: 'প্রতিষ্ঠানের নাম', cls: 'pdf-hide-inst', core: true },
+                    { key: 'showAddr', label: 'কেন্দ্র / ঠিকানা', cls: 'pdf-hide-addr', core: false },
+                    { key: 'showExam', label: 'শিরোনাম', cls: 'pdf-hide-exam', core: true },
+                    { key: 'showDateTime', label: 'তারিখ ও সময়', cls: 'pdf-hide-datetime', core: false },
+                    { key: 'showRoom', label: 'কক্ষ নম্বর', cls: 'pdf-hide-room', core: true },
+                    { key: 'showSig', label: 'স্বাক্ষর অংশ', cls: 'pdf-hide-sig', core: true },
+                    { key: 'showCode', label: 'কেন্দ্র কোড', cls: 'pdf-hide-center-code', core: false },
+                    { key: 'showFrame', label: 'পেজ ফ্রেম', cls: 'pdf-hide-frame', core: false }
+                ]
+            },
+            {
+                id: 'notice', label: 'নোটিশ বোর্ড',
+                parts: [
+                    { key: 'showInst', label: 'প্রতিষ্ঠানের নাম', cls: 'pdf-hide-inst', core: true },
+                    { key: 'showAddr', label: 'কেন্দ্র / ঠিকানা', cls: 'pdf-hide-addr', core: false },
+                    { key: 'showExam', label: 'শিরোনাম', cls: 'pdf-hide-exam', core: true },
+                    { key: 'showDateTime', label: 'তারিখ ও সময়', cls: 'pdf-hide-datetime', core: false },
+                    { key: 'showNotes', label: 'নির্দেশনা বার্তা', cls: 'pdf-hide-notes', core: false },
+                    { key: 'showQr', label: 'QR কোড', cls: 'pdf-hide-qr', core: false },
+                    { key: 'showSig', label: 'স্বাক্ষর অংশ', cls: 'pdf-hide-sig', core: true },
+                    { key: 'showCode', label: 'কেন্দ্র কোড', cls: 'pdf-hide-center-code', core: false },
+                    { key: 'showFrame', label: 'পেজ ফ্রেম', cls: 'pdf-hide-frame', core: false }
+                ]
+            },
+            {
+                id: 'door-sign', label: 'দরজার পোস্টার',
+                parts: [
+                    { key: 'showInst', label: 'প্রতিষ্ঠানের নাম', cls: 'pdf-hide-inst', core: true },
+                    { key: 'showAddr', label: 'কেন্দ্র / ঠিকানা', cls: 'pdf-hide-addr', core: false },
+                    { key: 'showDateTime', label: 'তারিখ ও সময়', cls: 'pdf-hide-datetime', core: false },
+                    { key: 'showDsRoom', label: 'কক্ষ নম্বর ব্যানার', cls: 'pdf-hide-ds-room', core: true },
+                    { key: 'showDsArrow', label: 'দিকনির্দেশনা (Arrow)', cls: 'pdf-hide-ds-arrow', core: false },
+                    { key: 'showDsLoc', label: 'কক্ষের অবস্থান', cls: 'pdf-hide-ds-loc', core: true },
+                    { key: 'showDsTotal', label: 'মোট পরীক্ষার্থী ব্যাজ', cls: 'pdf-hide-ds-total', core: true },
+                    { key: 'showDsInvig', label: 'পরিদর্শকের নাম', cls: 'pdf-hide-ds-invig', core: false },
+                    { key: 'showQr', label: 'QR কোড', cls: 'pdf-hide-qr', core: false }
+                ]
+            }
+        ];
+
+        function ensurePdfPartsByMode() {
+            if (!state.design.pdfPartsByMode || typeof state.design.pdfPartsByMode !== 'object') {
+                state.design.pdfPartsByMode = {};
+            }
+            const legacy = state.design.pdfParts || {};
+            PDF_MODE_DEFS.forEach(def => {
+                if (!state.design.pdfPartsByMode[def.id] || typeof state.design.pdfPartsByMode[def.id] !== 'object') {
+                    const obj = {};
+                    def.parts.forEach(p => {
+                        obj[p.key] = Object.prototype.hasOwnProperty.call(legacy, p.key) ? legacy[p.key] !== false : true;
+                    });
+                    state.design.pdfPartsByMode[def.id] = obj;
+                } else {
+                    def.parts.forEach(p => {
+                        if (!Object.prototype.hasOwnProperty.call(state.design.pdfPartsByMode[def.id], p.key)) {
+                            state.design.pdfPartsByMode[def.id][p.key] = true;
+                        }
+                    });
+                }
+            });
+            return state.design.pdfPartsByMode;
+        }
+
+        function getPdfPartClasses(modeOverride) {
+            const mode = modeOverride || state.viewMode || 'seat-plan';
+            const def = PDF_MODE_DEFS.find(d => d.id === mode) || PDF_MODE_DEFS[0];
+            const store = ensurePdfPartsByMode()[def.id] || {};
             const cls = [];
-            if (p.showInst === false) cls.push('pdf-hide-inst');
-            if (p.showAddr === false) cls.push('pdf-hide-addr');
-            if (p.showExam === false) cls.push('pdf-hide-exam');
-            if (p.showDateTime === false) cls.push('pdf-hide-datetime');
-            if (p.showRoom === false) cls.push('pdf-hide-room');
-            if (p.showNotes === false) cls.push('pdf-hide-notes');
-            if (p.showSig === false) cls.push('pdf-hide-sig');
-            if (p.showCode === false) cls.push('pdf-hide-center-code');
-            if (p.showCustom === false) cls.push('pdf-hide-custom');
-            if (p.showFrame === false) cls.push('pdf-hide-frame');
+            def.parts.forEach(p => {
+                if (store[p.key] === false) cls.push(p.cls);
+            });
             return cls.join(' ');
+        }
+
+        let pdfMgrTabMode = null;
+        function renderPdfPartsManager() {
+            const tabsMount = document.getElementById('pdfModeTabsMount');
+            const gridMount = document.getElementById('pdfPartsGridMount');
+            const badge = document.getElementById('pdfMgrActiveCount');
+            if (!tabsMount || !gridMount) return;
+            const activeMode = pdfMgrTabMode || state.viewMode || 'seat-plan';
+            const def = PDF_MODE_DEFS.find(d => d.id === activeMode) || PDF_MODE_DEFS[0];
+            const allStore = ensurePdfPartsByMode();
+            const modeStore = allStore[def.id];
+
+            tabsMount.innerHTML = PDF_MODE_DEFS.map(d => `
+                <button type="button" class="pdf-mtab ${d.id === def.id ? 'active' : ''}" data-pdfmtab="${d.id}">${esc(d.label)}</button>
+            `).join('');
+            tabsMount.querySelectorAll('[data-pdfmtab]').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    pdfMgrTabMode = btn.dataset.pdfmtab;
+                    renderPdfPartsManager();
+                });
+            });
+
+            let activeCount = 0;
+            gridMount.innerHTML = def.parts.map(p => {
+                const isOn = modeStore[p.key] !== false;
+                if (isOn) activeCount++;
+                return `
+                    <button type="button" class="pdf-part-chip ${isOn ? '' : 'removed'}" data-pdfpartkey="${p.key}">
+                        <span>${esc(p.label)}</span>
+                        <span class="pp-state">${isOn ? 'Active' : 'Removed'}</span>
+                    </button>
+                `;
+            }).join('');
+            if (badge) {
+                badge.textContent = `${formatNum(activeCount, true)}/${formatNum(def.parts.length, true)} Active`;
+            }
+
+            gridMount.querySelectorAll('[data-pdfpartkey]').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const k = btn.dataset.pdfpartkey;
+                    modeStore[k] = modeStore[k] === false ? true : false;
+                    saveState();
+                    renderPdfPartsManager();
+                    renderSheets();
+                });
+            });
         }
 
         function findRollConflicts() {
@@ -6563,7 +6772,7 @@
                                 <div class="door-poster-foot">
                                     <div>
                                         <div class="door-total-pill">মোট পরীক্ষার্থী: ${formatNum(rw.totalNum, true)} জন</div>
-                                        ${cfg.showInvig && room.invigilator ? `<div style="font-size:14px; font-weight:700; margin-top:8px; color:#334155;">কক্ষ পরিদর্শক: ${esc(room.invigilator)}</div>` : ''}
+                                        ${cfg.showInvig && room.invigilator ? `<div class="door-invig-line" style="font-size:14px; font-weight:700; margin-top:8px; color:#334155;">কক্ষ পরিদর্শক: ${esc(room.invigilator)}</div>` : ''}
                                     </div>
                                     ${cfg.showQr !== false ? renderQrBox(buildRoomQrText(room, rIdx), 'কক্ষ তথ্য QR', 92) : ''}
                                 </div>
@@ -7155,17 +7364,7 @@
             }
             document.querySelectorAll('.vm-btn').forEach(b => b.classList.toggle('active', b.dataset.mode === activeMode));
 
-            const pp = state.design.pdfParts || {};
-            [
-                ['pdfPartInstChk', 'showInst'], ['pdfPartAddrChk', 'showAddr'],
-                ['pdfPartExamChk', 'showExam'], ['pdfPartDateTimeChk', 'showDateTime'],
-                ['pdfPartRoomChk', 'showRoom'], ['pdfPartNotesChk', 'showNotes'],
-                ['pdfPartSigChk', 'showSig'], ['pdfPartCodeChk', 'showCode'],
-                ['pdfPartCustomChk', 'showCustom'], ['pdfPartFrameChk', 'showFrame']
-            ].forEach(([id, key]) => {
-                const el = document.getElementById(id);
-                if (el) el.checked = pp[key] !== false;
-            });
+            renderPdfPartsManager();
 
             document.getElementById('stColsSel').value = String((state.stickers && state.stickers.cols) || 4);
             document.getElementById('stScopeSel').value = (state.stickers && state.stickers.scope) || 'all';
@@ -7685,6 +7884,7 @@
                 btn.addEventListener('click', () => {
                     const validModes = ['seat-plan', 'room-wise', 'stickers', 'attendance', 'notice', 'door-sign'];
                     state.viewMode = validModes.includes(btn.dataset.mode) ? btn.dataset.mode : 'seat-plan';
+                    pdfMgrTabMode = state.viewMode;
                     document.body.dataset.viewMode = state.viewMode;
                     if (state.viewMode !== 'seat-plan') {
                         const activeTab = document.querySelector('.nav-tab.active');
@@ -8292,21 +8492,25 @@
             renderSheets();
         });
 
-        [
-            ['pdfPartInstChk', 'showInst'], ['pdfPartAddrChk', 'showAddr'],
-            ['pdfPartExamChk', 'showExam'], ['pdfPartDateTimeChk', 'showDateTime'],
-            ['pdfPartRoomChk', 'showRoom'], ['pdfPartNotesChk', 'showNotes'],
-            ['pdfPartSigChk', 'showSig'], ['pdfPartCodeChk', 'showCode'],
-            ['pdfPartCustomChk', 'showCustom'], ['pdfPartFrameChk', 'showFrame']
-        ].forEach(([id, key]) => {
-            const el = document.getElementById(id);
-            if (!el) return;
-            el.addEventListener('change', (e) => {
-                if (!state.design.pdfParts) state.design.pdfParts = {};
-                state.design.pdfParts[key] = e.target.checked;
-                saveState();
-                renderSheets();
-            });
+        document.getElementById('pdfPartsEnableAllBtn').addEventListener('click', () => {
+            const activeMode = pdfMgrTabMode || state.viewMode || 'seat-plan';
+            const def = PDF_MODE_DEFS.find(d => d.id === activeMode) || PDF_MODE_DEFS[0];
+            const store = ensurePdfPartsByMode()[def.id];
+            def.parts.forEach(p => { store[p.key] = true; });
+            saveState();
+            renderPdfPartsManager();
+            renderSheets();
+            toast(`${def.label}: সব অংশ Active করা হয়েছে`);
+        });
+        document.getElementById('pdfPartsMinimalBtn').addEventListener('click', () => {
+            const activeMode = pdfMgrTabMode || state.viewMode || 'seat-plan';
+            const def = PDF_MODE_DEFS.find(d => d.id === activeMode) || PDF_MODE_DEFS[0];
+            const store = ensurePdfPartsByMode()[def.id];
+            def.parts.forEach(p => { store[p.key] = !!p.core; });
+            saveState();
+            renderPdfPartsManager();
+            renderSheets();
+            toast(`${def.label}: ন্যূনতম প্রিন্ট মোড চালু হয়েছে`);
         });
 
         document.getElementById('stColsSel').addEventListener('change', e => { state.stickers.cols = +e.target.value; saveState(); renderSheets(); });
