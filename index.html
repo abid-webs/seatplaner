@@ -1740,20 +1740,58 @@
             object-fit: contain;
         }
 
-        /* Direct Click-to-Edit on Sheet */
+        /* Direct Click-to-Edit on Sheet (Works across ALL themes) */
         [contenteditable="true"] {
             outline: none;
             border-radius: 3px;
-            cursor: text;
+            cursor: text !important;
+            position: relative;
+            z-index: 2;
+            pointer-events: auto !important;
+            user-select: text !important;
+            -webkit-user-select: text !important;
+            caret-color: currentColor;
+            min-width: 14px;
+            min-height: 1em;
         }
         [contenteditable="true"]:hover {
-            background-color: rgba(26, 86, 219, 0.08);
-            box-shadow: inset 0 0 0 1px rgba(26, 86, 219, 0.35);
+            background-color: rgba(26, 86, 219, 0.09);
+            box-shadow: inset 0 0 0 1px rgba(26, 86, 219, 0.45);
         }
         [contenteditable="true"]:focus {
-            background-color: rgba(26, 86, 219, 0.14);
-            box-shadow: inset 0 0 0 1.5px #1a56db;
+            background-color: rgba(26, 86, 219, 0.16);
+            box-shadow: inset 0 0 0 2px #1a56db;
+            z-index: 5;
         }
+        /* High-contrast focus ring on dark/colored theme headers & table headers */
+        .head-ribbon [contenteditable="true"]:hover,
+        .head-split .split-room-box[contenteditable="true"]:hover,
+        .head-stripe .h-room[contenteditable="true"]:hover,
+        .pill-room[contenteditable="true"]:hover,
+        .b-modern th[contenteditable="true"]:hover,
+        .b-ribbon th[contenteditable="true"]:hover,
+        .b-soft th[contenteditable="true"]:hover,
+        .sum-kpi-head [contenteditable="true"]:hover {
+            background-color: rgba(255, 255, 255, 0.18);
+            box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, 0.72);
+        }
+        .head-ribbon [contenteditable="true"]:focus,
+        .head-split .split-room-box[contenteditable="true"]:focus,
+        .head-stripe .h-room[contenteditable="true"]:focus,
+        .pill-room[contenteditable="true"]:focus,
+        .b-modern th[contenteditable="true"]:focus,
+        .b-ribbon th[contenteditable="true"]:focus,
+        .b-soft th[contenteditable="true"]:focus,
+        .sum-kpi-head [contenteditable="true"]:focus {
+            background-color: rgba(255, 255, 255, 0.24);
+            box-shadow: inset 0 0 0 2px #fbbf24;
+        }
+        /* Prevent invisible right spacer logo from blocking clicks on centered header text */
+        .header-logo-box[aria-hidden="true"] {
+            pointer-events: none !important;
+        }
+        /* Prevent drag-and-drop glitches on overflow/table wrappers */
+        .seat-table th, .seat-table td { position: relative; }
 
         /* Custom Free Text Blocks */
         .custom-text-item {
@@ -6634,8 +6672,8 @@
                         <div class="paper-sheet one-room-page ${design.pageFrame} ${pdfCls}" style="${styleVars}">
                             <div class="sheet-inner">
                                 <div class="sheet-header" style="text-align:center; margin-bottom:8px;">
-                                    <div class="h-inst" style="font-size:17px;">${esc(inst.name)}</div>
-                                    <div class="h-addr" style="font-size:12px;">${esc(inst.addr)}</div>
+                                    <div class="h-inst" style="font-size:17px;" contenteditable="true" data-inst="name">${esc(inst.name)}</div>
+                                    <div class="h-addr" style="font-size:12px;" contenteditable="true" data-inst="addr">${esc(inst.addr)}</div>
                                     <div class="h-exam" style="font-size:13px; font-weight:700;">উপস্থিতি ও খাতা জমা নেওয়ার শিট</div>
                                     ${dtText ? `<div class="h-datetime" style="font-size:11.5px; margin-top:2px;">${esc(dtText)}</div>` : ''}
                                     <div class="h-room" style="font-size:13px; font-weight:800; margin-top:4px;">${esc(room.title || `কক্ষ ${formatNum(rIdx + 1, true)}`)}${room.location ? ` — ${esc((room.location || '').replace(/\n/g, ' '))}` : ''} (মোট: ${formatNum(rows.length, true)} জন)</div>
@@ -6665,8 +6703,8 @@
                                 <div class="sig-row" style="display:flex; justify-content:space-between; margin-top:var(--sig-pad-top, 52px); font-size:12px;">
                                     <div>কক্ষ পরিদর্শকের স্বাক্ষর${room.invigilator ? `<div class="invig-chip-line">${esc(room.invigilator)}</div>` : ''}</div>
                                     <div style="text-align:center;">
-                                        <strong>${esc(inst.sigName)}</strong>
-                                        <div class="sig-code">${esc(inst.centerCode || '')}</div>
+                                        <strong contenteditable="true" data-inst="sigName">${esc(inst.sigName)}</strong>
+                                        <div class="sig-code" contenteditable="true" data-inst="centerCode">${esc(inst.centerCode || '')}</div>
                                     </div>
                                 </div>
                             </div>
@@ -6710,8 +6748,8 @@
                     <div class="paper-sheet one-room-page ${design.pageFrame} ${pdfCls}" style="${styleVars}">
                         <div class="sheet-inner">
                             <div class="sheet-header" style="text-align:center; border-bottom:2.5px solid #0f172a; padding-bottom:8px; margin-bottom:10px;">
-                                <div class="h-inst" style="font-size:21px; font-weight:800;">${esc(inst.name)}</div>
-                                <div class="h-addr" style="font-size:13px;">${esc(inst.addr)}</div>
+                                <div class="h-inst" style="font-size:21px; font-weight:800;" contenteditable="true" data-inst="name">${esc(inst.name)}</div>
+                                <div class="h-addr" style="font-size:13px;" contenteditable="true" data-inst="addr">${esc(inst.addr)}</div>
                                 <div class="h-exam" style="font-size:15px; font-weight:700; margin-top:2px;">নোটিশ বোর্ড — আসন বিন্যাস সূচি (মোট: ${formatNum(grandTotal, true)} জন)</div>
                                 ${dtText ? `<div class="h-datetime" style="font-size:12.5px; margin-top:2px;">${esc(dtText)}</div>` : ''}
                             </div>
@@ -6722,8 +6760,8 @@
                             <div class="sig-row" style="display:flex; align-items:flex-end; justify-content:space-between; gap:12px; margin-top:var(--sig-pad-top, 52px); font-size:12px;">
                                 ${cfg.showQr !== false ? renderQrBox(buildNoticeQrText(), 'QR সূচি', 72) : '<span></span>'}
                                 <div style="text-align:right;">
-                                    <strong>${esc(inst.sigName)}</strong>
-                                    <div class="sig-code">${esc(inst.centerCode || '')}</div>
+                                    <strong contenteditable="true" data-inst="sigName">${esc(inst.sigName)}</strong>
+                                    <div class="sig-code" contenteditable="true" data-inst="centerCode">${esc(inst.centerCode || '')}</div>
                                 </div>
                             </div>
                         </div>
@@ -6751,15 +6789,15 @@
                             <div class="door-poster">
                                 <div>
                                     <div class="door-poster-top">
-                                        <div class="h-inst" style="font-size:22px; font-weight:800;">${esc(inst.name)}</div>
-                                        <div class="h-addr" style="font-size:15px; font-weight:600; margin-top:2px;">${esc(inst.addr)}</div>
+                                        <div class="h-inst" style="font-size:22px; font-weight:800;" contenteditable="true" data-inst="name">${esc(inst.name)}</div>
+                                        <div class="h-addr" style="font-size:15px; font-weight:600; margin-top:2px;" contenteditable="true" data-inst="addr">${esc(inst.addr)}</div>
                                         ${dtText ? `<div class="h-datetime" style="font-size:13.5px; margin-top:3px; color:#334155;">${esc(dtText)}</div>` : ''}
                                     </div>
                                     <div class="door-poster-room-wrap">
-                                        <div class="door-poster-room">${esc(room.title || `কক্ষ ${formatNum(rIdx + 1, true)}`)}</div>
+                                        <div class="door-poster-room" contenteditable="true" data-ridx="${rIdx}" data-roomtitle="1">${esc(room.title || `কক্ষ ${formatNum(rIdx + 1, true)}`)}</div>
                                         ${arrow ? `<div class="door-poster-arrow">${esc(arrow)}</div>` : ''}
                                     </div>
-                                    ${loc ? `<div class="door-poster-loc">অবস্থান: ${esc(loc)}</div>` : ''}
+                                    ${loc ? `<div class="door-poster-loc" contenteditable="true" data-ridx="${rIdx}" data-roomloc="1">${esc(loc)}</div>` : ''}
                                     <div class="door-poster-schools">
                                         ${rw.rows.map(item => `
                                             <div class="door-school-box">
@@ -6797,21 +6835,25 @@
 
             if (state.viewMode === 'stickers') {
                 stack.innerHTML = renderStickersSheetsHTML();
+                bindSheetEditEvents();
                 updateScaleLayout();
                 return;
             }
             if (state.viewMode === 'attendance') {
                 stack.innerHTML = renderAttendanceSheetsHTML();
+                bindSheetEditEvents();
                 updateScaleLayout();
                 return;
             }
             if (state.viewMode === 'notice') {
                 stack.innerHTML = renderNoticeBoardHTML();
+                bindSheetEditEvents();
                 updateScaleLayout();
                 return;
             }
             if (state.viewMode === 'door-sign') {
                 stack.innerHTML = renderDoorSignSheetsHTML();
+                bindSheetEditEvents();
                 updateScaleLayout();
                 return;
             }
@@ -6947,6 +6989,11 @@
                     renderSheets();
                 });
                 td.addEventListener('dragstart', (e) => {
+                    // Allow normal text selection/editing when the cell is already focused
+                    if (document.activeElement === td) {
+                        e.preventDefault();
+                        return;
+                    }
                     dragSrcCell = {
                         rIdx: +td.dataset.ridx,
                         b: +td.dataset.b,
