@@ -1486,13 +1486,21 @@
             padding: 3px 2px;
             font-size: calc(var(--fs-cell) * var(--doc-scale));
             line-height: 1.18;
+            overflow-wrap: anywhere;
             word-break: break-word;
         }
 
         .seat-table th {
             font-weight: 700;
             font-size: calc(var(--fs-th) * var(--doc-scale));
-            height: calc((var(--cell-h) + 4px) * var(--doc-scale));
+            height: auto;
+            min-height: calc((var(--cell-h) + 4px) * var(--doc-scale));
+            padding: 5px 4px;
+            line-height: 1.24;
+            white-space: normal;
+            overflow-wrap: anywhere;
+            word-break: break-word;
+            vertical-align: middle;
         }
 
         /* 1. Double Border */
@@ -1548,7 +1556,13 @@
             border-spacing: 0;
             border: 1.5px solid var(--accent-ink);
             border-radius: 8px;
-            overflow: hidden;
+            overflow: visible;
+        }
+        .seat-table.b-ribbon thead tr:first-child th:first-child {
+            border-top-left-radius: 6px;
+        }
+        .seat-table.b-ribbon thead tr:first-child th:last-child {
+            border-top-right-radius: 6px;
         }
         .seat-table.b-ribbon th {
             background-color: var(--accent-ink);
@@ -3602,24 +3616,24 @@
                             {
                                 rows: 8,
                                 cols: [
-                                    { head: 'মেহেরপুর সরকারি', label: 'মেহেরপুর সরকারি উচ্চ বিদ্যালয়', start: '131575', end: '131582', skip: '' },
-                                    { head: 'জিনিয়াস ল্যাবরেটরি', label: 'জিনিয়াস ল্যাবরেটরি স্কুল এন্ড কলেজ', start: '137117', end: '137124', skip: '' },
+                                    { head: 'মেহেরপুর সরকারি উচ্চ বিদ্যালয়', label: 'মেহেরপুর সরকারি উচ্চ বিদ্যালয়', start: '131575', end: '131582', skip: '' },
+                                    { head: 'জিনিয়াস ল্যাবরেটরি স্কুল এন্ড কলেজ', label: 'জিনিয়াস ল্যাবরেটরি স্কুল এন্ড কলেজ', start: '137117', end: '137124', skip: '' },
                                     { head: 'গ্রুপ ৩', label: 'অতিরিক্ত শাখা', start: '138001', end: '138008', skip: '' }
                                 ]
                             },
                             {
                                 rows: 4,
                                 cols: [
-                                    { head: 'মেহেরপুর সরকারি', label: 'মেহেরপুর সরকারি উচ্চ বিদ্যালয়', start: '131593', end: '131596', skip: '' },
-                                    { head: 'জিনিয়াস ল্যাবরেটরি', label: 'জিনিয়াস ল্যাবরেটরি স্কুল এন্ড কলেজ', start: '137135', end: '137138', skip: '' },
+                                    { head: 'মেহেরপুর সরকারি উচ্চ বিদ্যালয়', label: 'মেহেরপুর সরকারি উচ্চ বিদ্যালয়', start: '131593', end: '131596', skip: '' },
+                                    { head: 'জিনিয়াস ল্যাবরেটরি স্কুল এন্ড কলেজ', label: 'জিনিয়াস ল্যাবরেটরি স্কুল এন্ড কলেজ', start: '137135', end: '137138', skip: '' },
                                     { head: 'গ্রুপ ৩', label: 'অতিরিক্ত শাখা', start: '138009', end: '138012', skip: '' }
                                 ]
                             },
                             {
                                 rows: 10,
                                 cols: [
-                                    { head: 'মেহেরপুর সরকারি', label: 'মেহেরপুর সরকারি উচ্চ বিদ্যালয়', start: '131583', end: '131592', skip: '' },
-                                    { head: 'জিনিয়াস ল্যাবরেটরি', label: 'জিনিয়াস ল্যাবরেটরি স্কুল এন্ড কলেজ', start: '137125', end: '137134', skip: '' },
+                                    { head: 'মেহেরপুর সরকারি উচ্চ বিদ্যালয়', label: 'মেহেরপুর সরকারি উচ্চ বিদ্যালয়', start: '131583', end: '131592', skip: '' },
+                                    { head: 'জিনিয়াস ল্যাবরেটরি স্কুল এন্ড কলেজ', label: 'জিনিয়াস ল্যাবরেটরি স্কুল এন্ড কলেজ', start: '137125', end: '137134', skip: '' },
                                     { head: 'গ্রুপ ৩', label: 'অতিরিক্ত শাখা', start: '138013', end: '138022', skip: '' }
                                 ]
                             }
@@ -3636,24 +3650,24 @@
                             {
                                 rows: 8,
                                 cols: [
-                                    { head: 'মেহেরপুর সরকারি', label: 'মেহেরপুর সরকারি উচ্চ বিদ্যালয়', start: '131597', end: '131604', skip: '' },
-                                    { head: 'জিনিয়াস ল্যাবরেটরি', label: 'জিনিয়াস ল্যাবরেটরি স্কুল এন্ড কলেজ', start: '137139', end: '137146', skip: '' },
+                                    { head: 'মেহেরপুর সরকারি উচ্চ বিদ্যালয়', label: 'মেহেরপুর সরকারি উচ্চ বিদ্যালয়', start: '131597', end: '131604', skip: '' },
+                                    { head: 'জিনিয়াস ল্যাবরেটরি স্কুল এন্ড কলেজ', label: 'জিনিয়াস ল্যাবরেটরি স্কুল এন্ড কলেজ', start: '137139', end: '137146', skip: '' },
                                     { head: 'গ্রুপ ৩', label: 'অতিরিক্ত শাখা', start: '138023', end: '138030', skip: '' }
                                 ]
                             },
                             {
                                 rows: 4,
                                 cols: [
-                                    { head: 'মেহেরপুর সরকারি', label: 'মেহেরপুর সরকারি উচ্চ বিদ্যালয়', start: '131615', end: '131618', skip: '' },
-                                    { head: 'জিনিয়াস ল্যাবরেটরি', label: 'জিনিয়াস ল্যাবরেটরি স্কুল এন্ড কলেজ', start: '137157', end: '137160', skip: '' },
+                                    { head: 'মেহেরপুর সরকারি উচ্চ বিদ্যালয়', label: 'মেহেরপুর সরকারি উচ্চ বিদ্যালয়', start: '131615', end: '131618', skip: '' },
+                                    { head: 'জিনিয়াস ল্যাবরেটরি স্কুল এন্ড কলেজ', label: 'জিনিয়াস ল্যাবরেটরি স্কুল এন্ড কলেজ', start: '137157', end: '137160', skip: '' },
                                     { head: 'গ্রুপ ৩', label: 'অতিরিক্ত শাখা', start: '138031', end: '138034', skip: '' }
                                 ]
                             },
                             {
                                 rows: 10,
                                 cols: [
-                                    { head: 'মেহেরপুর সরকারি', label: 'মেহেরপুর সরকারি উচ্চ বিদ্যালয়', start: '131605', end: '131614', skip: '' },
-                                    { head: 'জিনিয়াস ল্যাবরেটরি', label: 'জিনিয়াস ল্যাবরেটরি স্কুল এন্ড কলেজ', start: '137147', end: '137156', skip: '' },
+                                    { head: 'মেহেরপুর সরকারি উচ্চ বিদ্যালয়', label: 'মেহেরপুর সরকারি উচ্চ বিদ্যালয়', start: '131605', end: '131614', skip: '' },
+                                    { head: 'জিনিয়াস ল্যাবরেটরি স্কুল এন্ড কলেজ', label: 'জিনিয়াস ল্যাবরেটরি স্কুল এন্ড কলেজ', start: '137147', end: '137156', skip: '' },
                                     { head: 'গ্রুপ ৩', label: 'অতিরিক্ত শাখা', start: '138035', end: '138044', skip: '' }
                                 ]
                             }
@@ -3678,6 +3692,23 @@
             }
             if (!parsed.design.headerStyle) {
                 parsed.design.headerStyle = parsed.design.bannerHead ? 'banner' : 'classic';
+            }
+            if (Array.isArray(parsed.rooms)) {
+                parsed.rooms.forEach(room => {
+                    if (!room || !Array.isArray(room.blocks)) return;
+                    room.blocks.forEach(blk => {
+                        if (!blk || !Array.isArray(blk.cols)) return;
+                        blk.cols.forEach(col => {
+                            if (!col || typeof col.head !== 'string') return;
+                            const h = col.head.trim();
+                            if (h === 'মেহেরপুর সরকারি' && col.label && col.label.includes('মেহেরপুর সরকারি উচ্চ বিদ্যালয়')) {
+                                col.head = 'মেহেরপুর সরকারি উচ্চ বিদ্যালয়';
+                            } else if (h === 'জিনিয়াস ল্যাবরেটরি' && col.label && col.label.includes('জিনিয়াস ল্যাবরেটরি স্কুল এন্ড কলেজ')) {
+                                col.head = 'জিনিয়াস ল্যাবরেটরি স্কুল এন্ড কলেজ';
+                            }
+                        });
+                    });
+                });
             }
             return parsed;
         }
@@ -5240,7 +5271,7 @@
                                 ${design.showColHead ? `
                                     <div>
                                         <label class="m-label">কলাম হেডার</label>
-                                        <input type="text" data-b="${bIdx}" data-c="${cIdx}" data-k="head" value="${esc(col.head.replace(/\n/g, ' '))}">
+                                        <textarea rows="2" data-b="${bIdx}" data-c="${cIdx}" data-k="head" style="resize:vertical; min-height:42px; line-height:1.35;">${esc(col.head)}</textarea>
                                     </div>
                                 ` : ''}
                                 <div>
@@ -5498,7 +5529,7 @@
                         const b = +e.target.dataset.b;
                         const c = +e.target.dataset.c;
                         const k = e.target.dataset.k;
-                        room.blocks[b].cols[c][k] = k === 'head' ? e.target.value.replace(/\s+/, '\n') : e.target.value;
+                        room.blocks[b].cols[c][k] = e.target.value;
                         const pill = e.target.closest('.col-card').querySelector('.badge-pill');
                         if (pill) pill.textContent = `${formatNum(getRollList(room.blocks[b].cols[c]).length, true)} জন`;
                         saveState();
