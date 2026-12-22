@@ -110,6 +110,145 @@
         .paper-sheet.pdf-hide-rw-grand .rw-grand-row { display: none !important; }
         .paper-sheet.pdf-hide-rw-subtitle .rw-subtitle { display: none !important; }
 
+
+        /* ALIGNMENT CONTROL PANEL */
+        .align-ctrl-row {
+            display: flex; align-items: center; justify-content: space-between; gap: 8px;
+            padding: 5px 0; border-bottom: 1px dashed var(--md-outline-variant);
+        }
+        .align-ctrl-row:last-child { border-bottom: none; padding-bottom: 0; }
+        .align-ctrl-lbl { font-size: 0.79rem; font-weight: 700; color: var(--md-on-surface-variant); white-space: nowrap; }
+        .align-btn-group {
+            display: inline-flex; gap: 3px; background: var(--md-surface-container);
+            padding: 2px; border-radius: 9px; border: 1px solid var(--md-outline-variant);
+        }
+        .align-btn {
+            width: 30px; height: 28px; border: none; border-radius: 7px;
+            background: transparent; color: var(--md-on-surface-variant);
+            display: inline-flex; align-items: center; justify-content: center;
+            cursor: pointer; transition: all 0.14s ease;
+        }
+        .align-btn:hover { background: var(--md-surface-high); color: var(--md-on-surface); }
+        .align-btn.active {
+            background: var(--md-primary); color: var(--md-on-primary); box-shadow: var(--md-elev-1);
+        }
+        .align-btn .material-symbols-outlined { font-size: 17px; }
+
+        /* UNIVERSAL ALIGNMENT RULES ACROSS ALL THEMES & MODES */
+        .paper-sheet[data-align-head="left"] .sheet-header,
+        .paper-sheet[data-align-head="left"] .door-poster-top { text-align: left !important; }
+        .paper-sheet[data-align-head="left"] .sheet-header .header-center-col { align-items: flex-start !important; text-align: left !important; }
+        .paper-sheet[data-align-head="left"] .sheet-header .header-flex-row { justify-content: flex-start !important; }
+        .paper-sheet[data-align-head="left"] .exam-meta-strip { justify-content: flex-start !important; }
+
+        .paper-sheet[data-align-head="center"] .sheet-header,
+        .paper-sheet[data-align-head="center"] .door-poster-top { text-align: center !important; }
+        .paper-sheet[data-align-head="center"] .sheet-header .header-center-col { align-items: center !important; text-align: center !important; }
+        .paper-sheet[data-align-head="center"] .sheet-header .header-flex-row { justify-content: center !important; }
+        .paper-sheet[data-align-head="center"] .exam-meta-strip { justify-content: center !important; }
+
+        .paper-sheet[data-align-head="right"] .sheet-header,
+        .paper-sheet[data-align-head="right"] .door-poster-top { text-align: right !important; }
+        .paper-sheet[data-align-head="right"] .sheet-header .header-center-col { align-items: flex-end !important; text-align: right !important; }
+        .paper-sheet[data-align-head="right"] .sheet-header .header-flex-row { justify-content: flex-end !important; }
+        .paper-sheet[data-align-head="right"] .exam-meta-strip { justify-content: flex-end !important; }
+
+        .paper-sheet[data-align-head="justify"] .sheet-header,
+        .paper-sheet[data-align-head="justify"] .door-poster-top { text-align: justify !important; }
+        .paper-sheet[data-align-head="justify"] .sheet-header .header-center-col { align-items: stretch !important; text-align: justify !important; }
+        .paper-sheet[data-align-head="justify"] .exam-meta-strip { justify-content: space-between !important; }
+
+        .paper-sheet[data-align-body="left"] .seat-table td,
+        .paper-sheet[data-align-body="left"] .seat-table th,
+        .paper-sheet[data-align-body="left"] .rw-table td,
+        .paper-sheet[data-align-body="left"] .rw-table th,
+        .paper-sheet[data-align-body="left"] .att-table td,
+        .paper-sheet[data-align-body="left"] .att-table th,
+        .paper-sheet[data-align-body="left"] .sticker-card,
+        .paper-sheet[data-align-body="left"] .notice-card-body,
+        .paper-sheet[data-align-body="left"] .door-poster-schools { text-align: left !important; }
+
+        .paper-sheet[data-align-body="center"] .seat-table td,
+        .paper-sheet[data-align-body="center"] .seat-table th,
+        .paper-sheet[data-align-body="center"] .rw-table td,
+        .paper-sheet[data-align-body="center"] .rw-table th,
+        .paper-sheet[data-align-body="center"] .att-table td,
+        .paper-sheet[data-align-body="center"] .att-table th,
+        .paper-sheet[data-align-body="center"] .sticker-card,
+        .paper-sheet[data-align-body="center"] .notice-card-body,
+        .paper-sheet[data-align-body="center"] .door-poster-schools { text-align: center !important; }
+
+        .paper-sheet[data-align-body="right"] .seat-table td,
+        .paper-sheet[data-align-body="right"] .seat-table th,
+        .paper-sheet[data-align-body="right"] .rw-table td,
+        .paper-sheet[data-align-body="right"] .rw-table th,
+        .paper-sheet[data-align-body="right"] .att-table td,
+        .paper-sheet[data-align-body="right"] .att-table th,
+        .paper-sheet[data-align-body="right"] .sticker-card,
+        .paper-sheet[data-align-body="right"] .notice-card-body,
+        .paper-sheet[data-align-body="right"] .door-poster-schools { text-align: right !important; }
+
+        .paper-sheet[data-align-body="justify"] .seat-table td,
+        .paper-sheet[data-align-body="justify"] .seat-table th,
+        .paper-sheet[data-align-body="justify"] .rw-table td,
+        .paper-sheet[data-align-body="justify"] .rw-table th,
+        .paper-sheet[data-align-body="justify"] .att-table td,
+        .paper-sheet[data-align-body="justify"] .att-table th,
+        .paper-sheet[data-align-body="justify"] .sticker-card,
+        .paper-sheet[data-align-body="justify"] .notice-card-body,
+        .paper-sheet[data-align-body="justify"] .door-poster-schools { text-align: justify !important; }
+
+        .paper-sheet[data-align-sum="left"] .bullet-notes,
+        .paper-sheet[data-align-sum="left"] .notice-banner,
+        .paper-sheet[data-align-sum="left"] .sum-grid-table td,
+        .paper-sheet[data-align-sum="left"] .sum-colon-card,
+        .paper-sheet[data-align-sum="left"] .sum-strip-wrap,
+        .paper-sheet[data-align-sum="left"] .sum-kpi-body { text-align: left !important; }
+
+        .paper-sheet[data-align-sum="center"] .bullet-notes,
+        .paper-sheet[data-align-sum="center"] .notice-banner,
+        .paper-sheet[data-align-sum="center"] .sum-grid-table td,
+        .paper-sheet[data-align-sum="center"] .sum-colon-card,
+        .paper-sheet[data-align-sum="center"] .sum-strip-wrap,
+        .paper-sheet[data-align-sum="center"] .sum-kpi-body { text-align: center !important; }
+
+        .paper-sheet[data-align-sum="right"] .bullet-notes,
+        .paper-sheet[data-align-sum="right"] .notice-banner,
+        .paper-sheet[data-align-sum="right"] .sum-grid-table td,
+        .paper-sheet[data-align-sum="right"] .sum-colon-card,
+        .paper-sheet[data-align-sum="right"] .sum-strip-wrap,
+        .paper-sheet[data-align-sum="right"] .sum-kpi-body { text-align: right !important; }
+
+        .paper-sheet[data-align-sum="justify"] .bullet-notes,
+        .paper-sheet[data-align-sum="justify"] .notice-banner,
+        .paper-sheet[data-align-sum="justify"] .sum-grid-table td,
+        .paper-sheet[data-align-sum="justify"] .sum-colon-card,
+        .paper-sheet[data-align-sum="justify"] .sum-strip-wrap,
+        .paper-sheet[data-align-sum="justify"] .sum-kpi-body { text-align: justify !important; }
+
+        .paper-sheet[data-align-foot="left"] .sig-row { justify-content: flex-start !important; }
+        .paper-sheet[data-align-foot="left"] .sig-block { text-align: left !important; }
+        .paper-sheet[data-align-foot="left"] .sig-line { margin: 0 0 5px 0 !important; }
+
+        .paper-sheet[data-align-foot="center"] .sig-row { justify-content: center !important; }
+        .paper-sheet[data-align-foot="center"] .sig-block { text-align: center !important; }
+        .paper-sheet[data-align-foot="center"] .sig-line { margin: 0 auto 5px !important; }
+
+        .paper-sheet[data-align-foot="right"] .sig-row { justify-content: flex-end !important; }
+        .paper-sheet[data-align-foot="right"] .sig-block { text-align: center !important; }
+        .paper-sheet[data-align-foot="right"] .sig-line { margin: 0 auto 5px !important; }
+
+        .paper-sheet[data-align-foot="justify"] .sig-row { justify-content: space-between !important; }
+        .paper-sheet[data-align-foot="justify"] .sig-block { text-align: center !important; }
+        .paper-sheet[data-align-foot="justify"] .sig-line { margin: 0 auto 5px !important; }
+
+        .storage-intel-pill {
+            display: inline-flex; align-items: center; gap: 4px; font-size: 0.7rem; font-weight: 700;
+            padding: 2px 8px; border-radius: 999px;
+            background: var(--md-surface-container); color: var(--md-on-surface-variant);
+            border: 1px solid var(--md-outline-variant);
+        }
+
         /* EXTRA MODE SCOPING */
         body[data-view-mode="stickers"] [data-mode-only]:not([data-mode-only~="stickers"]),
         body[data-view-mode="attendance"] [data-mode-only]:not([data-mode-only~="attendance"]),
@@ -3896,6 +4035,14 @@
                         <div class="preset-grid" id="presetGridMount"></div>
                     </div>
 
+                    <div class="m-card" id="alignmentCard">
+                        <div class="m-card-head">
+                            <span class="head-title-ico"><span class="material-symbols-outlined">format_align_center</span>টেক্সট অ্যালাইনমেন্ট (সব থিম)</span>
+                            <button type="button" class="md-btn md-btn-outlined md-btn-sm" id="resetAlignBtn" style="min-height:26px; padding:0 8px; font-size:0.72rem;">রিসেট</button>
+                        </div>
+                        <div id="alignControlsMount"></div>
+                    </div>
+
                     <div class="m-card">
                         <div class="m-card-head"><span class="head-title-ico"><span class="material-symbols-outlined">tune</span>হিসাব, বর্ডার ও রঙ কাস্টমাইজেশন</span></div>
 
@@ -4215,6 +4362,7 @@
                         </div>
                         <div class="save-status-line">
                             <span id="lastSavedLabel">সর্বশেষ সেভ: এখনো করা হয়নি</span>
+                            <span class="storage-intel-pill" id="storageUsagePill">স্টোরেজ: —</span>
                             <button type="button" id="clearDefaultBtn" style="display:none; border:none; background:none; color:var(--md-error); font-family:var(--ui-font); font-size:0.74rem; font-weight:700; cursor:pointer;">ডিফল্ট মুছুন</button>
                         </div>
 
@@ -4953,6 +5101,7 @@
                     showSumRange: true,
                     showSumMeta: true,
                     entityLabelMode: 'auto',
+                    align: { header: 'center', body: 'center', summary: 'left', footer: 'right' },
                     summaryTitle: 'ছাত্রছাত্রীদের মোট হিসাব',
                     summaryTotalLabel: 'সর্বমোট পরীক্ষার্থী',
                     bnDigits: true,
@@ -5060,6 +5209,7 @@
             parsed.roomWise = { ...def.roomWise, ...(parsed.roomWise || {}) };
             if (!Array.isArray(parsed.inst.customTexts)) parsed.inst.customTexts = [];
             parsed.design = { ...def.design, ...(parsed.design || {}) };
+            parsed.design.align = { ...def.design.align, ...(parsed.design.align || {}) };
             parsed.design.fontSizes = { ...getDefaultFontSizes(), ...(parsed.design.fontSizes || {}) };
             parsed.design.pdfParts = { ...def.design.pdfParts, ...(parsed.design.pdfParts || {}) };
             if (parsed.design.summaryStyle === 'arrow' || parsed.design.summaryStyle === 'boxed') {
@@ -5142,6 +5292,7 @@
                 cellHeight: d.cellHeight,
                 sheetPad: d.sheetPad || 10,
                 tableGap: d.tableGap || 12,
+                align: { ...(d.align || { header: 'center', body: 'center', summary: 'left', footer: 'right' }) },
                 fontSizes: { ...getDefaultFontSizes(), ...(d.fontSizes || {}) }
             };
         }
@@ -5295,11 +5446,107 @@
             toast(`আপনার কাজ সংরক্ষিত হয়েছে (${stamp})`);
         }
 
+
+        const ALIGN_PREFS_KEY = 'seat_plan_align_prefs_v1';
+        let _lastSavedHash = '';
+
+        function saveAlignPrefs(alignObj) {
+            try { localStorage.setItem(ALIGN_PREFS_KEY, JSON.stringify(alignObj)); } catch (e) {}
+        }
+        function loadAlignPrefs() {
+            try {
+                const raw = localStorage.getItem(ALIGN_PREFS_KEY);
+                return raw ? JSON.parse(raw) : null;
+            } catch (e) { return null; }
+        }
+        function getPaperAlignAttrs() {
+            const a = (state && state.design && state.design.align) || { header: 'center', body: 'center', summary: 'left', footer: 'right' };
+            return `data-align-head="${esc(a.header || 'center')}" data-align-body="${esc(a.body || 'center')}" data-align-sum="${esc(a.summary || 'left')}" data-align-foot="${esc(a.footer || 'right')}"`;
+        }
+        function updateStorageUsageUI() {
+            const pill = document.getElementById('storageUsagePill');
+            if (!pill) return;
+            try {
+                let bytes = 0;
+                for (let i = 0; i < localStorage.length; i++) {
+                    const k = localStorage.key(i);
+                    const v = localStorage.getItem(k) || '';
+                    bytes += (k.length + v.length) * 2;
+                }
+                const kb = (bytes / 1024).toFixed(1);
+                pill.textContent = `স্টোরেজ: ${formatNum(kb, true)} KB`;
+            } catch (e) {
+                pill.textContent = 'স্টোরেজ: প্রস্তুত';
+            }
+        }
+        function renderAlignControlsUI() {
+            const mount = document.getElementById('alignControlsMount');
+            if (!mount) return;
+            if (!state.design.align) state.design.align = { header: 'center', body: 'center', summary: 'left', footer: 'right' };
+            const cur = state.design.align;
+            const rows = [
+                { key: 'header', label: 'হেডার (Header)' },
+                { key: 'body', label: 'বডি / টেবিল (Body)' },
+                { key: 'summary', label: 'হিসাব ও নোট' },
+                { key: 'footer', label: 'স্বাক্ষর ও ফুটার' }
+            ];
+            const opts = [
+                { val: 'left', icon: 'format_align_left', title: 'Align Left' },
+                { val: 'center', icon: 'format_align_center', title: 'Center' },
+                { val: 'right', icon: 'format_align_right', title: 'Align Right' },
+                { val: 'justify', icon: 'format_align_justify', title: 'Justify' }
+            ];
+            mount.innerHTML = rows.map(r => `
+                <div class="align-ctrl-row">
+                    <span class="align-ctrl-lbl">${esc(r.label)}</span>
+                    <div class="align-btn-group">
+                        ${opts.map(o => `
+                            <button type="button" class="align-btn ${cur[r.key] === o.val ? 'active' : ''}" data-alkey="${r.key}" data-alval="${o.val}" title="${o.title}">
+                                <span class="material-symbols-outlined">${o.icon}</span>
+                            </button>
+                        `).join('')}
+                    </div>
+                </div>
+            `).join('');
+            mount.querySelectorAll('.align-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const k = btn.dataset.alkey;
+                    const v = btn.dataset.alval;
+                    state.design.align[k] = v;
+                    saveAlignPrefs(state.design.align);
+                    saveState();
+                    renderAlignControlsUI();
+                    applyAlignAttrsLive();
+                    toast(`অ্যালাইনমেন্ট: ${btn.title}`);
+                });
+            });
+        }
+        function applyAlignAttrsLive() {
+            const a = (state && state.design && state.design.align) || { header: 'center', body: 'center', summary: 'left', footer: 'right' };
+            document.querySelectorAll('.paper-sheet').forEach(sheet => {
+                sheet.setAttribute('data-align-head', a.header || 'center');
+                sheet.setAttribute('data-align-body', a.body || 'center');
+                sheet.setAttribute('data-align-sum', a.summary || 'left');
+                sheet.setAttribute('data-align-foot', a.footer || 'right');
+            });
+        }
+
         function saveState(skipUndo = false) {
             try {
-                localStorage.setItem('seat_plan_responsive_md3_v3', JSON.stringify(state));
+                const payload = JSON.stringify(state);
+                if (payload !== _lastSavedHash) {
+                    localStorage.setItem('seat_plan_responsive_md3_v3', payload);
+                    _lastSavedHash = payload;
+                    const stamp = new Date().toLocaleTimeString('bn-BD', { hour: '2-digit', minute: '2-digit' });
+                    localStorage.setItem(LAST_SAVED_KEY, stamp);
+                    const lbl = document.getElementById('lastSavedLabel');
+                    if (lbl) lbl.textContent = `অটো-সেভ: ${stamp}`;
+                    updateStorageUsageUI();
+                }
                 if (!skipUndo) pushUndoSnapshot();
-            } catch (e) {}
+            } catch (e) {
+                toast('ব্রাউজার স্টোরেজ পূর্ণ — JSON ব্যাকআপ নিন');
+            }
         }
 
         function toast(msg) {
@@ -6638,7 +6885,7 @@
             const pdfCls = getPdfPartClasses();
             return chunks.map((chunk, pIdx) => `
                 <div class="sheet-scale-shell">
-                    <div class="paper-sheet one-room-page ${design.pageFrame} ${pdfCls}" style="${styleVars}">
+                    <div ${getPaperAlignAttrs()} class="paper-sheet one-room-page ${design.pageFrame} ${pdfCls}" style="${styleVars}">
                         <div class="sheet-inner">
                             <div class="${getDocHeaderClass()}" style="margin-bottom:8px;">
                                 <div class="h-inst" style="font-size:15px;" contenteditable="true" data-inst="name">${esc(inst.name)}</div>
@@ -6685,7 +6932,7 @@
                 const dtText = [inst.examDate, inst.examTime].filter(Boolean).join(' | ');
                 return `
                     <div class="sheet-scale-shell">
-                        <div class="paper-sheet one-room-page ${design.pageFrame} ${pdfCls}" style="${styleVars}">
+                        <div ${getPaperAlignAttrs()} class="paper-sheet one-room-page ${design.pageFrame} ${pdfCls}" style="${styleVars}">
                             <div class="sheet-inner">
                                 <div class="${getDocHeaderClass()}" style="text-align:center; margin-bottom:8px;">
                                     <div class="h-inst" style="font-size:17px;" contenteditable="true" data-inst="name">${esc(inst.name)}</div>
@@ -6761,7 +7008,7 @@
             const dtText = [inst.examDate, inst.examTime].filter(Boolean).join(' | ');
             return `
                 <div class="sheet-scale-shell">
-                    <div class="paper-sheet one-room-page ${design.pageFrame} ${pdfCls}" style="${styleVars}">
+                    <div ${getPaperAlignAttrs()} class="paper-sheet one-room-page ${design.pageFrame} ${pdfCls}" style="${styleVars}">
                         <div class="sheet-inner">
                             <div class="${getDocHeaderClass()}" style="text-align:center; border-bottom:2.5px solid var(--accent-ink, #0f172a); padding-bottom:8px; margin-bottom:10px;">
                                 <div class="h-inst" style="font-size:21px; font-weight:800;" contenteditable="true" data-inst="name">${esc(inst.name)}</div>
@@ -6801,7 +7048,7 @@
                 const arrow = (room.arrow || '').trim();
                 return `
                     <div class="sheet-scale-shell">
-                        <div class="paper-sheet one-room-page ${pdfCls}" style="${styleVars}">
+                        <div ${getPaperAlignAttrs()} class="paper-sheet one-room-page ${pdfCls}" style="${styleVars}">
                             <div class="door-poster">
                                 <div>
                                     <div class="door-poster-top">
@@ -6900,7 +7147,7 @@
                     const isLast = pIdx === totalPages - 1;
                     return `
                         <div class="sheet-scale-shell">
-                            <div class="paper-sheet one-room-page ${design.pageFrame} ${pdfCls}" style="${styleVars}">
+                            <div ${getPaperAlignAttrs()} class="paper-sheet one-room-page ${design.pageFrame} ${pdfCls}" style="${styleVars}">
                                 ${wmHTML}
                                 <div class="sheet-inner">
                                     ${renderRoomWisePageHTML(chunk, isLast, grandTotal, pIdx + 1, totalPages)}
@@ -6913,7 +7160,7 @@
                 const styleVars = buildStyleVars(1);
                 stack.innerHTML = state.rooms.map((room, idx) => `
                     <div class="sheet-scale-shell">
-                        <div class="paper-sheet one-room-page ${design.pageFrame} ${pdfCls}" style="${styleVars}">
+                        <div ${getPaperAlignAttrs()} class="paper-sheet one-room-page ${design.pageFrame} ${pdfCls}" style="${styleVars}">
                             ${wmHTML}
                             <div class="sheet-inner">
                                 ${renderSingleRoomContent(room, idx, false)}
@@ -6929,7 +7176,7 @@
                 const compactVars = buildStyleVars(0.76);
                 stack.innerHTML = chunks.map(pair => `
                     <div class="sheet-scale-shell">
-                        <div class="paper-sheet multi-room-sheet ${design.pageFrame} ${pdfCls}" style="${compactVars}">
+                        <div ${getPaperAlignAttrs()} class="paper-sheet multi-room-sheet ${design.pageFrame} ${pdfCls}" style="${compactVars}">
                             ${wmHTML}
                             <div class="sheet-inner">
                                 <div class="multi-rooms-grid">
@@ -7871,6 +8118,8 @@
             document.getElementById('customAccentPicker').value = /^#[0-9a-fA-F]{6}$/.test(acc) ? acc : '#0f172a';
             document.getElementById('customAccentHex').textContent = acc;
             renderCustomStylesUI();
+            renderAlignControlsUI();
+            updateStorageUsageUI();
             document.getElementById('summaryStyleSel').value = design.summaryStyle || 'kpi-cards';
             document.getElementById('showSummaryChk').checked = design.showSummary !== false;
             document.getElementById('showSumRangeChk').checked = design.showSumRange !== false;
@@ -8353,6 +8602,14 @@
                 document.getElementById('cellHeightVal').textContent = state.design.cellHeight;
                 saveState();
                 renderSheets();
+            });
+            document.getElementById('resetAlignBtn').addEventListener('click', () => {
+                state.design.align = { header: 'center', body: 'center', summary: 'left', footer: 'right' };
+                saveAlignPrefs(state.design.align);
+                saveState();
+                renderAlignControlsUI();
+                applyAlignAttrsLive();
+                toast('অ্যালাইনমেন্ট ডিফল্টে রিসেট হয়েছে');
             });
             document.getElementById('resetFontSizesBtn').addEventListener('click', () => {
                 state.design.fontSizes = getDefaultFontSizes();
