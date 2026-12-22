@@ -1866,6 +1866,26 @@
             padding: 7px 9px 4px;
         }
 
+
+        .badge-pill.cap-over {
+            background-color: var(--md-error-container) !important;
+            color: var(--md-on-error-container) !important;
+        }
+        .stats-bar.cap-over {
+            background-color: var(--md-error-container) !important;
+            color: var(--md-on-error-container) !important;
+        }
+        .global-max-bar {
+            display: flex; align-items: center; justify-content: space-between; gap: 8px;
+            padding: 6px 10px; margin-bottom: 10px; border-radius: var(--radius-md);
+            background: var(--md-surface-low); border: 1px solid var(--md-outline-variant);
+            font-size: 0.78rem; font-weight: 700; color: var(--md-on-surface-variant);
+        }
+        .global-max-bar input {
+            width: 84px !important; min-height: 28px !important; padding: 3px 6px !important;
+            font-size: 0.8rem !important; text-align: center;
+        }
+
         .stats-bar {
             display: flex;
             align-items: center;
@@ -4177,6 +4197,10 @@
                 <!-- TAB 1: ROOMS & ROLLS -->
                 <div class="tab-pane active" id="tab-rooms">
                     <div class="stats-bar" id="globalStatsBar"></div>
+                    <div class="global-max-bar">
+                        <span>মোট সর্বোচ্চ শিক্ষার্থীর সংখ্যা (সকল কক্ষ):</span>
+                        <input type="number" id="globalMaxStudentsInp" min="0" max="99999" placeholder="সীমাহীন">
+                    </div>
 
                     <div class="m-card">
                         <div class="m-card-head">
@@ -5923,6 +5947,7 @@
                     showSumMeta: true,
                     entityLabelMode: 'auto',
                     align: { header: 'center', body: 'center', summary: 'left', footer: 'right' },
+                    globalMaxStudents: '',
                     headerLabels: {},
                     proStyle: {
                         enabled: false,
@@ -6692,6 +6717,10 @@
             } else {
                 for (let r = s; r >= e; r--) if (!skipped.has(r)) out.push(r);
             }
+            const maxCap = parseIntSmart(col.maxStudents);
+            if (!isNaN(maxCap) && maxCap >= 0 && out.length > maxCap) {
+                return out.slice(0, maxCap);
+            }
             return out;
         }
 
@@ -6834,9 +6863,17 @@
             state.rooms.forEach(r => { grandTotal += getRoomSummary(r).totalNum; });
             const roomCnt = formatNum(state.rooms.length, true);
             const studCnt = formatNum(grandTotal, true);
+            const gMax = parseIntSmart(state.design && state.design.globalMaxStudents);
+            const hasGMax = !isNaN(gMax) && gMax > 0;
+            const overG = hasGMax && grandTotal > gMax;
             const bar = document.getElementById('globalStatsBar');
             if (bar) {
-                bar.innerHTML = `<span>মোট কক্ষ: ${roomCnt}টি</span><span>সর্বমোট পরীক্ষার্থী: ${studCnt} জন</span>`;
+                bar.classList.toggle('cap-over', overG);
+                bar.innerHTML = `<span>মোট কক্ষ: ${roomCnt}টি</span><span>সর্বমোট পরীক্ষার্থী: ${studCnt}${hasGMax ? ' / ' + formatNum(gMax, true) : ''} জন${overG ? ' (সীমা অতিক্রম!)' : ''}</span>`;
+            }
+            const gInp = document.getElementById('globalMaxStudentsInp');
+            if (gInp && document.activeElement !== gInp) {
+                gInp.value = (state.design && state.design.globalMaxStudents) || '';
             }
             const foot = document.getElementById('footerSummaryText');
             if (foot) {
@@ -8728,7 +8765,7 @@
                             <div class="col-card-top">
                                 <span>গ্রুপ ${formatNum(cIdx + 1, true)}</span>
                                 <div style="display:flex; align-items:center; gap:6px;">
-                                    <span class="badge-pill">${formatNum(getRollList(col).length, true)} জন</span>
+                                    <span class="badge-pill">${formatNum(getRollList(col).length, true)}${parseIntSmart(col.maxStudents) > 0 ? '/' + formatNum(parseIntSmart(col.maxStudents), true) : ''} জন</span>
                                     ${activeCols.length > 1 ? `<button type="button" class="grp-del-btn" data-delgrp="${bIdx}-${cIdx}" title="এই গ্রুপটি মুছুন">✕</button>` : ''}
                                 </div>
                             </div>
@@ -8757,6 +8794,10 @@
                                     <label class="m-label">অনুপস্থিত রোল</label>
                                     <input type="text" data-b="${bIdx}" data-c="${cIdx}" data-k="skip" value="${esc(col.skip)}" placeholder="৬, ৭">
                                 </div>
+                            </div>
+                            <div class="m-field" style="margin-top:6px;">
+                                <label class="m-label">মোট সর্বোচ্চ শিক্ষার্থীর সংখ্যা (গ্রুপ)</label>
+                                <input type="number" min="0" max="9999" data-b="${bIdx}" data-c="${cIdx}" data-k="maxStudents" value="${esc(col.maxStudents || '')}" placeholder="সীমাহীন (ঐচ্ছিক)">
                             </div>
                         </div>
                     `).join('');
@@ -8815,6 +8856,13 @@
                                 </select>
                             </div>
                         </div>
+                        <div class="m-field">
+                            <label class="m-label">
+                                <span>কক্ষে মোট সর্বোচ্চ শিক্ষার্থীর সংখ্যা</span>
+                                <span class="badge-pill ${(() => { const rm = parseIntSmart(room.maxStudents); return (!isNaN(rm) && rm > 0 && getRoomSummary(room).totalNum > rm) ? 'cap-over' : ''; })()}" id="roomCapBadge">${formatNum(getRoomSummary(room).totalNum, true)}${parseIntSmart(room.maxStudents) > 0 ? ' / ' + formatNum(parseIntSmart(room.maxStudents), true) : ''} জন</span>
+                            </label>
+                            <input type="number" min="0" max="9999" id="roomMaxStudentsInp" value="${esc(room.maxStudents || '')}" placeholder="যেমন: 40 (সীমাহীন রাখতে ফাঁকা রাখুন)">
+                        </div>
                         <div class="m-field" data-mode-only="room-wise">
                             <label class="m-label">কক্ষের অবস্থান (ভবন ও তলা)</label>
                             <input type="text" id="roomLocationInp" value="${esc((room.location || '').replace(/\n/g, ' '))}" placeholder="যেমন: একাডেমিক ভবন নিচতলা">
@@ -8839,6 +8887,19 @@
                     </div>
                     ${blocksHTML}
                 `;
+
+                document.getElementById('roomMaxStudentsInp').addEventListener('input', (e) => {
+                    room.maxStudents = e.target.value.trim();
+                    const b = document.getElementById('roomCapBadge');
+                    const rmMax = parseIntSmart(room.maxStudents);
+                    const tot = getRoomSummary(room).totalNum;
+                    if (b) {
+                        const over = !isNaN(rmMax) && rmMax > 0 && tot > rmMax;
+                        b.classList.toggle('cap-over', over);
+                        b.textContent = `${formatNum(tot, true)}${(!isNaN(rmMax) && rmMax > 0) ? ' / ' + formatNum(rmMax, true) : ''} জন${over ? '!' : ''}`;
+                    }
+                    saveState();
+                });
 
                 document.getElementById('roomLocationInp').addEventListener('input', (e) => {
                     room.location = e.target.value;
@@ -8998,7 +9059,11 @@
                         const k = e.target.dataset.k;
                         room.blocks[b].cols[c][k] = e.target.value;
                         const pill = e.target.closest('.col-card').querySelector('.badge-pill');
-                        if (pill) pill.textContent = `${formatNum(getRollList(room.blocks[b].cols[c]).length, true)} জন`;
+                        if (pill) {
+                            const cObj = room.blocks[b].cols[c];
+                            const mCap = parseIntSmart(cObj.maxStudents);
+                            pill.textContent = `${formatNum(getRollList(cObj).length, true)}${!isNaN(mCap) && mCap > 0 ? '/' + formatNum(mCap, true) : ''} জন`;
+                        }
                         saveState();
                         renderSheets();
                     });
@@ -9332,6 +9397,13 @@
                 state.zoom = Math.max(0.5, +(state.zoom - 0.1).toFixed(2));
                 saveState();
                 updateScaleLayout();
+            });
+
+            document.getElementById('globalMaxStudentsInp').addEventListener('input', (e) => {
+                if (!state.design) state.design = {};
+                state.design.globalMaxStudents = e.target.value.trim();
+                saveState();
+                updateGlobalStatsUI();
             });
 
             // Print / PDF
@@ -10189,6 +10261,13 @@
                 if (missing.length) gaps.push({ school, missing });
             });
             const capWarnings = [];
+            roomCounts.forEach(rc => {
+                const rm = state.rooms[rc.rIdx];
+                const rmMax = rm ? parseIntSmart(rm.maxStudents) : NaN;
+                if (!isNaN(rmMax) && rmMax > 0 && rc.count > rmMax) {
+                    capWarnings.push({ ...rc, avg: rmMax, isHardLimit: true });
+                }
+            });
             if (roomCounts.length >= 2) {
                 const avg = roomCounts.reduce((a, b) => a + b.count, 0) / roomCounts.length;
                 roomCounts.forEach(rc => {
@@ -10221,7 +10300,7 @@
             `).join('');
             const capHTML = capWarnings.map(cw => `
                 <div class="st-warn-card">
-                    <strong>অসমান কক্ষ ধারণক্ষমতা:</strong> ${esc(cw.title)}-এ ${formatNum(cw.count, true)} জন (গড়: ${formatNum(cw.avg, true)} জন)
+                    <strong>${cw.isHardLimit ? 'সর্বোচ্চ সীমা অতিক্রম:' : 'অসমান কক্ষ ধারণক্ষমতা:'}</strong> ${esc(cw.title)}-এ ${formatNum(cw.count, true)} জন (${cw.isHardLimit ? 'সর্বোচ্চ সীমা' : 'গড়'}: ${formatNum(cw.avg, true)} জন)
                 </div>
             `).join('');
             if (!conflicts.length) {
