@@ -2007,6 +2007,32 @@
             gap: 16px;
         }
 
+
+        .grp-del-btn {
+            border: 1px solid var(--md-outline-variant);
+            background: var(--md-error-container);
+            color: var(--md-on-error-container);
+            border-radius: 6px;
+            width: 24px;
+            height: 24px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: 0.78rem;
+            line-height: 1;
+        }
+        .grp-del-btn:hover {
+            filter: brightness(0.95);
+        }
+        .sum-edit-box {
+            background: var(--md-surface);
+            border: 1px solid var(--md-outline-variant);
+            border-radius: var(--radius-md);
+            padding: 9px 10px;
+            margin-top: 8px;
+        }
+
         /* Toast Snackbar */
         .snackbar {
             position: fixed;
@@ -2332,6 +2358,35 @@
                                 <option value="colon-split">পাশাপাশি হিসাব ও স্বাক্ষর কার্ড</option>
                                 <option value="compact-strip">মিনিমাল ডটেড-লিডার স্ট্রিপ</option>
                             </select>
+                        </div>
+                        <div class="sum-edit-box m-field">
+                            <label class="switch-line" style="min-height:30px;">
+                                <span>মোট হিসাবের অংশ দেখান</span>
+                                <input type="checkbox" id="showSummaryChk">
+                            </label>
+                            <div class="row-2 m-field" style="margin-top:6px;">
+                                <div>
+                                    <label class="m-label">হিসাবের শিরোনাম</label>
+                                    <input type="text" id="summaryTitleInp" placeholder="ছাত্রছাত্রীদের মোট হিসাব">
+                                </div>
+                                <div>
+                                    <label class="m-label">সর্বমোট লেবেল</label>
+                                    <input type="text" id="summaryTotalLabelInp" placeholder="সর্বমোট পরীক্ষার্থী">
+                                </div>
+                            </div>
+                            <div class="row-2">
+                                <label class="switch-line" style="min-height:28px; font-size:0.78rem;">
+                                    <span>রোল পরিসর দেখান</span>
+                                    <input type="checkbox" id="showSumRangeChk">
+                                </label>
+                                <label class="switch-line" style="min-height:28px; font-size:0.78rem;">
+                                    <span>গ্রুপ ও বেঞ্চ তথ্য</span>
+                                    <input type="checkbox" id="showSumMetaChk">
+                                </label>
+                            </div>
+                            <div id="resetSumOvWrap" style="margin-top:6px; display:none;">
+                                <button type="button" class="md-btn md-btn-outlined md-btn-sm" id="resetSumOvBtn" style="width:100%; min-height:30px;">মোট হিসাবের ম্যানুয়াল এডিট রিসেট</button>
+                            </div>
                         </div>
 
                         <div class="m-field">
@@ -2887,6 +2942,11 @@
                     zebraTint: false,
                     showColHead: false,
                     summaryStyle: 'kpi-cards',
+                    showSummary: true,
+                    showSumRange: true,
+                    showSumMeta: true,
+                    summaryTitle: 'ছাত্রছাত্রীদের মোট হিসাব',
+                    summaryTotalLabel: 'সর্বমোট পরীক্ষার্থী',
                     bnDigits: true,
                     fontFamily: "'Anek Bangla', sans-serif",
                     sysFontName: 'Kalpurush',
@@ -3068,6 +3128,11 @@
         /* =====================================================================
            4. SEAT ENGINE (COLUMN / ZIGZAG / BENCH)
            ===================================================================== */
+        function getBlockSeatCount(room, block) {
+            const raw = (block && typeof block.seatsCount === 'number') ? block.seatsCount : room.seatsPerBench;
+            return Math.max(1, Math.min(12, parseInt(raw, 10) || 2));
+        }
+
         function ensureBlockCols(block, count) {
             if (!Array.isArray(block.cols)) block.cols = [];
             while (block.cols.length < count) {
@@ -3106,7 +3171,7 @@
         }
 
         function buildMatrix(room, block, bIdx) {
-            const seats = Math.max(1, Math.min(12, parseInt(room.seatsPerBench, 10) || 2));
+            const seats = getBlockSeatCount(room, block);
             ensureBlockCols(block, seats);
             const cols = block.cols.slice(0, seats);
             const streams = cols.map(c => getRollList(c));
@@ -3217,10 +3282,23 @@
                 });
             });
 
+            const sov = room.summaryOverrides || {};
+            const finalRows = rows.map((r, i) => ({
+                ...r,
+                key: String(i),
+                label: Object.prototype.hasOwnProperty.call(sov, `label-${i}`) ? sov[`label-${i}`] : r.label,
+                rangeText: Object.prototype.hasOwnProperty.call(sov, `range-${i}`) ? sov[`range-${i}`] : r.rangeText,
+                countStr: Object.prototype.hasOwnProperty.call(sov, `count-${i}`) ? sov[`count-${i}`] : r.countStr,
+                colonText: Object.prototype.hasOwnProperty.call(sov, `colon-${i}`) ? sov[`colon-${i}`] : r.colonText
+            }));
+            const totalDisp = Object.prototype.hasOwnProperty.call(sov, 'total') ? sov['total'] : formatNum(total, useBn);
+            const metaDisp = Object.prototype.hasOwnProperty.call(sov, 'meta') ? sov['meta'] : `গ্রুপ: ${formatNum(rows.length, useBn)}টি • বেঞ্চ: ${formatNum(totalBenches, useBn)}টি`;
+
             return {
-                rows,
+                rows: finalRows,
                 totalNum: total,
-                total: formatNum(total, useBn),
+                total: totalDisp,
+                metaText: metaDisp,
                 groupCount: formatNum(rows.length, useBn),
                 benchCount: formatNum(totalBenches, useBn)
             };
@@ -3280,7 +3358,7 @@
             }).join('');
         }
 
-        function renderSummaryHTML(summary, inst, design, extraBullets, centerCodeLine) {
+        function renderSummaryHTML(summary, inst, design, extraBullets, centerCodeLine, roomIdx) {
             const useBn = design.bnDigits;
             const sigBlock = `
                 <div class="sig-block">
@@ -3301,17 +3379,24 @@
             const notesBlock = extraBullets ? `<div class="bullet-notes">${extraBullets}</div>` : '';
             const afterTableCustom = renderCustomTextsAt('table-bottom');
             const afterFooterCustom = renderCustomTextsAt('footer-bottom');
+            const showSum = design.showSummary !== false;
+            const showRange = design.showSumRange !== false;
+            const showMeta = design.showSumMeta !== false;
+            const sumTitle = design.summaryTitle || 'ছাত্রছাত্রীদের মোট হিসাব';
+            const sumTotalLbl = design.summaryTotalLabel || 'সর্বমোট পরীক্ষার্থী';
             const style = design.summaryStyle || 'kpi-cards';
 
             let sumCore = '';
-            if (style === 'table-grid') {
+            if (!showSum) {
+                sumCore = `${notesBlock}${sigRowHTML}`;
+            } else if (style === 'table-grid') {
                 sumCore = `
                     <table class="sum-grid-table">
                         <thead>
                             <tr>
                                 <th style="width:36px; text-align:center;">ক্র.</th>
                                 <th>প্রতিষ্ঠান / শ্রেণি</th>
-                                <th style="text-align:center; width:136px;">রোল পরিসর</th>
+                                ${showRange ? '<th style="text-align:center; width:136px;">রোল পরিসর</th>' : ''}
                                 <th style="text-align:right; width:78px;">পরীক্ষার্থী</th>
                             </tr>
                         </thead>
@@ -3319,14 +3404,16 @@
                             ${summary.rows.map((r, i) => `
                                 <tr>
                                     <td style="text-align:center; font-weight:600;">${formatNum(i + 1, useBn)}</td>
-                                    <td style="font-weight:600;">${esc(r.label)}</td>
-                                    <td style="text-align:center;">${esc(r.rangeText)}</td>
-                                    <td style="text-align:right; font-weight:700;">${esc(r.countStr)} জন</td>
+                                    <td style="font-weight:600;" contenteditable="true" data-ridx="${roomIdx}" data-sumk="label-${i}">${esc(r.label)}</td>
+                                    ${showRange ? `<td style="text-align:center;" contenteditable="true" data-ridx="${roomIdx}" data-sumk="range-${i}">${esc(r.rangeText)}</td>` : ''}
+                                    <td style="text-align:right; font-weight:700;" contenteditable="true" data-ridx="${roomIdx}" data-sumk="count-${i}">${esc(r.countStr)} জন</td>
                                 </tr>
                             `).join('')}
                             <tr class="total-row">
-                                <td colspan="3" style="text-align:right;">সর্বমোট পরীক্ষার্থী (${esc(summary.groupCount)}টি গ্রুপ)</td>
-                                <td style="text-align:right;">${esc(summary.total)} জন</td>
+                                <td colspan="${showRange ? 3 : 2}" style="text-align:right;">
+                                    <span contenteditable="true" data-designk="summaryTotalLabel">${esc(sumTotalLbl)}</span>${showMeta ? ` (<span contenteditable="true" data-ridx="${roomIdx}" data-sumk="meta">${esc(summary.metaText)}</span>)` : ''}
+                                </td>
+                                <td style="text-align:right;" contenteditable="true" data-ridx="${roomIdx}" data-sumk="total">${esc(summary.total)} জন</td>
                             </tr>
                         </tbody>
                     </table>
@@ -3338,20 +3425,20 @@
                     ${notesBlock}
                     <div class="colon-layout">
                         <div class="sum-colon-card">
-                            <div class="sum-colon-title">ছাত্রছাত্রীদের মোট হিসাব (${esc(summary.groupCount)}টি গ্রুপ)</div>
+                            <div class="sum-colon-title" contenteditable="true" data-designk="summaryTitle">${esc(sumTitle)}${showMeta ? ` (${esc(summary.groupCount)}টি গ্রুপ)` : ''}</div>
                             <table class="colon-table">
                                 <tbody>
-                                    ${summary.rows.map(r => `
+                                    ${summary.rows.map((r, i) => `
                                         <tr>
-                                            <td style="font-weight:600;">${esc(r.label)}</td>
+                                            <td style="font-weight:600;" contenteditable="true" data-ridx="${roomIdx}" data-sumk="label-${i}">${esc(r.label)}</td>
                                             <td style="width:12px; text-align:center;">:</td>
-                                            <td style="text-align:right; white-space:nowrap;">${esc(r.colonText)}</td>
+                                            <td style="text-align:right; white-space:nowrap;" contenteditable="true" data-ridx="${roomIdx}" data-sumk="colon-${i}">${esc(showRange ? r.colonText : `${r.countStr} জন`)}</td>
                                         </tr>
                                     `).join('')}
                                     <tr class="colon-total-row">
-                                        <td>সর্বমোট</td>
+                                        <td contenteditable="true" data-designk="summaryTotalLabel">${esc(sumTotalLbl)}</td>
                                         <td style="text-align:center;">:</td>
-                                        <td style="text-align:right;">${esc(summary.total)} জন।</td>
+                                        <td style="text-align:right;" contenteditable="true" data-ridx="${roomIdx}" data-sumk="total">${esc(summary.total)} জন।</td>
                                     </tr>
                                 </tbody>
                             </table>
@@ -3362,16 +3449,16 @@
             } else if (style === 'compact-strip') {
                 sumCore = `
                     <div class="sum-strip-wrap">
-                        ${summary.rows.map(r => `
+                        ${summary.rows.map((r, i) => `
                             <div class="sum-strip-row">
-                                <span style="font-weight:600;">➢ ${esc(r.label)}</span>
+                                <span style="font-weight:600;">➢ <span contenteditable="true" data-ridx="${roomIdx}" data-sumk="label-${i}">${esc(r.label)}</span></span>
                                 <span class="sum-strip-dots"></span>
-                                <span style="white-space:nowrap;">${esc(r.rangeText)} — <strong>${esc(r.countStr)} জন</strong></span>
+                                <span style="white-space:nowrap;">${showRange ? `<span contenteditable="true" data-ridx="${roomIdx}" data-sumk="range-${i}">${esc(r.rangeText)}</span> — ` : ''}<strong contenteditable="true" data-ridx="${roomIdx}" data-sumk="count-${i}">${esc(r.countStr)} জন</strong></span>
                             </div>
                         `).join('')}
                         <div class="sum-strip-foot">
-                            <span>গ্রুপ সংখ্যা: ${esc(summary.groupCount)}টি | মোট বেঞ্চ: ${esc(summary.benchCount)}টি</span>
-                            <span>সর্বমোট পরীক্ষার্থী = ${esc(summary.total)} জন।</span>
+                            ${showMeta ? `<span contenteditable="true" data-ridx="${roomIdx}" data-sumk="meta">${esc(summary.metaText)}</span>` : '<span></span>'}
+                            <span><span contenteditable="true" data-designk="summaryTotalLabel">${esc(sumTotalLbl)}</span> = <span contenteditable="true" data-ridx="${roomIdx}" data-sumk="total">${esc(summary.total)} জন</span></span>
                         </div>
                     </div>
                     ${notesBlock}
@@ -3381,23 +3468,23 @@
                 sumCore = `
                     <div class="sum-kpi-card">
                         <div class="sum-kpi-head">
-                            <span>ছাত্রছাত্রীদের মোট হিসাব</span>
-                            <span class="head-meta">গ্রুপ: ${esc(summary.groupCount)}টি • বেঞ্চ: ${esc(summary.benchCount)}টি</span>
+                            <span contenteditable="true" data-designk="summaryTitle">${esc(sumTitle)}</span>
+                            ${showMeta ? `<span class="head-meta" contenteditable="true" data-ridx="${roomIdx}" data-sumk="meta">${esc(summary.metaText)}</span>` : ''}
                         </div>
                         <div class="sum-kpi-body">
-                            ${summary.rows.map(r => `
+                            ${summary.rows.map((r, i) => `
                                 <div class="sum-kpi-row">
-                                    <span class="sum-kpi-name"><span class="sum-dot"></span><span>${esc(r.label)}</span></span>
+                                    <span class="sum-kpi-name"><span class="sum-dot"></span><span contenteditable="true" data-ridx="${roomIdx}" data-sumk="label-${i}">${esc(r.label)}</span></span>
                                     <span class="sum-kpi-pills">
-                                        <span class="sum-range-pill">রোল: ${esc(r.rangeText)}</span>
-                                        <span class="sum-count-pill">${esc(r.countStr)} জন</span>
+                                        ${showRange ? `<span class="sum-range-pill" contenteditable="true" data-ridx="${roomIdx}" data-sumk="range-${i}">রোল: ${esc(r.rangeText)}</span>` : ''}
+                                        <span class="sum-count-pill" contenteditable="true" data-ridx="${roomIdx}" data-sumk="count-${i}">${esc(r.countStr)} জন</span>
                                     </span>
                                 </div>
                             `).join('')}
                         </div>
                         <div class="sum-kpi-foot">
-                            <span>সর্বমোট পরীক্ষার্থী</span>
-                            <span>${esc(summary.total)} জন</span>
+                            <span contenteditable="true" data-designk="summaryTotalLabel">${esc(sumTotalLbl)}</span>
+                            <span contenteditable="true" data-ridx="${roomIdx}" data-sumk="total">${esc(summary.total)} জন</span>
                         </div>
                     </div>
                     ${notesBlock}
@@ -3494,7 +3581,7 @@
                 ? `<div contenteditable="true" data-inst="centerCode">${esc(inst.centerCode)}</div>`
                 : '';
 
-            const footerHTML = renderSummaryHTML(summary, inst, design, extraBullets, centerCodeLine);
+            const footerHTML = renderSummaryHTML(summary, inst, design, extraBullets, centerCodeLine, roomIdx);
 
             return `
                 <div>
@@ -3670,6 +3757,31 @@
                     state.inst[key] = val;
                     saveState();
                     renderSidebar();
+                });
+            });
+
+            stack.querySelectorAll('[data-sumk]').forEach(el => {
+                el.addEventListener('blur', (e) => {
+                    const rIdx = +e.target.dataset.ridx;
+                    const key = e.target.dataset.sumk;
+                    let val = e.target.innerText.trim();
+                    if (key.startsWith('range-')) val = val.replace(/^রোল\s*[:：]\s*/u, '');
+                    if (key.startsWith('count-') || key === 'total') val = val.replace(/\s*জন।?\s*$/u, '');
+                    if (!state.rooms[rIdx].summaryOverrides) state.rooms[rIdx].summaryOverrides = {};
+                    state.rooms[rIdx].summaryOverrides[key] = val;
+                    saveState();
+                    renderSidebar();
+                    renderSheets();
+                });
+            });
+
+            stack.querySelectorAll('[data-designk]').forEach(el => {
+                el.addEventListener('blur', (e) => {
+                    const k = e.target.dataset.designk;
+                    state.design[k] = e.target.innerText.trim();
+                    saveState();
+                    renderSidebar();
+                    renderSheets();
                 });
             });
 
@@ -3893,14 +4005,17 @@
             if (room) {
                 const ovCount = Object.keys(room.overrides || {}).length;
                 const blocksHTML = room.blocks.map((blk, bIdx) => {
-                    const safeSeats = Math.max(1, Math.min(12, parseInt(room.seatsPerBench, 10) || 2));
+                    const safeSeats = getBlockSeatCount(room, blk);
                     ensureBlockCols(blk, safeSeats);
                     const activeCols = blk.cols.slice(0, safeSeats);
                     const colsHTML = activeCols.map((col, cIdx) => `
                         <div class="col-card">
                             <div class="col-card-top">
                                 <span>গ্রুপ ${formatNum(cIdx + 1, true)}</span>
-                                <span class="badge-pill">${formatNum(getRollList(col).length, true)} জন</span>
+                                <div style="display:flex; align-items:center; gap:6px;">
+                                    <span class="badge-pill">${formatNum(getRollList(col).length, true)} জন</span>
+                                    ${activeCols.length > 1 ? `<button type="button" class="grp-del-btn" data-delgrp="${bIdx}-${cIdx}" title="এই গ্রুপটি মুছুন">✕</button>` : ''}
+                                </div>
                             </div>
                             <div class="${design.showColHead ? 'row-2' : ''} m-field">
                                 ${design.showColHead ? `
@@ -3936,8 +4051,9 @@
                             <div class="m-card-head">
                                 <span>টেবিল / কলাম গ্রুপ ${formatNum(bIdx + 1, true)}</span>
                                 <div style="display:flex; align-items:center; gap:6px;">
-                                    <span style="font-size:0.8rem; color:var(--md-on-surface-variant);">বেঞ্চ:</span>
-                                    <input type="number" min="1" max="25" value="${blk.rows}" data-rows="${bIdx}" style="width:60px; min-height:34px; padding:4px 8px; font-size:0.86rem;">
+                                    <button type="button" class="md-btn md-btn-tonal md-btn-sm" data-addgrp="${bIdx}" style="min-height:30px; padding:0 9px; font-size:0.76rem;">+ গ্রুপ</button>
+                                    <span style="font-size:0.78rem; color:var(--md-on-surface-variant);">বেঞ্চ:</span>
+                                    <input type="number" min="1" max="25" value="${blk.rows}" data-rows="${bIdx}" style="width:56px; min-height:30px; padding:4px 6px; font-size:0.84rem;">
                                 </div>
                             </div>
                             ${colsHTML}
@@ -3969,8 +4085,14 @@
                                 </select>
                             </div>
                             <div>
-                                <label class="m-label">বেঞ্চে আসন (১–১২)</label>
-                                <input type="number" id="benchSeatsInp" min="1" max="12" value="${Math.max(1, Math.min(12, parseInt(room.seatsPerBench, 10) || 2))}" title="প্রতি বেঞ্চে কাস্টম আসন সংখ্যা লিখুন (১ থেকে ১২)">
+                                <label class="m-label">বেঞ্চে আসন</label>
+                                <select id="benchSeatsSel">
+                                    ${Array.from({ length: 12 }, (_, idx) => {
+                                        const n = idx + 1;
+                                        const cur = Math.max(1, Math.min(12, parseInt(room.seatsPerBench, 10) || 2));
+                                        return `<option value="${n}" ${cur === n ? 'selected' : ''}>${formatNum(n, true)} জন</option>`;
+                                    }).join('')}
+                                </select>
                             </div>
                         </div>
                         <div class="m-field">
@@ -4009,17 +4131,55 @@
                     renderSheets();
                 });
 
-                document.getElementById('benchSeatsInp').addEventListener('change', (e) => {
-                    let val = parseIntSmart(e.target.value);
-                    if (isNaN(val) || val < 1) val = 1;
-                    if (val > 12) val = 12;
-                    e.target.value = val;
+                document.getElementById('benchSeatsSel').addEventListener('change', (e) => {
+                    const val = Math.max(1, Math.min(12, parseInt(e.target.value, 10) || 2));
                     room.seatsPerBench = val;
-                    room.blocks.forEach(b => ensureBlockCols(b, val));
+                    room.blocks.forEach(b => {
+                        delete b.seatsCount;
+                        ensureBlockCols(b, val);
+                    });
                     saveState();
                     renderSidebar();
                     renderSheets();
                     toast(`প্রতি বেঞ্চে আসন সংখ্যা ${formatNum(val, true)} জন সেট হয়েছে`);
+                });
+
+                editorMount.querySelectorAll('[data-addgrp]').forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        const bIdx = +btn.dataset.addgrp;
+                        const blk = room.blocks[bIdx];
+                        const cur = getBlockSeatCount(room, blk);
+                        if (cur >= 12) {
+                            toast('সর্বোচ্চ ১২টি গ্রুপ যোগ করা যাবে');
+                            return;
+                        }
+                        const nextCount = cur + 1;
+                        ensureBlockCols(blk, nextCount);
+                        blk.seatsCount = nextCount;
+                        saveState();
+                        renderSidebar();
+                        renderSheets();
+                        toast(`টেবিল ${formatNum(bIdx + 1, true)}-এ নতুন গ্রুপ যোগ হয়েছে`);
+                    });
+                });
+
+                editorMount.querySelectorAll('[data-delgrp]').forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        const [bIdx, cIdx] = btn.dataset.delgrp.split('-').map(Number);
+                        const blk = room.blocks[bIdx];
+                        const cur = getBlockSeatCount(room, blk);
+                        if (cur <= 1) {
+                            toast('প্রতি টেবিলে অন্তত ১টি গ্রুপ থাকতে হবে');
+                            return;
+                        }
+                        ensureBlockCols(blk, cur);
+                        blk.cols.splice(cIdx, 1);
+                        blk.seatsCount = cur - 1;
+                        saveState();
+                        renderSidebar();
+                        renderSheets();
+                        toast('গ্রুপ মুছে ফেলা হয়েছে');
+                    });
                 });
 
                 editorMount.querySelectorAll('.seg-btn').forEach(btn => {
@@ -4167,6 +4327,14 @@
             document.getElementById('customAccentHex').textContent = acc;
             renderCustomStylesUI();
             document.getElementById('summaryStyleSel').value = design.summaryStyle || 'kpi-cards';
+            document.getElementById('showSummaryChk').checked = design.showSummary !== false;
+            document.getElementById('showSumRangeChk').checked = design.showSumRange !== false;
+            document.getElementById('showSumMetaChk').checked = design.showSumMeta !== false;
+            document.getElementById('summaryTitleInp').value = design.summaryTitle || 'ছাত্রছাত্রীদের মোট হিসাব';
+            document.getElementById('summaryTotalLabelInp').value = design.summaryTotalLabel || 'সর্বমোট পরীক্ষার্থী';
+            const activeRoomObj = state.rooms[state.activeRoom];
+            const sumOvCnt = activeRoomObj && activeRoomObj.summaryOverrides ? Object.keys(activeRoomObj.summaryOverrides).length : 0;
+            document.getElementById('resetSumOvWrap').style.display = sumOvCnt > 0 ? 'block' : 'none';
             document.getElementById('headerStyleSel').value = design.headerStyle || 'classic';
             document.getElementById('tableBorderSel').value = design.tableBorder;
             document.getElementById('pageFrameSel').value = design.pageFrame;
@@ -4398,6 +4566,41 @@
                 state.design.summaryStyle = e.target.value;
                 saveState();
                 renderSheets();
+            });
+            document.getElementById('showSummaryChk').addEventListener('change', (e) => {
+                state.design.showSummary = e.target.checked;
+                saveState();
+                renderSheets();
+            });
+            document.getElementById('showSumRangeChk').addEventListener('change', (e) => {
+                state.design.showSumRange = e.target.checked;
+                saveState();
+                renderSheets();
+            });
+            document.getElementById('showSumMetaChk').addEventListener('change', (e) => {
+                state.design.showSumMeta = e.target.checked;
+                saveState();
+                renderSheets();
+            });
+            document.getElementById('summaryTitleInp').addEventListener('input', (e) => {
+                state.design.summaryTitle = e.target.value;
+                saveState();
+                renderSheets();
+            });
+            document.getElementById('summaryTotalLabelInp').addEventListener('input', (e) => {
+                state.design.summaryTotalLabel = e.target.value;
+                saveState();
+                renderSheets();
+            });
+            document.getElementById('resetSumOvBtn').addEventListener('click', () => {
+                const r = state.rooms[state.activeRoom];
+                if (r) {
+                    r.summaryOverrides = {};
+                    saveState();
+                    renderSidebar();
+                    renderSheets();
+                    toast('মোট হিসাবের এডিট রিসেট হয়েছে');
+                }
             });
             document.getElementById('headerStyleSel').addEventListener('change', (e) => {
                 state.design.headerStyle = e.target.value;
