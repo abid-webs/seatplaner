@@ -17,21 +17,493 @@
             size: A4 portrait;
             margin: 0;
         }
+    </style>
 
+    <!-- Static Extra Mode, PDF Part Toggle & Smart Tools Styles -->
+    <style id="appExtraStyles">
         /* VIEW-MODE SCOPED ORGANIZATION */
-        body[data-view-mode="seat-plan"] [data-mode-only="room-wise"] { display: none !important; }
-        body[data-view-mode="room-wise"] [data-mode-only="seat-plan"] { display: none !important; }
         .mode-ctx-badge {
-            display: inline-flex;
-            align-items: center;
-            gap: 4px;
-            padding: 2px 8px;
-            border-radius: 999px;
-            font-size: 0.7rem;
-            font-weight: 700;
-            background: var(--md-primary-container);
+            display: inline-flex; align-items: center; gap: 4px; padding: 2px 8px; border-radius: 999px;
+            font-size: 0.7rem; font-weight: 700; background: var(--md-primary-container); color: var(--md-on-primary-container);
+        }
+
+        /* PDF PART TOGGLES (INSTANT & PRINT-SAFE) */
+        .paper-sheet.pdf-hide-inst .h-inst,
+        .paper-sheet.pdf-hide-inst .rw-title { display: none !important; }
+        .paper-sheet.pdf-hide-addr .h-addr,
+        .paper-sheet.pdf-hide-addr .rw-center { display: none !important; }
+        .paper-sheet.pdf-hide-exam .h-exam { display: none !important; }
+        .paper-sheet.pdf-hide-datetime .h-datetime,
+        .paper-sheet.pdf-hide-datetime .rw-meta { display: none !important; }
+        .paper-sheet.pdf-hide-room .h-room,
+        .paper-sheet.pdf-hide-room .split-room-box { display: none !important; }
+        .paper-sheet.pdf-hide-notes .bullet-notes,
+        .paper-sheet.pdf-hide-notes .sum-notes-box { display: none !important; }
+        .paper-sheet.pdf-hide-sig .sig-row,
+        .paper-sheet.pdf-hide-sig .rw-sig-wrap,
+        .paper-sheet.pdf-hide-sig .sig-box,
+        .paper-sheet.pdf-hide-sig .rw-footer { display: none !important; }
+        .paper-sheet.pdf-hide-center-code .sig-code,
+        .paper-sheet.pdf-hide-center-code .center-code-line { display: none !important; }
+        .paper-sheet.pdf-hide-custom .custom-text-block { display: none !important; }
+        .paper-sheet.pdf-hide-frame { border: none !important; box-shadow: none !important; outline: none !important; }
+        .paper-sheet.pdf-hide-frame::before,
+        .paper-sheet.pdf-hide-frame::after { display: none !important; }
+
+        /* EXTRA MODE SCOPING */
+        body[data-view-mode="stickers"] [data-mode-only]:not([data-mode-only~="stickers"]),
+        body[data-view-mode="attendance"] [data-mode-only]:not([data-mode-only~="attendance"]),
+        body[data-view-mode="notice"] [data-mode-only]:not([data-mode-only~="notice"]),
+        body[data-view-mode="seat-plan"] [data-mode-only]:not([data-mode-only~="seat-plan"]),
+        body[data-view-mode="room-wise"] [data-mode-only]:not([data-mode-only~="room-wise"]),
+        body[data-view-mode="door-sign"] [data-mode-only]:not([data-mode-only~="door-sign"]) {
+            display: none !important;
+        }
+
+        /* COMPACT MODE SWITCH SCROLL FOR 5 MODES */
+        .view-mode-switch { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; max-width: 100%; }
+        .view-mode-switch::-webkit-scrollbar { display: none; }
+        .vm-btn { white-space: nowrap; }
+
+        /* SMART TOOLS TOP BUTTON & CONFLICT BADGE */
+        .smart-tools-btn { position: relative; }
+        .conflict-dot {
+            position: absolute; top: -5px; right: -5px; min-width: 19px; height: 19px; padding: 0 5px;
+            border-radius: 999px; background: #dc2626; color: #fff; font-size: 0.68rem; font-weight: 800;
+            display: inline-flex; align-items: center; justify-content: center;
+            border: 2px solid var(--md-surface);
+            box-shadow: 0 2px 6px rgba(220,38,38,0.45);
+        }
+
+        /* SMART TOOLS MODAL */
+        .st-modal-backdrop {
+            position: fixed; inset: 0; z-index: 1050; background: rgba(15, 23, 42, 0.52);
+            backdrop-filter: blur(5px); display: none; align-items: center; justify-content: center; padding: 16px;
+        }
+        .st-modal-backdrop.open { display: flex; animation: stFadeIn 0.18s ease; }
+        @keyframes stFadeIn { from { opacity: 0; } to { opacity: 1; } }
+        @keyframes stSlideUp { from { opacity: 0; transform: translateY(14px) scale(0.98); } to { opacity: 1; transform: translateY(0) scale(1); } }
+        .st-modal {
+            width: 100%; max-width: 720px; max-height: 88vh; background: var(--md-surface); color: var(--md-on-surface);
+            border: 1px solid var(--md-outline-variant); border-radius: 22px; box-shadow: 0 24px 64px rgba(0,0,0,0.32);
+            display: flex; flex-direction: column; overflow: hidden;
+            animation: stSlideUp 0.22s cubic-bezier(0.2, 0, 0, 1);
+        }
+        .st-modal-head {
+            display: flex; align-items: center; justify-content: space-between; gap: 12px;
+            padding: 15px 20px; border-bottom: 1px solid var(--md-outline-variant);
+            background: var(--md-surface-low);
+        }
+        .st-head-brand {
+            display: flex; align-items: center; gap: 11px; min-width: 0;
+        }
+        .st-head-icon {
+            width: 40px; height: 40px; border-radius: 12px;
+            background: var(--md-primary-container); color: var(--md-on-primary-container);
+            display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
+        }
+        .st-head-title { font-size: 1.05rem; font-weight: 800; line-height: 1.2; color: var(--md-on-surface); }
+        .st-head-sub { font-size: 0.76rem; font-weight: 500; color: var(--md-on-surface-variant); line-height: 1.25; }
+        .st-modal-tabs {
+            display: flex; gap: 6px; padding: 10px 18px; border-bottom: 1px solid var(--md-outline-variant);
+            overflow-x: auto; scrollbar-width: none; background: var(--md-surface);
+        }
+        .st-modal-tabs::-webkit-scrollbar { display: none; }
+        .st-tab {
+            border: 1px solid var(--md-outline-variant); background: var(--md-surface-low); color: var(--md-on-surface-variant);
+            border-radius: 999px; padding: 7px 14px; font-family: var(--ui-font); font-size: 0.82rem; font-weight: 700;
+            cursor: pointer; display: inline-flex; align-items: center; gap: 6px; white-space: nowrap;
+            transition: all 0.15s ease;
+        }
+        .st-tab:hover { background: var(--md-surface-container); color: var(--md-on-surface); }
+        .st-tab.active {
+            background: var(--md-primary); color: var(--md-on-primary);
+            border-color: var(--md-primary); box-shadow: var(--md-elev-1);
+        }
+        .st-tab-badge {
+            display: inline-flex; align-items: center; justify-content: center;
+            min-width: 19px; height: 19px; padding: 0 6px; border-radius: 999px;
+            font-size: 0.7rem; font-weight: 800;
+            background: #dc2626; color: #ffffff;
+        }
+        .st-tab.active .st-tab-badge { background: rgba(255,255,255,0.28); color: #ffffff; }
+        .st-modal-body { padding: 18px 20px; overflow-y: auto; flex: 1; background: var(--md-surface); }
+        .st-pane { display: none; }
+        .st-pane.active { display: block; animation: paneIn 0.18s ease; }
+
+        /* Search Input Group (higher specificity than global input[type="text"]) */
+        .st-search-box {
+            position: relative; display: flex; align-items: center; width: 100%;
+        }
+        .st-search-box .st-search-ico {
+            position: absolute; left: 14px; top: 50%; transform: translateY(-50%);
+            color: var(--md-on-surface-variant); pointer-events: none; font-size: 20px;
+            z-index: 2; line-height: 1;
+        }
+        .st-modal .st-search-box input[type="text"] {
+            width: 100%;
+            min-height: 48px;
+            padding: 11px 44px 11px 44px;
+            font-size: 1rem;
+            font-weight: 600;
+            line-height: 1.4;
+            border-radius: 12px;
+            border: 1.5px solid var(--md-outline-variant);
+            background: var(--md-surface-low);
+            color: var(--md-on-surface);
+            box-sizing: border-box;
+        }
+        .st-modal .st-search-box input[type="text"]::placeholder {
+            color: var(--md-on-surface-variant);
+            font-weight: 500;
+            opacity: 0.85;
+        }
+        .st-modal .st-search-box input[type="text"]:focus {
+            border-color: var(--md-primary);
+            background: var(--md-surface);
+            box-shadow: 0 0 0 3px var(--md-primary-container);
+            outline: none;
+        }
+        .st-search-clear {
+            position: absolute; right: 10px; top: 50%; transform: translateY(-50%);
+            width: 28px; height: 28px; border-radius: 50%; z-index: 2;
+            border: none; background: var(--md-surface-container); color: var(--md-on-surface-variant);
+            display: none; align-items: center; justify-content: center; cursor: pointer;
+            transition: background-color 0.15s ease, color 0.15s ease;
+        }
+        .st-search-clear:hover {
+            background: var(--md-surface-high);
+            color: var(--md-on-surface);
+        }
+        .st-search-clear.visible { display: inline-flex; }
+        .st-empty-hint {
+            text-align: center; padding: 24px 16px; border: 1px dashed var(--md-outline-variant);
+            border-radius: 14px; background: var(--md-surface-low); color: var(--md-on-surface-variant);
+            font-size: 0.85rem;
+        }
+        .st-empty-hint .material-symbols-outlined { font-size: 30px; opacity: 0.65; margin-bottom: 6px; display: block; }
+
+        /* Result & Conflict Cards */
+        .st-result-card {
+            border: 1px solid var(--md-outline-variant); border-left: 4px solid var(--md-primary);
+            background: var(--md-surface-low); border-radius: 14px; padding: 13px 15px; margin-top: 10px;
+            transition: border-color 0.15s ease, box-shadow 0.15s ease;
+        }
+        .st-result-card:hover { box-shadow: var(--md-elev-1); }
+        .st-result-top {
+            display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+        }
+        .st-result-roll {
+            font-size: 1.05rem; font-weight: 800; color: var(--md-primary);
+            display: inline-flex; align-items: center; gap: 6px;
+        }
+        .st-result-grid {
+            display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 10px;
+        }
+        .st-result-stat {
+            background: var(--md-surface); border: 1px solid var(--md-outline-variant);
+            border-radius: 10px; padding: 6px 9px; text-align: center;
+        }
+        .st-result-stat span { display: block; font-size: 0.7rem; color: var(--md-on-surface-variant); font-weight: 600; }
+        .st-result-stat strong { font-size: 0.9rem; font-weight: 800; color: var(--md-on-surface); }
+        .st-result-meta {
+            display: flex; flex-wrap: wrap; gap: 6px 14px; margin-top: 9px;
+            font-size: 0.82rem; color: var(--md-on-surface-variant);
+        }
+        .st-summary-strip {
+            display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 12px;
+        }
+        .st-stat-tile {
+            background: var(--md-surface-low); border: 1px solid var(--md-outline-variant);
+            border-radius: 12px; padding: 9px 10px; text-align: center;
+        }
+        .st-stat-tile span { display: block; font-size: 0.72rem; font-weight: 600; color: var(--md-on-surface-variant); }
+        .st-stat-tile strong { font-size: 1.1rem; font-weight: 800; color: var(--md-on-surface); }
+        .st-stat-tile.has-err { border-color: #f87171; background: #fef2f2; }
+        .st-stat-tile.has-err strong { color: #dc2626; }
+        [data-theme="dark"] .st-stat-tile.has-err { border-color: #b91c1c; background: rgba(220, 38, 38, 0.14); }
+        [data-theme="dark"] .st-stat-tile.has-err strong { color: #fca5a5; }
+
+        .st-conflict-card {
+            border: 1px solid #fca5a5; border-left: 4px solid #dc2626; background: #fef2f2; color: #7f1d1d;
+            border-radius: 12px; padding: 10px 12px; margin-top: 8px; font-size: 0.84rem;
+        }
+        [data-theme="dark"] .st-conflict-card {
+            border-color: rgba(248, 113, 113, 0.45); border-left-color: #ef4444;
+            background: rgba(220, 38, 38, 0.14); color: #fecaca;
+        }
+        .st-hit-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+        .st-hit-chip {
+            border: 1px solid #fca5a5; background: rgba(255,255,255,0.8); color: #991b1b;
+            border-radius: 999px; padding: 3px 10px; font-family: var(--ui-font); font-size: 0.76rem;
+            font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 4px;
+            transition: all 0.15s ease;
+        }
+        .st-hit-chip:hover { background: #dc2626; color: #fff; border-color: #dc2626; }
+        [data-theme="dark"] .st-hit-chip {
+            background: rgba(15, 23, 42, 0.65); color: #fca5a5; border-color: rgba(248, 113, 113, 0.5);
+        }
+        .st-ok-box {
+            border: 1px solid #86efac; background: #f0fdf4; color: #166534;
+            border-radius: 14px; padding: 20px 16px; text-align: center; font-weight: 700;
+            display: flex; flex-direction: column; align-items: center; gap: 6px;
+        }
+        .st-ok-box .material-symbols-outlined { font-size: 36px; color: #16a34a; }
+        [data-theme="dark"] .st-ok-box {
+            border-color: rgba(74, 222, 128, 0.4); background: rgba(22, 163, 74, 0.14); color: #bbf7d0;
+        }
+
+        /* Auto-Room Section */
+        .st-section-card {
+            background: var(--md-surface-low); border: 1px solid var(--md-outline-variant);
+            border-radius: 14px; padding: 12px; margin-bottom: 12px;
+        }
+        .st-dist-head {
+            display: grid; grid-template-columns: 1.9fr 0.9fr 0.9fr 0.9fr 32px; gap: 6px;
+            font-size: 0.72rem; font-weight: 700; color: var(--md-on-surface-variant); padding: 0 2px 5px;
+        }
+        .st-dist-row {
+            display: grid; grid-template-columns: 1.9fr 0.9fr 0.9fr 0.9fr 32px; gap: 6px;
+            align-items: center; margin-bottom: 7px;
+        }
+        .st-modal .st-dist-row input[type="text"] { min-height: 36px; padding: 6px 8px; font-size: 0.84rem; }
+        .st-dist-row .grp-del-btn { width: 32px; height: 36px; border-radius: 8px; }
+        .st-auto-preview-bar {
+            display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px;
+            padding: 9px 12px; border-radius: 10px;
+            background: var(--md-primary-container); color: var(--md-on-primary-container);
+            font-size: 0.82rem; font-weight: 700; margin-bottom: 10px;
+        }
+        .st-confirm-bar {
+            display: none; flex-direction: column; gap: 8px;
+            padding: 12px; border-radius: 12px; margin-top: 10px;
+            border: 1.5px solid #f59e0b; background: #fffbeb; color: #78350f;
+            font-size: 0.84rem; font-weight: 600;
+        }
+        .st-confirm-bar.open { display: flex; }
+        [data-theme="dark"] .st-confirm-bar {
+            border-color: rgba(245, 158, 11, 0.55); background: rgba(245, 158, 11, 0.14); color: #fde68a;
+        }
+        .st-confirm-actions { display: flex; gap: 8px; justify-content: flex-end; flex-wrap: wrap; }
+
+        /* CSV Import Dropzone */
+        .st-dropzone {
+            border: 2px dashed var(--md-outline); border-radius: 14px; padding: 20px 16px;
+            text-align: center; background: var(--md-surface-low); margin-bottom: 12px;
+            transition: border-color 0.15s ease, background 0.15s ease;
+        }
+        .st-dropzone:hover { border-color: var(--md-primary); background: var(--md-primary-container); }
+        .st-dropzone .material-symbols-outlined { font-size: 34px; color: var(--md-primary); margin-bottom: 4px; }
+        .st-csv-code {
+            display: block; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.78rem;
+            background: var(--md-surface-container); color: var(--md-on-surface);
+            padding: 8px 10px; border-radius: 8px; margin-top: 6px; overflow-x: auto; white-space: nowrap;
+        }
+        .st-status-box {
+            display: none; align-items: center; gap: 8px; padding: 10px 12px;
+            border-radius: 10px; font-size: 0.84rem; font-weight: 700; margin-top: 10px;
+        }
+        .st-status-box.ok {
+            display: flex; background: #f0fdf4; border: 1px solid #86efac; color: #166534;
+        }
+        .st-status-box.err {
+            display: flex; background: #fef2f2; border: 1px solid #fca5a5; color: #991b1b;
+        }
+        [data-theme="dark"] .st-status-box.ok { background: rgba(22, 163, 74, 0.15); border-color: rgba(74, 222, 128, 0.4); color: #bbf7d0; }
+        [data-theme="dark"] .st-status-box.err { background: rgba(220, 38, 38, 0.15); border-color: rgba(248, 113, 113, 0.4); color: #fecaca; }
+
+        @media (max-width: 640px) {
+            .st-modal { max-height: 92vh; border-radius: 18px; }
+            .st-modal-head { padding: 12px 14px; }
+            .st-modal-tabs { padding: 8px 12px; }
+            .st-modal-body { padding: 14px; }
+            .st-dist-head { display: none; }
+            .st-dist-row {
+                grid-template-columns: 1fr 1fr;
+                padding: 8px; border: 1px solid var(--md-outline-variant);
+                border-radius: 10px; background: var(--md-surface);
+            }
+            .st-dist-row input[data-dk="name"] { grid-column: 1 / -1; }
+            .st-dist-row .grp-del-btn { grid-column: 1 / -1; width: 100%; height: 32px; }
+            .st-result-grid { grid-template-columns: 1fr 1fr 1fr; }
+        }
+
+        /* DESK STICKER PRINT GRID */
+        .sticker-grid { display: grid; gap: 8px; margin-top: 8px; }
+        .sticker-card {
+            border: 1.5px dashed #334155; border-radius: 6px; padding: 8px 6px; text-align: center;
+            background: #fff; page-break-inside: avoid; break-inside: avoid;
+        }
+        .sticker-room { font-size: 11px; font-weight: 700; color: #334155; margin-bottom: 2px; }
+        .sticker-roll { font-size: 20px; font-weight: 800; color: #000; line-height: 1.15; letter-spacing: 0.5px; }
+        .sticker-school { font-size: 10px; color: #1f2937; margin-top: 3px; line-height: 1.25; }
+        .sticker-seat {
+            display: inline-block; margin-top: 3px; padding: 1px 6px;
+            border: 1px solid #94a3b8; border-radius: 999px; font-size: 9px; font-weight: 700; color: #475569;
+        }
+
+        /* ATTENDANCE SHEET */
+        .att-table { width: 100%; border-collapse: collapse; margin-top: 8px; font-size: 12px; }
+        .att-table th, .att-table td { border: 1px solid #111; padding: 5px 6px; text-align: center; }
+        .att-table th { background: #f1f5f9; font-weight: 700; }
+        .att-table td.left { text-align: left; }
+        .att-chk-box { display: inline-block; width: 13px; height: 13px; border: 1.3px solid #111; vertical-align: middle; }
+
+        /* NOTICE BOARD MODE */
+        .notice-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-top: 10px; }
+        .notice-card { border: 2px solid #0f172a; border-radius: 8px; overflow: hidden; break-inside: avoid; page-break-inside: avoid; }
+        .notice-card-head {
+            background: #0f172a; color: #fff; padding: 6px 10px;
+            display: flex; justify-content: space-between; align-items: center; font-size: 15px; font-weight: 800;
+        }
+        .notice-card-body { padding: 8px 10px; font-size: 12.5px; line-height: 1.4; }
+        .notice-row { padding: 3px 0; border-bottom: 1px dashed #cbd5e1; }
+        .notice-row:last-child { border-bottom: none; }
+        .notice-banner {
+            margin-top: 12px; border: 1.5px solid #0f172a; background: #f8fafc;
+            border-radius: 8px; padding: 8px 12px; font-size: 12.5px; font-weight: 600; text-align: center;
+        }
+
+        /* DOOR PLACARD / GATE SIGN MODE */
+        .door-poster {
+            display: flex; flex-direction: column; justify-content: space-between;
+            height: 100%; border: 4px solid var(--accent-ink); border-radius: 14px;
+            padding: 18px 22px; background: #fff; color: #0f172a; box-sizing: border-box;
+        }
+        .door-poster-top {
+            text-align: center; border-bottom: 3px solid var(--accent-ink); padding-bottom: 10px;
+        }
+        .door-poster-room-wrap {
+            display: flex; align-items: center; justify-content: center; gap: 16px;
+            background: var(--accent-ink); color: #fff; border-radius: 14px;
+            padding: 18px 16px; margin: 16px 0; text-align: center;
+            -webkit-print-color-adjust: exact; print-color-adjust: exact;
+        }
+        .door-poster-room { font-size: 46px; font-weight: 800; line-height: 1.1; letter-spacing: 0.5px; }
+        .door-poster-arrow {
+            font-size: 36px; line-height: 1; background: rgba(255,255,255,0.18);
+            padding: 10px 16px; border-radius: 12px; font-weight: 800;
+        }
+        .door-poster-loc {
+            text-align: center; font-size: 20px; font-weight: 700; color: var(--accent-ink);
+            margin-bottom: 12px; padding: 6px 12px; border: 2px dashed var(--accent-ink); border-radius: 10px;
+            background: var(--accent-soft); -webkit-print-color-adjust: exact; print-color-adjust: exact;
+        }
+        .door-poster-schools { flex: 1; display: flex; flex-direction: column; gap: 10px; margin: 6px 0; }
+        .door-school-box {
+            border: 2px solid var(--accent-ink); border-radius: 10px; padding: 12px 16px;
+            display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px;
+        }
+        .door-school-name { font-size: 19px; font-weight: 800; color: #0f172a; }
+        .door-school-roll { font-size: 17px; font-weight: 700; color: var(--accent-ink); }
+        .door-poster-foot {
+            display: flex; align-items: center; justify-content: space-between; gap: 14px;
+            border-top: 2px solid var(--accent-ink); padding-top: 12px; margin-top: 14px;
+        }
+        .door-total-pill {
+            font-size: 20px; font-weight: 800; background: var(--accent-soft);
+            color: var(--accent-ink); border: 2px solid var(--accent-ink);
+            padding: 6px 16px; border-radius: 999px;
+            -webkit-print-color-adjust: exact; print-color-adjust: exact;
+        }
+
+        /* QR CODE BOX */
+        .qr-mini-box {
+            display: inline-flex; flex-direction: column; align-items: center; gap: 3px;
+            border: 1px solid #cbd5e1; border-radius: 8px; padding: 5px; background: #fff;
+            flex-shrink: 0;
+        }
+        .qr-mini-box svg { display: block; width: 72px; height: 72px; }
+        .qr-mini-label { font-size: 9px; font-weight: 700; color: #334155; text-align: center; line-height: 1.1; }
+        .door-poster .qr-mini-box svg { width: 92px; height: 92px; }
+        .seat-sheet-qr {
+            display: flex; align-items: center; gap: 8px; margin-top: 6px;
+        }
+
+        /* DRAG & DROP / RESERVED SEAT */
+        .seat-table td.drag-over {
+            outline: 2.5px dashed var(--md-primary) !important;
+            background: rgba(26, 86, 219, 0.16) !important;
+        }
+        .seat-table td.seat-reserved {
+            background: repeating-linear-gradient(45deg, #f1f5f9, #f1f5f9 5px, #e2e8f0 5px, #e2e8f0 10px) !important;
+            color: #475569 !important;
+            font-style: italic;
+            font-size: calc(var(--fs-cell) * var(--doc-scale) * 0.78) !important;
+            -webkit-print-color-adjust: exact; print-color-adjust: exact;
+        }
+        .seat-hint-strip {
+            display: flex; align-items: center; gap: 6px; font-size: 0.74rem;
+            color: var(--md-on-surface-variant); background: var(--md-surface-container);
+            border-radius: 8px; padding: 6px 9px; margin-top: 6px;
+        }
+
+        /* AUDIT WARNING (GAPS & CAPACITY) */
+        .st-warn-card {
+            border: 1px solid #fcd34d; border-left: 4px solid #d97706; background: #fffbeb; color: #78350f;
+            border-radius: 12px; padding: 10px 12px; margin-top: 8px; font-size: 0.84rem;
+        }
+        [data-theme="dark"] .st-warn-card {
+            border-color: rgba(251, 191, 36, 0.45); border-left-color: #f59e0b;
+            background: rgba(245, 158, 11, 0.14); color: #fde68a;
+        }
+
+        /* INVIGILATOR / SHIFT / COPY SUMMARY CARDS */
+        .st-item-row {
+            display: flex; align-items: center; justify-content: space-between; gap: 8px;
+            padding: 8px 10px; border: 1px solid var(--md-outline-variant);
+            border-radius: 10px; background: var(--md-surface); margin-bottom: 6px;
+            font-size: 0.84rem;
+        }
+        .st-item-row.active-shift {
+            border-color: var(--md-primary); background: var(--md-primary-container);
             color: var(--md-on-primary-container);
         }
+        .st-item-info { min-width: 0; flex: 1; }
+        .st-item-info strong { display: block; font-size: 0.86rem; }
+        .st-item-info span { display: block; font-size: 0.74rem; color: var(--md-on-surface-variant); }
+        .st-item-row.active-shift .st-item-info span { color: inherit; opacity: 0.85; }
+        .st-copy-textarea {
+            width: 100%; min-height: 220px; font-family: var(--ui-font); font-size: 0.86rem;
+            line-height: 1.5; padding: 10px 12px; border-radius: 12px;
+            border: 1.5px solid var(--md-outline-variant); background: var(--md-surface-low);
+            color: var(--md-on-surface); resize: vertical;
+        }
+        .st-duty-table {
+            width: 100%; border-collapse: collapse; margin-top: 8px; font-size: 0.82rem;
+        }
+        .st-duty-table th, .st-duty-table td {
+            border: 1px solid var(--md-outline-variant); padding: 6px 8px; text-align: left;
+        }
+        .st-duty-table th { background: var(--md-surface-container); font-weight: 700; }
+        .st-dist-row-tagged {
+            display: grid; grid-template-columns: 1.6fr 0.85fr 0.85fr 0.85fr 0.8fr 32px; gap: 6px;
+            align-items: center; margin-bottom: 7px;
+        }
+        .st-dist-head-tagged {
+            display: grid; grid-template-columns: 1.6fr 0.85fr 0.85fr 0.85fr 0.8fr 32px; gap: 6px;
+            font-size: 0.72rem; font-weight: 700; color: var(--md-on-surface-variant); padding: 0 2px 5px;
+        }
+        @media (max-width: 640px) {
+            .st-dist-head-tagged { display: none; }
+            .st-dist-row-tagged {
+                grid-template-columns: 1fr 1fr; padding: 10px;
+                border: 1px solid var(--md-outline-variant); border-radius: 12px; background: var(--md-surface);
+            }
+            .st-dist-row-tagged .st-dc-name { grid-column: 1 / -1; }
+            .st-dist-row-tagged .st-dist-del { grid-column: 1 / -1; width: 100%; height: 34px; }
+        }
+        .shift-pill-btn {
+            display: inline-flex; align-items: center; gap: 5px;
+            font-size: 0.74rem; font-weight: 700; padding: 3px 9px;
+            border-radius: 999px; border: 1px solid var(--md-primary);
+            background: var(--md-primary-container); color: var(--md-on-primary-container);
+            cursor: pointer;
+        }
+        .invig-chip-line {
+            font-size: 11px; color: #334155; font-weight: 700; margin-top: 2px;
+        }
+
     </style>
 
     <style>
@@ -2499,12 +2971,12 @@
         /* Toast Snackbar */
         .snackbar {
             position: fixed;
-            bottom: 76px;
+            bottom: 24px;
             left: 50%;
             transform: translateX(-50%) translateY(16px);
             background-color: #1e293b;
             color: #ffffff;
-            padding: 8px 18px;
+            padding: 9px 18px;
             border-radius: var(--radius-full);
             font-size: 0.85rem;
             font-weight: 600;
@@ -2512,9 +2984,10 @@
             opacity: 0;
             pointer-events: none;
             transition: all 0.2s ease;
-            z-index: 999;
+            z-index: 1200;
             white-space: nowrap;
         }
+        @media (max-width: 960px) { .snackbar { bottom: 76px; } }
 
         .snackbar.show {
             opacity: 1;
@@ -2524,7 +2997,324 @@
         /* =====================================================================
            6. PRINT MEDIA RULES (CLEAN ZERO-CHROME OUTPUT)
            ===================================================================== */
+
+        /* =====================================================================
+           7. FULL RESPONSIVE ENHANCEMENTS (DESKTOP, TABLET, MOBILE & SMART TOOLS)
+           ===================================================================== */
+        body {
+            display: flex;
+            flex-direction: column;
+            height: 100vh;
+            height: 100dvh;
+            overflow: hidden;
+        }
+        .top-bar {
+            flex-shrink: 0;
+            position: relative;
+            top: auto;
+            flex-wrap: wrap;
+            row-gap: 8px;
+        }
+        .top-controls {
+            min-width: 0;
+            max-width: 100%;
+            align-items: center;
+        }
+        .workspace {
+            flex: 1 1 auto;
+            min-height: 0;
+            height: auto;
+            display: grid;
+            grid-template-columns: 404px minmax(0, 1fr);
+            overflow: hidden;
+        }
+        .sidebar, .preview-stage {
+            min-height: 0;
+            min-width: 0;
+        }
+        .m-card-head {
+            flex-wrap: wrap;
+        }
+        .view-mode-switch {
+            -webkit-overflow-scrolling: touch;
+            flex-shrink: 1;
+            min-width: 0;
+        }
+        .st-dist-cell { min-width: 0; }
+        .st-modal-body {
+            overscroll-behavior: contain;
+            -webkit-overflow-scrolling: touch;
+        }
+        .st-modal-tabs {
+            -webkit-overflow-scrolling: touch;
+        }
+        .st-tab { flex-shrink: 0; }
+        .st-hit-chip {
+            white-space: normal;
+            text-align: left;
+            word-break: break-word;
+            line-height: 1.3;
+        }
+        .st-result-card, .st-section-card, .st-pane, .st-modal { min-width: 0; }
+
+        /* Medium Desktops / Small Laptops */
+        @media (max-width: 1200px) {
+            .workspace {
+                grid-template-columns: 356px minmax(0, 1fr);
+            }
+            .top-bar {
+                padding: 8px 12px;
+            }
+        }
+
+        /* Tablets & Mobile Single-Pane */
+        @media (max-width: 960px) {
+            body {
+                height: 100vh;
+                height: 100dvh;
+            }
+            .top-bar {
+                padding: 8px 10px;
+                gap: 8px;
+                align-items: center;
+            }
+            .brand-wrap {
+                flex: 1 1 auto;
+                min-width: 0;
+            }
+            .brand-logo {
+                width: 36px;
+                height: 36px;
+                border-radius: 10px;
+            }
+            .brand-title { font-size: 1rem; }
+            .brand-sub { font-size: 0.72rem; }
+            .top-controls {
+                width: 100%;
+                display: flex;
+                flex-wrap: wrap;
+                gap: 6px;
+                padding-top: 7px;
+                border-top: 1px solid var(--md-outline-variant);
+                justify-content: flex-start;
+            }
+            .view-mode-switch {
+                flex: 1 1 100%;
+                width: 100%;
+                justify-content: flex-start;
+                height: 38px;
+            }
+            .vm-btn {
+                height: 30px;
+                padding: 0 10px;
+                font-size: 0.78rem;
+            }
+            .toggle-pill {
+                height: 36px;
+                padding: 0 10px;
+                font-size: 0.78rem;
+            }
+            .zoom-cluster {
+                height: 36px;
+            }
+            .zoom-readout {
+                min-width: 54px;
+                font-size: 0.78rem;
+            }
+            .md-icon-btn {
+                width: 36px;
+                height: 36px;
+            }
+            #topSaveWorkBtn, #openSmartToolsBtn, #printBtn {
+                min-height: 36px !important;
+                padding: 0 12px;
+                font-size: 0.8rem;
+            }
+            .workspace {
+                display: block;
+                flex: 1 1 auto;
+                min-height: 0;
+                height: auto;
+                overflow: hidden;
+            }
+            .sidebar, .preview-stage {
+                height: 100%;
+                width: 100%;
+            }
+            .sidebar-scroll {
+                padding: 10px;
+            }
+            .preview-stage {
+                padding: 14px 8px !important;
+            }
+            .bottom-nav {
+                position: relative;
+                bottom: auto;
+                left: auto;
+                right: auto;
+                flex-shrink: 0;
+                height: calc(var(--bottomnav-h) + env(safe-area-inset-bottom, 0px));
+                padding-bottom: env(safe-area-inset-bottom, 0px);
+            }
+            .snackbar {
+                bottom: calc(var(--bottomnav-h) + 12px + env(safe-area-inset-bottom, 0px));
+                max-width: calc(100vw - 24px);
+                white-space: normal;
+                text-align: center;
+                line-height: 1.3;
+            }
+        }
+
+        /* Smart Tools Bottom-Sheet & Mobile Ergonomics */
+        @media (max-width: 640px) {
+            .st-modal-backdrop {
+                padding: 0;
+                align-items: flex-end;
+            }
+            .st-modal {
+                width: 100%;
+                max-width: 100%;
+                max-height: 92dvh;
+                border-radius: 22px 22px 0 0;
+                border-bottom: none;
+                border-left: none;
+                border-right: none;
+            }
+            .st-modal-head {
+                padding: 12px 14px;
+            }
+            .st-head-icon {
+                width: 36px;
+                height: 36px;
+                border-radius: 10px;
+            }
+            .st-head-title { font-size: 0.98rem; }
+            .st-head-sub { font-size: 0.72rem; }
+            .st-modal-tabs {
+                padding: 8px 12px;
+                gap: 6px;
+            }
+            .st-tab {
+                padding: 7px 12px;
+                font-size: 0.8rem;
+                min-height: 38px;
+            }
+            .st-modal-body {
+                padding: 12px 14px calc(18px + env(safe-area-inset-bottom, 0px));
+            }
+            .st-modal input[type="text"],
+            .st-modal input[type="number"],
+            .st-modal select,
+            .st-modal textarea {
+                font-size: 16px;
+            }
+            .st-section-card {
+                padding: 10px;
+            }
+            .st-section-card .row-3 {
+                grid-template-columns: 1fr 1fr;
+            }
+            .st-section-card .row-3 > div:last-child {
+                grid-column: 1 / -1;
+            }
+            .st-dist-head { display: none; }
+            .st-dist-row {
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+                gap: 8px;
+                padding: 10px;
+                border: 1px solid var(--md-outline-variant);
+                border-radius: 12px;
+                background: var(--md-surface);
+                margin-bottom: 9px;
+            }
+            .st-dist-cell::before {
+                content: attr(data-mlabel);
+                display: block;
+                font-size: 0.72rem;
+                font-weight: 700;
+                color: var(--md-on-surface-variant);
+                margin-bottom: 3px;
+            }
+            .st-dist-cell.st-dc-name {
+                grid-column: 1 / -1;
+            }
+            .st-dist-cell[data-mlabel="বাদ (ঐচ্ছিক)"] {
+                grid-column: 1 / -1;
+            }
+            .st-dist-row .st-dist-del {
+                grid-column: 1 / -1;
+                width: 100%;
+                height: 34px;
+            }
+            .st-auto-preview-bar {
+                font-size: 0.8rem;
+                padding: 9px 10px;
+            }
+            .st-confirm-actions .md-btn {
+                flex: 1 1 0;
+            }
+            .st-dropzone {
+                padding: 16px 12px;
+            }
+            .st-dropzone .md-btn {
+                width: 100%;
+            }
+            .st-result-top {
+                align-items: flex-start;
+            }
+            .st-result-top .md-btn {
+                width: 100%;
+            }
+            .st-result-grid {
+                grid-template-columns: repeat(3, 1fr);
+                gap: 6px;
+            }
+            .st-result-stat strong { font-size: 0.85rem; }
+            .st-summary-strip {
+                gap: 6px;
+            }
+            .st-stat-tile strong { font-size: 0.98rem; }
+        }
+
+        /* Compact Phones (<= 460px) */
+        @media (max-width: 460px) {
+            .row-2, .row-3, .mini-slider-grid {
+                grid-template-columns: 1fr;
+            }
+            .nav-tabs {
+                padding: 6px;
+                gap: 2px;
+            }
+            .nav-tab {
+                font-size: 0.7rem;
+                min-height: 44px;
+                padding: 4px 2px;
+            }
+            .seg-group {
+                grid-template-columns: 1fr;
+            }
+            .st-section-card .row-3 {
+                grid-template-columns: 1fr;
+            }
+            .st-summary-strip {
+                grid-template-columns: 1fr 1fr;
+            }
+            .st-summary-strip .st-stat-tile:last-child {
+                grid-column: 1 / -1;
+            }
+            .st-result-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+            .st-result-grid .st-result-stat:last-child {
+                grid-column: 1 / -1;
+            }
+        }
+
         @media print {
+            body { display: block !important; height: auto !important; overflow: visible !important; }
+            .st-modal-backdrop { display: none !important; }
+            .conflict-dot { display: none !important; }
             html, body {
                 background: #ffffff !important;
                 margin: 0 !important;
@@ -2620,6 +3410,22 @@
                     <span class="material-symbols-outlined" style="font-size:16px;">table_rows</span>
                     কক্ষ ভিত্তিক তালিকা
                 </button>
+                <button type="button" class="vm-btn" id="vmStickersBtn" data-mode="stickers" title="বেঞ্চে লাগানোর স্টিকার / ডেস্ক ট্যাগ">
+                    <span class="material-symbols-outlined" style="font-size:16px;">confirmation_number</span>
+                    স্টিকার
+                </button>
+                <button type="button" class="vm-btn" id="vmAttendanceBtn" data-mode="attendance" title="উপস্থিতি ও স্বাক্ষর শিট">
+                    <span class="material-symbols-outlined" style="font-size:16px;">fact_check</span>
+                    হাজিরা শিট
+                </button>
+                <button type="button" class="vm-btn" id="vmNoticeBtn" data-mode="notice" title="গেটের নোটিশ বোর্ড ভিউ">
+                    <span class="material-symbols-outlined" style="font-size:16px;">campaign</span>
+                    নোটিশ বোর্ড
+                </button>
+                <button type="button" class="vm-btn" id="vmDoorSignBtn" data-mode="door-sign" title="কক্ষের দরজায় লাগানোর পোস্টার">
+                    <span class="material-symbols-outlined" style="font-size:16px;">door_front</span>
+                    দরজার পোস্টার
+                </button>
             </div>
 
             <label class="toggle-pill" data-mode-only="seat-plan" title="প্রতি পেজে ১টি রুম অন/অফ করুন">
@@ -2643,6 +3449,12 @@
                     <span class="material-symbols-outlined" style="font-size:18px;">add</span>
                 </button>
             </div>
+
+            <button type="button" class="md-btn md-btn-tonal md-btn-sm smart-tools-btn" id="openSmartToolsBtn" title="রোল সার্চ, ত্রুটি যাচাই, অটো-রুম ও CSV ইমপোর্ট" style="min-height:38px;">
+                <span class="material-symbols-outlined" style="font-size:18px;">auto_fix_high</span>
+                স্মার্ট টুলস
+                <span class="conflict-dot" id="conflictBadgeTop" style="display:none;">0</span>
+            </button>
 
             <button type="button" class="md-icon-btn" id="undoBtn" title="পূর্বাবস্থায় ফিরুন (Ctrl+Z)" disabled style="opacity:0.5;">
                 <span class="material-symbols-outlined">undo</span>
@@ -2768,6 +3580,133 @@
                     </div>
 
                     <!-- NEW: FREEDOM TO ADD CUSTOM TEXTS -->
+                    <div class="m-card" data-mode-only="stickers">
+                        <div class="m-card-head">
+                            <span class="head-title-ico"><span class="material-symbols-outlined">confirmation_number</span>বেঞ্চ স্টিকার সেটিংস</span>
+                            <span class="mode-ctx-badge">স্টিকার</span>
+                        </div>
+                        <div class="row-2 m-field">
+                            <div>
+                                <label class="m-label">প্রতি সারিতে স্টিকার</label>
+                                <select id="stColsSel">
+                                    <option value="3">৩টি কলাম (বড়)</option>
+                                    <option value="4">৪টি কলাম (মিডিয়াম)</option>
+                                    <option value="5">৫টি কলাম (কম্প্যাক্ট)</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="m-label">কোন কক্ষ দেখাবেন</label>
+                                <select id="stScopeSel">
+                                    <option value="all">সকল কক্ষ</option>
+                                    <option value="active">শুধু নির্বাচিত কক্ষ</option>
+                                </select>
+                            </div>
+                        </div>
+                        <label class="switch-line" style="min-height:28px; font-size:0.8rem;">
+                            <span>বিদ্যালয়ের নাম দেখান</span>
+                            <input type="checkbox" id="stShowSchoolChk">
+                        </label>
+                        <label class="switch-line" style="min-height:28px; font-size:0.8rem;">
+                            <span>আসন অবস্থান (টেবিল/বেঞ্চ) দেখান</span>
+                            <input type="checkbox" id="stShowSeatPosChk">
+                        </label>
+                    </div>
+
+                    <div class="m-card" data-mode-only="attendance">
+                        <div class="m-card-head">
+                            <span class="head-title-ico"><span class="material-symbols-outlined">fact_check</span>হাজিরা শিট সেটিংস</span>
+                            <span class="mode-ctx-badge">হাজিরা শিট</span>
+                        </div>
+                        <div class="m-field">
+                            <label class="m-label">কোন কক্ষ প্রিন্ট করবেন</label>
+                            <select id="attScopeSel">
+                                <option value="all">সকল কক্ষ (প্রতি কক্ষ ১ পেজ)</option>
+                                <option value="active">শুধু নির্বাচিত কক্ষ</option>
+                            </select>
+                        </div>
+                        <label class="switch-line" style="min-height:28px; font-size:0.8rem;">
+                            <span>বিদ্যালয়ের নাম কলাম</span>
+                            <input type="checkbox" id="attShowSchoolChk">
+                        </label>
+                        <label class="switch-line" style="min-height:28px; font-size:0.8rem;">
+                            <span>খাতা নম্বর ও স্বাক্ষর কলাম</span>
+                            <input type="checkbox" id="attShowSignChk">
+                        </label>
+                    </div>
+
+                    <div class="m-card" data-mode-only="notice">
+                        <div class="m-card-head">
+                            <span class="head-title-ico"><span class="material-symbols-outlined">campaign</span>নোটিশ বোর্ড সেটিংস</span>
+                            <span class="mode-ctx-badge">নোটিশ বোর্ড</span>
+                        </div>
+                        <div class="m-field">
+                            <label class="m-label">কলাম সংখ্যা</label>
+                            <select id="ntColsSel">
+                                <option value="2">২টি কলাম (বড় ফন্ট)</option>
+                                <option value="3">৩টি কলাম (কম্প্যাক্ট)</option>
+                            </select>
+                        </div>
+                        <div class="m-field">
+                            <label class="m-label">নিচের নির্দেশনা বার্তা</label>
+                            <input type="text" id="ntNoteInp" placeholder="যেমন: পরীক্ষা শুরুর ৩০ মিনিট পূর্বে কক্ষে প্রবেশ করুন।">
+                        </div>
+                        <label class="switch-line" style="min-height:28px; font-size:0.8rem;">
+                            <span>নোটিশ বোর্ডে QR কোড দেখান</span>
+                            <input type="checkbox" id="ntShowQrChk">
+                        </label>
+                    </div>
+
+                    <div class="m-card" data-mode-only="door-sign">
+                        <div class="m-card-head">
+                            <span class="head-title-ico"><span class="material-symbols-outlined">door_front</span>দরজার পোস্টার সেটিংস</span>
+                            <span class="mode-ctx-badge">পোস্টার</span>
+                        </div>
+                        <div class="m-field">
+                            <label class="m-label">কোন কক্ষ প্রিন্ট করবেন</label>
+                            <select id="dsScopeSel">
+                                <option value="all">সকল কক্ষ (প্রতি কক্ষ ১ পেজ)</option>
+                                <option value="active">শুধু নির্বাচিত কক্ষ</option>
+                            </select>
+                        </div>
+                        <div class="m-field">
+                            <label class="m-label">নির্বাচিত কক্ষের দিকনির্দেশনা (Arrow)</label>
+                            <select id="dsRoomArrowSel">
+                                <option value="">কোনটি নয়</option>
+                                <option value="⬅ বামে">⬅ বামে</option>
+                                <option value="➡ ডানে">➡ ডানে</option>
+                                <option value="⬆ সোজা">⬆ সোজা</option>
+                                <option value="↗ ২য় তলা">↗ ২য় তলা</option>
+                                <option value="↘ নিচতলা">↘ নিচতলা</option>
+                            </select>
+                        </div>
+                        <label class="switch-line" style="min-height:28px; font-size:0.8rem;">
+                            <span>পোস্টারে QR কোড দেখান</span>
+                            <input type="checkbox" id="dsShowQrChk">
+                        </label>
+                        <label class="switch-line" style="min-height:28px; font-size:0.8rem;">
+                            <span>দায়িত্বপ্রাপ্ত পরিদর্শকের নাম</span>
+                            <input type="checkbox" id="dsShowInvigChk">
+                        </label>
+                    </div>
+
+                    <div class="m-card">
+                        <div class="m-card-head">
+                            <span class="head-title-ico"><span class="material-symbols-outlined">visibility</span>PDF-এর অংশসমূহ (অন/অফ)</span>
+                        </div>
+                        <div class="row-2">
+                            <label class="switch-line" style="min-height:28px; font-size:0.78rem;"><span>প্রতিষ্ঠানের নাম</span><input type="checkbox" id="pdfPartInstChk"></label>
+                            <label class="switch-line" style="min-height:28px; font-size:0.78rem;"><span>কেন্দ্র / ঠিকানা</span><input type="checkbox" id="pdfPartAddrChk"></label>
+                            <label class="switch-line" style="min-height:28px; font-size:0.78rem;"><span>উপ-শিরোনাম</span><input type="checkbox" id="pdfPartExamChk"></label>
+                            <label class="switch-line" style="min-height:28px; font-size:0.78rem;"><span>তারিখ ও সময়</span><input type="checkbox" id="pdfPartDateTimeChk"></label>
+                            <label class="switch-line" style="min-height:28px; font-size:0.78rem;"><span>কক্ষ নম্বর ব্যাজ</span><input type="checkbox" id="pdfPartRoomChk"></label>
+                            <label class="switch-line" style="min-height:28px; font-size:0.78rem;"><span>বুলেট নোট</span><input type="checkbox" id="pdfPartNotesChk"></label>
+                            <label class="switch-line" style="min-height:28px; font-size:0.78rem;"><span>স্বাক্ষর অংশ</span><input type="checkbox" id="pdfPartSigChk"></label>
+                            <label class="switch-line" style="min-height:28px; font-size:0.78rem;"><span>কেন্দ্র কোড</span><input type="checkbox" id="pdfPartCodeChk"></label>
+                            <label class="switch-line" style="min-height:28px; font-size:0.78rem;"><span>কাস্টম লেখা</span><input type="checkbox" id="pdfPartCustomChk"></label>
+                            <label class="switch-line" style="min-height:28px; font-size:0.78rem;"><span>পেজ ফ্রেম</span><input type="checkbox" id="pdfPartFrameChk"></label>
+                        </div>
+                    </div>
+
                     <div class="m-card" data-mode-only="seat-plan">
                         <div class="m-card-head">
                             <span class="head-title-ico"><span class="material-symbols-outlined">post_add</span>কাস্টম লেখা যোগ করুন</span>
@@ -2991,6 +3930,14 @@
                             <span>বাংলা সংখ্যায় রোল (১২৩)</span>
                             <input type="checkbox" id="bnDigitsChk">
                         </label>
+                        <label class="switch-line" style="min-height:30px; font-size:0.82rem;">
+                            <span>আসন শিটে QR কোড দেখান</span>
+                            <input type="checkbox" id="showSheetQrChk">
+                        </label>
+                        <div class="seat-hint-strip">
+                            <span class="material-symbols-outlined" style="font-size:16px;">drag_indicator</span>
+                            <span>ড্র্যাগ করে আসন বদলান • রাইট-ক্লিক করে সংরক্ষিত/ফাঁকা করুন</span>
+                        </div>
                         <div class="row-2 m-field" style="margin-top:8px; padding-top:8px; border-top:1px dashed var(--md-outline-variant);">
                             <div>
                                 <label class="m-label"><span>ঘরের উচ্চতা</span><span class="m-val-chip"><span id="cellHeightVal">34</span>px</span></label>
@@ -3192,6 +4139,237 @@
     </nav>
 
     <div class="snackbar" id="snackbar"></div>
+
+    <!-- SMART TOOLS MODAL -->
+    <div class="st-modal-backdrop" id="smartToolsModal" role="dialog" aria-modal="true" aria-label="স্মার্ট টুলস">
+        <div class="st-modal">
+            <div class="st-modal-head">
+                <div class="st-head-brand">
+                    <span class="st-head-icon"><span class="material-symbols-outlined">auto_fix_high</span></span>
+                    <div>
+                        <div class="st-head-title">স্মার্ট টুলস</div>
+                        <div class="st-head-sub">রোল সার্চ, ত্রুটি যাচাই, অটো-রুম তৈরি ও CSV ইমপোর্ট</div>
+                    </div>
+                </div>
+                <button type="button" class="md-icon-btn" id="closeSmartToolsBtn" title="বন্ধ করুন (Esc)">
+                    <span class="material-symbols-outlined">close</span>
+                </button>
+            </div>
+            <div class="st-modal-tabs" role="tablist">
+                <button type="button" class="st-tab active" data-sttab="st-search" role="tab">
+                    <span class="material-symbols-outlined" style="font-size:16px;">search</span>রোল সার্চ
+                </button>
+                <button type="button" class="st-tab" data-sttab="st-conflict" role="tab">
+                    <span class="material-symbols-outlined" style="font-size:16px;">verified_user</span>ত্রুটি যাচাই
+                    <span class="st-tab-badge" id="conflictTabCount" style="display:none;">0</span>
+                </button>
+                <button type="button" class="st-tab" data-sttab="st-auto" role="tab">
+                    <span class="material-symbols-outlined" style="font-size:16px;">auto_awesome</span>অটো-রুম
+                </button>
+                <button type="button" class="st-tab" data-sttab="st-duty" role="tab">
+                    <span class="material-symbols-outlined" style="font-size:16px;">supervisor_account</span>পরিদর্শক
+                </button>
+                <button type="button" class="st-tab" data-sttab="st-shifts" role="tab">
+                    <span class="material-symbols-outlined" style="font-size:16px;">schedule</span>শিফট
+                </button>
+                <button type="button" class="st-tab" data-sttab="st-share" role="tab">
+                    <span class="material-symbols-outlined" style="font-size:16px;">share</span>সারাংশ কপি
+                </button>
+                <button type="button" class="st-tab" data-sttab="st-import" role="tab">
+                    <span class="material-symbols-outlined" style="font-size:16px;">upload_file</span>CSV ইমপোর্ট
+                </button>
+            </div>
+            <div class="st-modal-body">
+                <div class="st-pane active" id="st-search">
+                    <label class="m-label" for="stRollSearchInp">পরীক্ষার্থীর রোল নম্বর লিখুন (বাংলা বা ইংরেজি)</label>
+                    <div class="st-search-box">
+                        <span class="material-symbols-outlined st-search-ico">search</span>
+                        <input type="text" id="stRollSearchInp" placeholder="যেমন: 131580 বা ১৩১৫৮০" autocomplete="off">
+                        <button type="button" class="st-search-clear" id="stRollSearchClearBtn" title="মুছে ফেলুন">
+                            <span class="material-symbols-outlined" style="font-size:16px;">close</span>
+                        </button>
+                    </div>
+                    <div id="stRollSearchOut" style="margin-top:12px;">
+                        <div class="st-empty-hint">
+                            <span class="material-symbols-outlined">person_search</span>
+                            রোল নম্বর লিখলেই সাথে সাথে কক্ষ নম্বর, টেবিল, বেঞ্চ ও আসনের অবস্থান দেখানো হবে।
+                        </div>
+                    </div>
+                </div>
+                <div class="st-pane" id="st-conflict">
+                    <p style="font-size:0.84rem; color:var(--md-on-surface-variant); margin-bottom:10px;">সকল কক্ষ, গ্রুপ ও ম্যানুয়ালি এডিট করা আসন পরীক্ষা করে ডুপ্লিকেট রোল নম্বর নিচে দেখানো হবে।</p>
+                    <div id="stConflictOut"></div>
+                </div>
+                <div class="st-pane" id="st-auto">
+                    <div class="st-section-card">
+                        <div class="row-3">
+                            <div>
+                                <label class="m-label" for="stAutoCapInp">প্রতি কক্ষে আসন</label>
+                                <input type="number" id="stAutoCapInp" min="2" max="120" value="40">
+                            </div>
+                            <div>
+                                <label class="m-label" for="stAutoStartRoomInp">শুরুর কক্ষ নং</label>
+                                <input type="number" id="stAutoStartRoomInp" min="1" max="9999" value="101">
+                            </div>
+                            <div>
+                                <label class="m-label" for="stAutoPatternSel">বিন্যাস পদ্ধতি</label>
+                                <select id="stAutoPatternSel">
+                                    <option value="column">কলাম অনুযায়ী</option>
+                                    <option value="zigzag">Zigzag পদ্ধতি</option>
+                                    <option value="bench">বেঞ্চ অনুযায়ী</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="m-field" style="margin-top:8px;">
+                            <label class="m-label" for="stAutoLocInp">ডিফল্ট অবস্থান (ভবন/তলা)</label>
+                            <input type="text" id="stAutoLocInp" value="একাডেমিক ভবন নিচতলা" placeholder="যেমন: একাডেমিক ভবন নিচতলা">
+                        </div>
+                    </div>
+
+                    <div class="st-section-card">
+                        <div class="m-card-head" style="margin-bottom:8px;">
+                            <span style="font-size:0.86rem; font-weight:700;">বিদ্যালয় ও রোল তালিকা</span>
+                            <button type="button" class="md-btn md-btn-tonal md-btn-sm" id="stAddDistRowBtn" style="min-height:30px; padding:0 11px;">
+                                <span class="material-symbols-outlined" style="font-size:15px;">add</span>বিদ্যালয় যোগ করুন
+                            </button>
+                        </div>
+                        <label class="switch-line" style="min-height:28px; font-size:0.8rem; margin-bottom:6px;">
+                            <span>ভিন্ন বিভাগ/গ্রুপ পাশাপাশি বসান (Anti-Cheating)</span>
+                            <input type="checkbox" id="stAutoMixChk" checked>
+                        </label>
+                        <div class="st-dist-head-tagged">
+                            <span>বিদ্যালয়ের নাম</span>
+                            <span>শুরুর রোল</span>
+                            <span>শেষ রোল</span>
+                            <span>বাদ (ঐচ্ছিক)</span>
+                            <span>বিভাগ/ট্যাগ</span>
+                            <span></span>
+                        </div>
+                        <div id="stDistRowsMount"></div>
+                    </div>
+
+                    <div class="st-auto-preview-bar" id="stAutoPreviewBar"></div>
+
+                    <div style="display:flex; gap:8px;">
+                        <button type="button" class="md-btn md-btn-filled" id="stRunAutoBtn" style="flex:1; min-height:42px;">
+                            <span class="material-symbols-outlined" style="font-size:18px;">bolt</span>এক ক্লিকে সব কক্ষ তৈরি করুন
+                        </button>
+                    </div>
+                    <div class="st-confirm-bar" id="stAutoConfirmBar">
+                        <div id="stAutoConfirmText"></div>
+                        <div class="st-confirm-actions">
+                            <button type="button" class="md-btn md-btn-outlined md-btn-sm" id="stAutoCancelBtn">বাতিল</button>
+                            <button type="button" class="md-btn md-btn-filled md-btn-sm" id="stAutoProceedBtn">
+                                <span class="material-symbols-outlined" style="font-size:16px;">check</span>হ্যাঁ, তৈরি করুন
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div class="st-pane" id="st-duty">
+                    <div class="st-section-card">
+                        <div class="m-card-head" style="margin-bottom:8px;">
+                            <span style="font-size:0.88rem; font-weight:700;">শিক্ষক / কক্ষ পরিদর্শক তালিকা</span>
+                        </div>
+                        <div class="row-3 m-field">
+                            <input type="text" id="stInvigNameInp" placeholder="শিক্ষকের নাম">
+                            <input type="text" id="stInvigRoleInp" placeholder="পদবি (যেমন: সহকারী শিক্ষক)">
+                            <input type="text" id="stInvigPhoneInp" placeholder="মোবাইল (ঐচ্ছিক)">
+                        </div>
+                        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                            <button type="button" class="md-btn md-btn-tonal md-btn-sm" id="stAddInvigBtn">
+                                <span class="material-symbols-outlined" style="font-size:16px;">person_add</span>শিক্ষক যোগ করুন
+                            </button>
+                            <button type="button" class="md-btn md-btn-filled md-btn-sm" id="stAutoAssignDutyBtn">
+                                <span class="material-symbols-outlined" style="font-size:16px;">shuffle</span>কক্ষগুলোতে অটো-বণ্টন
+                            </button>
+                            <button type="button" class="md-btn md-btn-outlined md-btn-sm" id="stPrintDutyBtn">
+                                <span class="material-symbols-outlined" style="font-size:16px;">print</span>রোস্টার প্রিন্ট
+                            </button>
+                        </div>
+                    </div>
+                    <div id="stInvigListMount" style="margin-bottom:12px;"></div>
+                    <div class="st-section-card">
+                        <div class="m-card-head" style="margin-bottom:4px;">
+                            <span style="font-size:0.86rem; font-weight:700;">কক্ষ ভিত্তিক ডিউটি রোস্টার</span>
+                        </div>
+                        <div id="stDutyRosterMount"></div>
+                    </div>
+                </div>
+
+                <div class="st-pane" id="st-shifts">
+                    <div class="st-section-card">
+                        <div class="m-card-head" style="margin-bottom:8px;">
+                            <span style="font-size:0.88rem; font-weight:700;">নতুন শিফট / পরীক্ষার তারিখ সংরক্ষণ করুন</span>
+                        </div>
+                        <div class="row-2 m-field">
+                            <input type="text" id="stShiftNameInp" placeholder="শিফটের নাম (যেমন: সকালের শিফট)">
+                            <input type="text" id="stShiftExamInp" placeholder="উপ-শিরোনাম (যেমন: বাংলা ১ম পত্র)">
+                        </div>
+                        <div class="row-2 m-field">
+                            <input type="text" id="stShiftDateInp" placeholder="তারিখ (যেমন: ১৫ ফেব্রুয়ারি ২০২৬)">
+                            <input type="text" id="stShiftTimeInp" placeholder="সময় (যেমন: সকাল ১০:০০ - ১:০০)">
+                        </div>
+                        <button type="button" class="md-btn md-btn-filled md-btn-sm" id="stAddShiftBtn">
+                            <span class="material-symbols-outlined" style="font-size:16px;">add_circle</span>শিফট যোগ ও চালু করুন
+                        </button>
+                    </div>
+                    <div id="stShiftsListMount"></div>
+                </div>
+
+                <div class="st-pane" id="st-share">
+                    <p style="font-size:0.84rem; color:var(--md-on-surface-variant); margin-bottom:10px;">শিক্ষকদের WhatsApp বা Messenger গ্রুপে সরাসরি শেয়ার করার জন্য কক্ষ ভিত্তিক বাংলা সারাংশ নিচে তৈরি করা হয়েছে।</p>
+                    <div class="row-2 m-field" style="margin-bottom:8px;">
+                        <label class="switch-line" style="min-height:28px; font-size:0.8rem;">
+                            <span>তারিখ ও সময় যুক্ত করুন</span>
+                            <input type="checkbox" id="stShareIncludeDateChk" checked>
+                        </label>
+                        <label class="switch-line" style="min-height:28px; font-size:0.8rem;">
+                            <span>পরিদর্শকের নাম যুক্ত করুন</span>
+                            <input type="checkbox" id="stShareIncludeDutyChk" checked>
+                        </label>
+                    </div>
+                    <textarea id="stShareTextArea" class="st-copy-textarea" readonly></textarea>
+                    <div style="display:flex; gap:8px; margin-top:10px; flex-wrap:wrap;">
+                        <button type="button" class="md-btn md-btn-filled" id="stCopySummaryBtn" style="flex:1;">
+                            <span class="material-symbols-outlined" style="font-size:18px;">content_copy</span>সারাংশ কপি করুন
+                        </button>
+                        <button type="button" class="md-btn md-btn-outlined" id="stRefreshSummaryBtn">
+                            <span class="material-symbols-outlined" style="font-size:18px;">refresh</span>রিফ্রেশ
+                        </button>
+                    </div>
+                </div>
+
+                <div class="st-pane" id="st-import">
+                    <div class="st-dropzone">
+                        <span class="material-symbols-outlined">cloud_upload</span>
+                        <div style="font-weight:700; font-size:0.94rem; margin-bottom:4px;">CSV ফাইল নির্বাচন করুন</div>
+                        <div style="font-size:0.79rem; color:var(--md-on-surface-variant); margin-bottom:12px;">Excel বা Google Sheets থেকে UTF-8 CSV হিসেবে সেভ করা ফাইল আপলোড করুন</div>
+                        <div style="display:flex; gap:8px; justify-content:center; flex-wrap:wrap;">
+                            <label class="md-btn md-btn-filled md-btn-sm" style="cursor:pointer;">
+                                <span class="material-symbols-outlined" style="font-size:16px;">upload_file</span>CSV ফাইল আপলোড
+                                <input type="file" id="stCsvFileInp" accept=".csv,text/csv" style="display:none;">
+                            </label>
+                            <button type="button" class="md-btn md-btn-outlined md-btn-sm" id="stDownloadSampleCsvBtn">
+                                <span class="material-symbols-outlined" style="font-size:16px;">download</span>নমুনা CSV ডাউনলোড
+                            </button>
+                        </div>
+                    </div>
+                    <div class="st-section-card" style="margin-bottom:8px;">
+                        <div class="m-field" style="margin-bottom:8px;">
+                            <label class="m-label" for="stCsvModeSel">ইমপোর্ট মোড</label>
+                            <select id="stCsvModeSel">
+                                <option value="replace">বর্তমান কক্ষ প্রতিস্থাপন করুন (Replace)</option>
+                                <option value="append">বর্তমান কক্ষের সাথে যুক্ত করুন (Append)</option>
+                            </select>
+                        </div>
+                        <div style="font-size:0.79rem; color:var(--md-on-surface-variant); font-weight:600;">প্রয়োজনীয় কলাম ক্রম (প্রথম সারি হেডার):</div>
+                        <code class="st-csv-code">কক্ষ নম্বর,অবস্থান,বিদ্যালয়ের নাম,শুরুর রোল,শেষ রোল,অনুপস্থিত রোল</code>
+                    </div>
+                    <div id="stCsvStatus" class="st-status-box"></div>
+                </div>
+            </div>
+        </div>
+    </div>
 
     <script>
         /* =====================================================================
@@ -3576,6 +4754,13 @@
                     showGrandTotal: true,
                     padCount: 2
                 },
+                stickers: { cols: 4, scope: 'all', showSchool: true, showSeatPos: true },
+                attendance: { scope: 'all', showSchool: true, showSign: true },
+                notice: { cols: 2, note: 'পরীক্ষা শুরুর ৩০ মিনিট পূর্বে নির্ধারিত কক্ষে আসন গ্রহণ করতে হবে।', showQr: true },
+                doorSign: { scope: 'all', showQr: true, showInvig: true },
+                invigilators: [],
+                shifts: [],
+                activeShiftId: '',
                 page: {
                     size: 'A4',
                     orientation: 'portrait'
@@ -3608,6 +4793,7 @@
                     zigzagShade: true,
                     zebraTint: false,
                     showColHead: false,
+                    showSheetQr: false,
                     summaryStyle: 'kpi-cards',
                     showSummary: true,
                     showSumRange: true,
@@ -3623,7 +4809,12 @@
                     cellHeight: 34,
                     sheetPad: 10,
                     tableGap: 12,
-                    fontSizes: getDefaultFontSizes()
+                    fontSizes: getDefaultFontSizes(),
+                    pdfParts: {
+                        showInst: true, showAddr: true, showExam: true, showDateTime: true,
+                        showRoom: true, showNotes: true, showSig: true, showCode: true,
+                        showCustom: true, showFrame: true
+                    }
                 },
                 activeRoom: 0,
                 rooms: [
@@ -3702,11 +4893,20 @@
         function migrateState(parsed) {
             const def = getDefaultState();
             parsed.inst = { ...def.inst, ...(parsed.inst || {}) };
-            parsed.viewMode = parsed.viewMode === 'room-wise' ? 'room-wise' : 'seat-plan';
+            const validModes = ['seat-plan', 'room-wise', 'stickers', 'attendance', 'notice', 'door-sign'];
+            parsed.viewMode = validModes.includes(parsed.viewMode) ? parsed.viewMode : 'seat-plan';
+            parsed.stickers = { ...def.stickers, ...(parsed.stickers || {}) };
+            parsed.attendance = { ...def.attendance, ...(parsed.attendance || {}) };
+            parsed.notice = { ...def.notice, ...(parsed.notice || {}) };
+            parsed.doorSign = { ...def.doorSign, ...(parsed.doorSign || {}) };
+            if (!Array.isArray(parsed.invigilators)) parsed.invigilators = [];
+            if (!Array.isArray(parsed.shifts)) parsed.shifts = [];
+            if (typeof parsed.activeShiftId !== 'string') parsed.activeShiftId = '';
             parsed.roomWise = { ...def.roomWise, ...(parsed.roomWise || {}) };
             if (!Array.isArray(parsed.inst.customTexts)) parsed.inst.customTexts = [];
             parsed.design = { ...def.design, ...(parsed.design || {}) };
             parsed.design.fontSizes = { ...getDefaultFontSizes(), ...(parsed.design.fontSizes || {}) };
+            parsed.design.pdfParts = { ...def.design.pdfParts, ...(parsed.design.pdfParts || {}) };
             if (parsed.design.summaryStyle === 'arrow' || parsed.design.summaryStyle === 'boxed') {
                 parsed.design.summaryStyle = 'kpi-cards';
             } else if (parsed.design.summaryStyle === 'colon') {
@@ -3953,6 +5153,238 @@
             el.classList.add('show');
             clearTimeout(window._tTimer);
             window._tTimer = setTimeout(() => el.classList.remove('show'), 2200);
+        }
+
+
+        /* =====================================================================
+           COMPACT OFFLINE QR CODE SVG GENERATOR (Byte Mode, EC Level L, V1-V6)
+           ===================================================================== */
+        const QR_MINI = (() => {
+            const EC_TABLE = {
+                1: { total: 26,  data: 19,  ec: 7,  align: [] },
+                2: { total: 44,  data: 34,  ec: 10, align: [6, 18] },
+                3: { total: 70,  data: 55,  ec: 15, align: [6, 22] },
+                4: { total: 100, data: 80,  ec: 20, align: [6, 26] },
+                5: { total: 134, data: 108, ec: 26, align: [6, 30] },
+                6: { total: 172, data: 136, ec: 18, blocks: 2, align: [6, 34] }
+            };
+            const EXP = new Uint8Array(512), LOG = new Uint8Array(256);
+            let x = 1;
+            for (let i = 0; i < 255; i++) {
+                EXP[i] = x; LOG[x] = i;
+                x <<= 1; if (x & 256) x ^= 285;
+            }
+            for (let i = 255; i < 512; i++) EXP[i] = EXP[i - 255];
+            const gfMul = (a, b) => (a === 0 || b === 0) ? 0 : EXP[LOG[a] + LOG[b]];
+            function rsGenPoly(deg) {
+                let p = [1];
+                for (let i = 0; i < deg; i++) {
+                    const next = new Array(p.length + 1).fill(0);
+                    for (let j = 0; j < p.length; j++) {
+                        next[j] ^= p[j];
+                        next[j + 1] ^= gfMul(p[j], EXP[i]);
+                    }
+                    p = next;
+                }
+                return p;
+            }
+            function rsEncode(data, ecLen) {
+                const gen = rsGenPoly(ecLen);
+                const msg = data.slice();
+                for (let i = 0; i < ecLen; i++) msg.push(0);
+                for (let i = 0; i < data.length; i++) {
+                    const coef = msg[i];
+                    if (coef !== 0) {
+                        for (let j = 0; j < gen.length; j++) msg[i + j] ^= gfMul(gen[j], coef);
+                    }
+                }
+                return msg.slice(data.length);
+            }
+            function utf8Bytes(str) {
+                if (typeof TextEncoder !== 'undefined') return Array.from(new TextEncoder().encode(str));
+                const out = [];
+                for (let i = 0; i < str.length; i++) {
+                    let c = str.charCodeAt(i);
+                    if (c < 128) out.push(c);
+                    else if (c < 2048) out.push((c >> 6) | 192, (c & 63) | 128);
+                    else out.push((c >> 12) | 224, ((c >> 6) & 63) | 128, (c & 63) | 128);
+                }
+                return out;
+            }
+            function pickVersion(byteLen) {
+                for (let v = 1; v <= 6; v++) {
+                    if (byteLen + 2 <= EC_TABLE[v].data) return v;
+                }
+                return 0;
+            }
+            function placeFinder(m, f, r, c) {
+                for (let dr = -1; dr <= 7; dr++) {
+                    for (let dc = -1; dc <= 7; dc++) {
+                        const rr = r + dr, cc = c + dc;
+                        if (rr < 0 || cc < 0 || rr >= m.length || cc >= m.length) continue;
+                        const inOuter = dr >= 0 && dr <= 6 && dc >= 0 && dc <= 6;
+                        const dark = inOuter && (dr === 0 || dr === 6 || dc === 0 || dc === 6 || (dr >= 2 && dr <= 4 && dc >= 2 && dc <= 4));
+                        m[rr][cc] = dark ? 1 : 0; f[rr][cc] = 1;
+                    }
+                }
+            }
+            function placeAlign(m, f, r, c) {
+                for (let dr = -2; dr <= 2; dr++) {
+                    for (let dc = -2; dc <= 2; dc++) {
+                        const rr = r + dr, cc = c + dc;
+                        if (f[rr][cc]) return;
+                    }
+                }
+                for (let dr = -2; dr <= 2; dr++) {
+                    for (let dc = -2; dc <= 2; dc++) {
+                        const dark = Math.abs(dr) === 2 || Math.abs(dc) === 2 || (dr === 0 && dc === 0);
+                        m[r + dr][c + dc] = dark ? 1 : 0; f[r + dr][c + dc] = 1;
+                    }
+                }
+            }
+            function computeFormatBits(mask) {
+                const data = (1 << 3) | mask;
+                let rem = data << 10;
+                const poly = 0x537;
+                for (let i = 14; i >= 10; i--) {
+                    if ((rem >> i) & 1) rem ^= poly << (i - 10);
+                }
+                return ((data << 10) | rem) ^ 0x5412;
+            }
+            function renderMatrix(text) {
+                let bytes = utf8Bytes(String(text || ''));
+                if (bytes.length > 134) bytes = bytes.slice(0, 134);
+                const ver = pickVersion(bytes.length) || 6;
+                const cfg = EC_TABLE[ver];
+                const bits = [];
+                const pushBits = (val, len) => { for (let i = len - 1; i >= 0; i--) bits.push((val >> i) & 1); };
+                pushBits(4, 4);
+                pushBits(bytes.length, 8);
+                bytes.forEach(b => pushBits(b, 8));
+                const maxBits = cfg.data * 8;
+                pushBits(0, Math.min(4, maxBits - bits.length));
+                while (bits.length % 8 !== 0) bits.push(0);
+                const dataBytes = [];
+                for (let i = 0; i < bits.length; i += 8) {
+                    let b = 0; for (let j = 0; j < 8; j++) b = (b << 1) | bits[i + j];
+                    dataBytes.push(b);
+                }
+                let padIdx = 0;
+                while (dataBytes.length < cfg.data) dataBytes.push((padIdx++ % 2 === 0) ? 0xEC : 0x11);
+                let finalBytes = [];
+                if (cfg.blocks === 2) {
+                    const half = cfg.data / 2;
+                    const b1 = dataBytes.slice(0, half), b2 = dataBytes.slice(half);
+                    const e1 = rsEncode(b1, cfg.ec), e2 = rsEncode(b2, cfg.ec);
+                    for (let i = 0; i < half; i++) { finalBytes.push(b1[i], b2[i]); }
+                    for (let i = 0; i < cfg.ec; i++) { finalBytes.push(e1[i], e2[i]); }
+                } else {
+                    finalBytes = dataBytes.concat(rsEncode(dataBytes, cfg.ec));
+                }
+                const size = 17 + ver * 4;
+                const m = Array.from({ length: size }, () => new Array(size).fill(0));
+                const f = Array.from({ length: size }, () => new Array(size).fill(0));
+                placeFinder(m, f, 0, 0);
+                placeFinder(m, f, 0, size - 7);
+                placeFinder(m, f, size - 7, 0);
+                for (let i = 8; i < size - 8; i++) {
+                    if (!f[6][i]) { m[6][i] = i % 2 === 0 ? 1 : 0; f[6][i] = 1; }
+                    if (!f[i][6]) { m[i][6] = i % 2 === 0 ? 1 : 0; f[i][6] = 1; }
+                }
+                if (cfg.align.length) {
+                    for (const ar of cfg.align) for (const ac of cfg.align) placeAlign(m, f, ar, ac);
+                }
+                m[size - 8][8] = 1; f[size - 8][8] = 1;
+                for (let i = 0; i < 9; i++) {
+                    if (i < size) { f[8][i] = 1; f[i][8] = 1; }
+                }
+                for (let i = 0; i < 8; i++) {
+                    f[8][size - 1 - i] = 1; f[size - 1 - i][8] = 1;
+                }
+                const stream = [];
+                finalBytes.forEach(b => { for (let i = 7; i >= 0; i--) stream.push((b >> i) & 1); });
+                let idx = 0, up = true;
+                for (let col = size - 1; col > 0; col -= 2) {
+                    if (col === 6) col--;
+                    for (let i = 0; i < size; i++) {
+                        const r = up ? (size - 1 - i) : i;
+                        for (let dc = 0; dc < 2; dc++) {
+                            const c = col - dc;
+                            if (!f[r][c]) {
+                                const bit = idx < stream.length ? stream[idx++] : 0;
+                                m[r][c] = ((r + c) % 2 === 0) ? (bit ^ 1) : bit;
+                            }
+                        }
+                    }
+                    up = !up;
+                }
+                const fmt = computeFormatBits(0);
+                for (let i = 0; i < 6; i++) m[8][i] = (fmt >> i) & 1;
+                m[8][7] = (fmt >> 6) & 1;
+                m[8][8] = (fmt >> 7) & 1;
+                m[7][8] = (fmt >> 8) & 1;
+                for (let i = 9; i < 15; i++) m[14 - i][8] = (fmt >> i) & 1;
+                for (let i = 0; i < 7; i++) m[size - 1 - i][8] = (fmt >> i) & 1;
+                for (let i = 7; i < 15; i++) m[8][size - 15 + i] = (fmt >> i) & 1;
+                return m;
+            }
+            function toSvg(text, px = 72) {
+                const m = renderMatrix(text);
+                const n = m.length, q = 2, vb = n + q * 2;
+                let d = '';
+                for (let r = 0; r < n; r++) {
+                    for (let c = 0; c < n; c++) {
+                        if (m[r][c]) d += `M${c + q},${r + q}h1v1h-1z`;
+                    }
+                }
+                return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${vb} ${vb}" width="${px}" height="${px}" shape-rendering="crispEdges"><rect width="${vb}" height="${vb}" fill="#fff"/><path d="${d}" fill="#0f172a"/></svg>`;
+            }
+            return { toSvg };
+        })();
+
+        function copyTextSafe(text) {
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                return navigator.clipboard.writeText(text).catch(() => fallbackCopy(text));
+            }
+            return Promise.resolve(fallbackCopy(text));
+        }
+        function fallbackCopy(text) {
+            const ta = document.createElement('textarea');
+            ta.value = text;
+            ta.style.position = 'fixed';
+            ta.style.opacity = '0';
+            document.body.appendChild(ta);
+            ta.select();
+            try { document.execCommand('copy'); } catch (e) {}
+            document.body.removeChild(ta);
+        }
+        function buildRoomQrText(room, rIdx) {
+            const rw = getRoomWiseRows(room);
+            const parts = [`${room.title || 'Room ' + (rIdx + 1)}`];
+            if (state.inst.examDate) parts.push(state.inst.examDate);
+            rw.rows.slice(0, 3).forEach(it => {
+                parts.push(`${it.label.slice(0, 14)}: ${it.rollText.replace(/\s*=\s*$/, '')} (${it.countNum})`);
+            });
+            parts.push(`Total: ${rw.totalNum}`);
+            return parts.join(' | ');
+        }
+        function buildNoticeQrText() {
+            let total = 0;
+            const lines = [state.inst.name || 'Seat Plan'];
+            state.rooms.slice(0, 4).forEach(r => {
+                const s = getRoomSummary(r);
+                total += s.totalNum;
+                lines.push(`${r.title}: ${s.totalNum}`);
+            });
+            lines.push(`Total: ${total}`);
+            return lines.join(' | ');
+        }
+        function renderQrBox(text, label, size = 72) {
+            try {
+                return `<div class="qr-mini-box">${QR_MINI.toSvg(text, size)}<span class="qr-mini-label">${esc(label || 'স্ক্যান করুন')}</span></div>`;
+            } catch (e) {
+                return '';
+            }
         }
 
         /* =====================================================================
@@ -4394,7 +5826,9 @@
                     let shade = '';
                     if (design.zigzagShade && cell.shaded && cell.text) shade = 'zigzag-fill';
                     else if (design.zebraTint && cell.zebra && cell.text) shade = 'zebra-fill';
-                    return `<td class="${shade}" contenteditable="true" data-ridx="${roomIdx}" data-b="${bIdx}" data-r="${rIdx}" data-c="${cIdx}" data-cell="1">${nl2br(cell.text)}</td>`;
+                    const isRes = (cell.text || '').trim() === 'সংরক্ষিত' || (cell.text || '').trim() === 'ফাঁকা';
+                    if (isRes) shade += ' seat-reserved';
+                    return `<td class="${shade.trim()}" draggable="true" contenteditable="true" data-ridx="${roomIdx}" data-b="${bIdx}" data-r="${rIdx}" data-c="${cIdx}" data-cell="1" title="ড্র্যাগ করে আসন বদলান • রাইট-ক্লিক করে সংরক্ষিত/ফাঁকা করুন">${nl2br(cell.text)}</td>`;
                 }).join('')}</tr>`).join('');
 
                 return `<div class="table-col"><table class="seat-table ${design.tableBorder}">${thead}<tbody>${tbody}</tbody></table></div>`;
@@ -4411,7 +5845,8 @@
                 ? `<div contenteditable="true" data-inst="centerCode">${esc(inst.centerCode)}</div>`
                 : '';
 
-            const footerHTML = renderSummaryHTML(summary, inst, design, extraBullets, centerCodeLine, roomIdx);
+            const qrBlock = design.showSheetQr ? `<div class="seat-sheet-qr">${renderQrBox(buildRoomQrText(room, roomIdx), 'কক্ষ তথ্য QR', 64)}<div style="font-size:10px; color:#475569; line-height:1.3;">মোবাইলে স্ক্যান করে এই কক্ষের সংক্ষিপ্ত তালিকা দেখুন${room.invigilator ? `<br><strong>পরিদর্শক:</strong> ${esc(room.invigilator)}` : ''}</div></div>` : '';
+            const footerHTML = renderSummaryHTML(summary, inst, design, extraBullets, centerCodeLine, roomIdx) + qrBlock;
 
             return `
                 <div>
@@ -4757,16 +6192,377 @@
             `;
         }
 
+
+        function getPdfPartClasses() {
+            const p = state.design.pdfParts || {};
+            const cls = [];
+            if (p.showInst === false) cls.push('pdf-hide-inst');
+            if (p.showAddr === false) cls.push('pdf-hide-addr');
+            if (p.showExam === false) cls.push('pdf-hide-exam');
+            if (p.showDateTime === false) cls.push('pdf-hide-datetime');
+            if (p.showRoom === false) cls.push('pdf-hide-room');
+            if (p.showNotes === false) cls.push('pdf-hide-notes');
+            if (p.showSig === false) cls.push('pdf-hide-sig');
+            if (p.showCode === false) cls.push('pdf-hide-center-code');
+            if (p.showCustom === false) cls.push('pdf-hide-custom');
+            if (p.showFrame === false) cls.push('pdf-hide-frame');
+            return cls.join(' ');
+        }
+
+        function findRollConflicts() {
+            const map = new Map();
+            let totalSeated = 0;
+            state.rooms.forEach((room, rIdx) => {
+                (room.blocks || []).forEach((blk, bIdx) => {
+                    const { cols, grid } = buildMatrix(room, blk, bIdx);
+                    grid.forEach((row, rowIdx) => {
+                        row.forEach((cell, cIdx) => {
+                            const raw = (cell.text || '').trim();
+                            if (!raw) return;
+                            totalSeated++;
+                            const key = cell.num !== null ? String(cell.num) : formatNum(raw, false).trim();
+                            if (!key) return;
+                            if (!map.has(key)) map.set(key, []);
+                            map.get(key).push({
+                                rIdx,
+                                roomTitle: room.title || `কক্ষ ${formatNum(rIdx + 1, true)}`,
+                                label: cell.label || (cols[cIdx] && (cols[cIdx].label || cols[cIdx].head)) || `গ্রুপ ${formatNum(cIdx + 1, true)}`,
+                                tableNo: bIdx + 1,
+                                benchNo: rowIdx + 1,
+                                seatCol: cIdx + 1
+                            });
+                        });
+                    });
+                });
+            });
+            const conflicts = [];
+            map.forEach((hits, roll) => { if (hits.length > 1) conflicts.push({ roll, hits }); });
+            conflicts.sort((a, b) => {
+                const na = parseIntSmart(a.roll), nb = parseIntSmart(b.roll);
+                if (!isNaN(na) && !isNaN(nb)) return na - nb;
+                return String(a.roll).localeCompare(String(b.roll));
+            });
+            findRollConflicts._lastTotalSeated = totalSeated;
+            return conflicts;
+        }
+
+        function updateConflictBadge() {
+            const conflicts = findRollConflicts();
+            const badge = document.getElementById('conflictBadgeTop');
+            const tabCount = document.getElementById('conflictTabCount');
+            if (badge) {
+                if (conflicts.length > 0) {
+                    badge.style.display = 'inline-flex';
+                    badge.textContent = formatNum(conflicts.length, true);
+                } else {
+                    badge.style.display = 'none';
+                }
+            }
+            if (tabCount) {
+                if (conflicts.length > 0) {
+                    tabCount.style.display = 'inline-flex';
+                    tabCount.textContent = formatNum(conflicts.length, true);
+                } else {
+                    tabCount.style.display = 'none';
+                }
+            }
+        }
+
+        function searchStudentSeat(queryRaw) {
+            const qNorm = formatNum(queryRaw || '', false).trim();
+            if (!qNorm) return [];
+            const qNum = parseIntSmart(qNorm);
+            const results = [];
+            state.rooms.forEach((room, rIdx) => {
+                (room.blocks || []).forEach((blk, bIdx) => {
+                    const { cols, grid } = buildMatrix(room, blk, bIdx);
+                    grid.forEach((row, rowIdx) => {
+                        row.forEach((cell, cIdx) => {
+                            const txt = (cell.text || '').trim();
+                            if (!txt) return;
+                            const cNorm = formatNum(txt, false).trim();
+                            const matched = (!isNaN(qNum) && cell.num !== null && cell.num === qNum) || cNorm === qNorm;
+                            if (matched) {
+                                results.push({
+                                    rIdx,
+                                    roll: formatNum(cell.num !== null ? cell.num : txt, state.design.bnDigits),
+                                    roomTitle: room.title || `কক্ষ ${formatNum(rIdx + 1, true)}`,
+                                    location: (room.location || '').replace(/\n/g, ' ').trim() || 'উল্লেখ নেই',
+                                    tableNo: bIdx + 1,
+                                    benchNo: rowIdx + 1,
+                                    seatCol: cIdx + 1,
+                                    school: cell.label || (cols[cIdx] && (cols[cIdx].label || cols[cIdx].head)) || `গ্রুপ ${formatNum(cIdx + 1, true)}`
+                                });
+                            }
+                        });
+                    });
+                });
+            });
+            return results;
+        }
+
+        function renderStickersSheetsHTML() {
+            const { inst, design } = state;
+            const cfg = state.stickers || { cols: 4, scope: 'all', showSchool: true, showSeatPos: true };
+            const targetRooms = cfg.scope === 'active'
+                ? (state.rooms[state.activeRoom] ? [{ room: state.rooms[state.activeRoom], rIdx: state.activeRoom }] : [])
+                : state.rooms.map((room, rIdx) => ({ room, rIdx }));
+            const items = [];
+            targetRooms.forEach(({ room, rIdx }) => {
+                (room.blocks || []).forEach((blk, bIdx) => {
+                    const { cols, grid } = buildMatrix(room, blk, bIdx);
+                    grid.forEach((row, rowIdx) => {
+                        row.forEach((cell, cIdx) => {
+                            if (!cell.text || !cell.text.trim()) return;
+                            items.push({
+                                roomTitle: room.title || `কক্ষ ${formatNum(rIdx + 1, true)}`,
+                                roll: cell.text.trim(),
+                                school: cell.label || (cols[cIdx] && (cols[cIdx].label || cols[cIdx].head)) || '',
+                                seatPos: `টেবিল ${formatNum(bIdx + 1, true)} • বেঞ্চ ${formatNum(rowIdx + 1, true)} • আসন ${formatNum(cIdx + 1, true)}`
+                            });
+                        });
+                    });
+                });
+            });
+            const perPage = cfg.cols === 3 ? 24 : (cfg.cols === 5 ? 45 : 32);
+            const chunks = [];
+            for (let i = 0; i < items.length; i += perPage) chunks.push(items.slice(i, i + perPage));
+            if (!chunks.length) chunks.push([]);
+            const styleVars = buildStyleVars(1);
+            const pdfCls = getPdfPartClasses();
+            return chunks.map((chunk, pIdx) => `
+                <div class="sheet-scale-shell">
+                    <div class="paper-sheet one-room-page ${design.pageFrame} ${pdfCls}" style="${styleVars}">
+                        <div class="sheet-inner">
+                            <div class="sheet-header" style="margin-bottom:8px;">
+                                <div class="h-inst" style="font-size:15px;">${esc(inst.name)}</div>
+                                <div class="h-exam" style="font-size:12px;">বেঞ্চ স্টিকার / ডেস্ক ট্যাগ (${formatNum(items.length, true)}টি) — পৃষ্ঠা ${formatNum(pIdx + 1, true)}/${formatNum(chunks.length, true)}</div>
+                            </div>
+                            <div class="sticker-grid" style="grid-template-columns: repeat(${cfg.cols}, 1fr);">
+                                ${chunk.map(it => `
+                                    <div class="sticker-card">
+                                        <div class="sticker-room h-room">${esc(it.roomTitle)}</div>
+                                        <div class="sticker-roll">${esc(it.roll)}</div>
+                                        ${cfg.showSchool && it.school ? `<div class="sticker-school">${esc(it.school)}</div>` : ''}
+                                        ${cfg.showSeatPos ? `<div class="sticker-seat">${esc(it.seatPos)}</div>` : ''}
+                                    </div>
+                                `).join('')}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function renderAttendanceSheetsHTML() {
+            const { inst, design } = state;
+            const cfg = state.attendance || { scope: 'all', showSchool: true, showSign: true };
+            const targetRooms = cfg.scope === 'active'
+                ? (state.rooms[state.activeRoom] ? [{ room: state.rooms[state.activeRoom], rIdx: state.activeRoom }] : [])
+                : state.rooms.map((room, rIdx) => ({ room, rIdx }));
+            const styleVars = buildStyleVars(1);
+            const pdfCls = getPdfPartClasses();
+            return targetRooms.map(({ room, rIdx }) => {
+                const rows = [];
+                (room.blocks || []).forEach((blk, bIdx) => {
+                    const { cols, grid } = buildMatrix(room, blk, bIdx);
+                    grid.forEach(row => {
+                        row.forEach((cell, cIdx) => {
+                            if (!cell.text || !cell.text.trim()) return;
+                            rows.push({
+                                roll: cell.text.trim(),
+                                school: cell.label || (cols[cIdx] && (cols[cIdx].label || cols[cIdx].head)) || ''
+                            });
+                        });
+                    });
+                });
+                const dtText = [inst.examDate, inst.examTime].filter(Boolean).join(' | ');
+                return `
+                    <div class="sheet-scale-shell">
+                        <div class="paper-sheet one-room-page ${design.pageFrame} ${pdfCls}" style="${styleVars}">
+                            <div class="sheet-inner">
+                                <div class="sheet-header" style="text-align:center; margin-bottom:8px;">
+                                    <div class="h-inst" style="font-size:17px;">${esc(inst.name)}</div>
+                                    <div class="h-addr" style="font-size:12px;">${esc(inst.addr)}</div>
+                                    <div class="h-exam" style="font-size:13px; font-weight:700;">উপস্থিতি ও খাতা জমা নেওয়ার শিট</div>
+                                    ${dtText ? `<div class="h-datetime" style="font-size:11.5px; margin-top:2px;">${esc(dtText)}</div>` : ''}
+                                    <div class="h-room" style="font-size:13px; font-weight:800; margin-top:4px;">${esc(room.title || `কক্ষ ${formatNum(rIdx + 1, true)}`)}${room.location ? ` — ${esc((room.location || '').replace(/\n/g, ' '))}` : ''} (মোট: ${formatNum(rows.length, true)} জন)</div>
+                                </div>
+                                <table class="att-table">
+                                    <thead>
+                                        <tr>
+                                            <th style="width:42px;">ক্রমিক</th>
+                                            <th style="width:95px;">রোল নম্বর</th>
+                                            ${cfg.showSchool ? '<th>বিদ্যালয়ের নাম</th>' : ''}
+                                            <th style="width:65px;">উপস্থিত</th>
+                                            ${cfg.showSign ? '<th style="width:150px;">খাতা নম্বর ও স্বাক্ষর</th>' : ''}
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        ${rows.map((r, idx) => `
+                                            <tr>
+                                                <td>${formatNum(idx + 1, design.bnDigits)}</td>
+                                                <td style="font-weight:700;">${esc(r.roll)}</td>
+                                                ${cfg.showSchool ? `<td class="left">${esc(r.school)}</td>` : ''}
+                                                <td><span class="att-chk-box"></span></td>
+                                                ${cfg.showSign ? '<td></td>' : ''}
+                                            </tr>
+                                        `).join('')}
+                                    </tbody>
+                                </table>
+                                <div class="sig-row" style="display:flex; justify-content:space-between; margin-top:24px; font-size:12px;">
+                                    <div>কক্ষ পরিদর্শকের স্বাক্ষর${room.invigilator ? `<div class="invig-chip-line">${esc(room.invigilator)}</div>` : ''}</div>
+                                    <div style="text-align:center;">
+                                        <strong>${esc(inst.sigName)}</strong>
+                                        <div class="sig-code">${esc(inst.centerCode || '')}</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function renderNoticeBoardHTML() {
+            const { inst, design } = state;
+            const cfg = state.notice || { cols: 2, note: '' };
+            const styleVars = buildStyleVars(1);
+            const pdfCls = getPdfPartClasses();
+            let grandTotal = 0;
+            const cards = state.rooms.map((room, rIdx) => {
+                const rw = getRoomWiseRows(room);
+                grandTotal += rw.totalNum;
+                const loc = (room.location || '').replace(/\n/g, ' ').trim();
+                return `
+                    <div class="notice-card">
+                        <div class="notice-card-head">
+                            <span>${esc(room.title || `কক্ষ ${formatNum(rIdx + 1, true)}`)}</span>
+                            <span style="font-size:12px; font-weight:700;">${formatNum(rw.totalNum, true)} জন</span>
+                        </div>
+                        <div class="notice-card-body">
+                            ${loc ? `<div style="font-size:11.5px; color:#475569; font-weight:700; margin-bottom:4px;">অবস্থান: ${esc(loc)}</div>` : ''}
+                            ${rw.rows.map(item => `
+                                <div class="notice-row">
+                                    <strong>${esc(item.label)}</strong><br>
+                                    <span>রোল: ${esc((item.rollText || '').replace(/\s*=\s*$/, ''))} (${formatNum(item.countNum, true)} জন)</span>
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>
+                `;
+            }).join('');
+            const dtText = [inst.examDate, inst.examTime].filter(Boolean).join(' | ');
+            return `
+                <div class="sheet-scale-shell">
+                    <div class="paper-sheet one-room-page ${design.pageFrame} ${pdfCls}" style="${styleVars}">
+                        <div class="sheet-inner">
+                            <div class="sheet-header" style="text-align:center; border-bottom:2.5px solid #0f172a; padding-bottom:8px; margin-bottom:10px;">
+                                <div class="h-inst" style="font-size:21px; font-weight:800;">${esc(inst.name)}</div>
+                                <div class="h-addr" style="font-size:13px;">${esc(inst.addr)}</div>
+                                <div class="h-exam" style="font-size:15px; font-weight:700; margin-top:2px;">নোটিশ বোর্ড — আসন বিন্যাস সূচি (মোট: ${formatNum(grandTotal, true)} জন)</div>
+                                ${dtText ? `<div class="h-datetime" style="font-size:12.5px; margin-top:2px;">${esc(dtText)}</div>` : ''}
+                            </div>
+                            <div class="notice-grid" style="grid-template-columns: repeat(${cfg.cols}, 1fr);">
+                                ${cards}
+                            </div>
+                            ${cfg.note ? `<div class="notice-banner bullet-notes">${esc(cfg.note)}</div>` : ''}
+                            <div class="sig-row" style="display:flex; align-items:flex-end; justify-content:space-between; gap:12px; margin-top:20px; font-size:12px;">
+                                ${cfg.showQr !== false ? renderQrBox(buildNoticeQrText(), 'QR সূচি', 72) : '<span></span>'}
+                                <div style="text-align:right;">
+                                    <strong>${esc(inst.sigName)}</strong>
+                                    <div class="sig-code">${esc(inst.centerCode || '')}</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function renderDoorSignSheetsHTML() {
+            const { inst, design } = state;
+            const cfg = state.doorSign || { scope: 'all', showQr: true, showInvig: true };
+            const targetRooms = cfg.scope === 'active'
+                ? (state.rooms[state.activeRoom] ? [{ room: state.rooms[state.activeRoom], rIdx: state.activeRoom }] : [])
+                : state.rooms.map((room, rIdx) => ({ room, rIdx }));
+            const styleVars = buildStyleVars(1);
+            const pdfCls = getPdfPartClasses();
+            const dtText = [inst.examDate, inst.examTime].filter(Boolean).join(' | ');
+            return targetRooms.map(({ room, rIdx }) => {
+                const rw = getRoomWiseRows(room);
+                const loc = (room.location || '').replace(/\n/g, ' ').trim();
+                const arrow = (room.arrow || '').trim();
+                return `
+                    <div class="sheet-scale-shell">
+                        <div class="paper-sheet one-room-page ${pdfCls}" style="${styleVars}">
+                            <div class="door-poster">
+                                <div>
+                                    <div class="door-poster-top">
+                                        <div class="h-inst" style="font-size:22px; font-weight:800;">${esc(inst.name)}</div>
+                                        <div class="h-addr" style="font-size:15px; font-weight:600; margin-top:2px;">${esc(inst.addr)}</div>
+                                        ${dtText ? `<div class="h-datetime" style="font-size:13.5px; margin-top:3px; color:#334155;">${esc(dtText)}</div>` : ''}
+                                    </div>
+                                    <div class="door-poster-room-wrap">
+                                        <div class="door-poster-room">${esc(room.title || `কক্ষ ${formatNum(rIdx + 1, true)}`)}</div>
+                                        ${arrow ? `<div class="door-poster-arrow">${esc(arrow)}</div>` : ''}
+                                    </div>
+                                    ${loc ? `<div class="door-poster-loc">অবস্থান: ${esc(loc)}</div>` : ''}
+                                    <div class="door-poster-schools">
+                                        ${rw.rows.map(item => `
+                                            <div class="door-school-box">
+                                                <div class="door-school-name">${esc(item.label)}</div>
+                                                <div class="door-school-roll">রোল: ${esc((item.rollText || '').replace(/\s*=\s*$/, ''))} (${formatNum(item.countNum, true)} জন)</div>
+                                            </div>
+                                        `).join('')}
+                                    </div>
+                                </div>
+                                <div class="door-poster-foot">
+                                    <div>
+                                        <div class="door-total-pill">মোট পরীক্ষার্থী: ${formatNum(rw.totalNum, true)} জন</div>
+                                        ${cfg.showInvig && room.invigilator ? `<div style="font-size:14px; font-weight:700; margin-top:8px; color:#334155;">কক্ষ পরিদর্শক: ${esc(room.invigilator)}</div>` : ''}
+                                    </div>
+                                    ${cfg.showQr !== false ? renderQrBox(buildRoomQrText(room, rIdx), 'কক্ষ তথ্য QR', 92) : ''}
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
         function renderSheets() {
             applyPageCSS();
             updateGlobalStatsUI();
+            updateConflictBadge();
             const stack = document.getElementById('sheetsStack');
             const { inst, design } = state;
+            const pdfCls = getPdfPartClasses();
 
             const wmHTML = (inst.showLogo && inst.logo && inst.logoPos === 'watermark')
                 ? `<img src="${inst.logo}" class="watermark-img" style="width:${inst.logoSize * 3}px; height:${inst.logoSize * 3}px; opacity:${(inst.wmOpacity || 12) / 100};" alt="">`
                 : '';
 
+            if (state.viewMode === 'stickers') {
+                stack.innerHTML = renderStickersSheetsHTML();
+                updateScaleLayout();
+                return;
+            }
+            if (state.viewMode === 'attendance') {
+                stack.innerHTML = renderAttendanceSheetsHTML();
+                updateScaleLayout();
+                return;
+            }
+            if (state.viewMode === 'notice') {
+                stack.innerHTML = renderNoticeBoardHTML();
+                updateScaleLayout();
+                return;
+            }
+            if (state.viewMode === 'door-sign') {
+                stack.innerHTML = renderDoorSignSheetsHTML();
+                updateScaleLayout();
+                return;
+            }
             if (state.viewMode === 'room-wise') {
                 const styleVars = buildStyleVars(1);
                 const perPage = parseInt(state.roomWise.perPage, 10) || 0;
@@ -4794,7 +6590,7 @@
                     const isLast = pIdx === totalPages - 1;
                     return `
                         <div class="sheet-scale-shell">
-                            <div class="paper-sheet one-room-page ${design.pageFrame}" style="${styleVars}">
+                            <div class="paper-sheet one-room-page ${design.pageFrame} ${pdfCls}" style="${styleVars}">
                                 ${wmHTML}
                                 <div class="sheet-inner">
                                     ${renderRoomWisePageHTML(chunk, isLast, grandTotal, pIdx + 1, totalPages)}
@@ -4807,7 +6603,7 @@
                 const styleVars = buildStyleVars(1);
                 stack.innerHTML = state.rooms.map((room, idx) => `
                     <div class="sheet-scale-shell">
-                        <div class="paper-sheet one-room-page ${design.pageFrame}" style="${styleVars}">
+                        <div class="paper-sheet one-room-page ${design.pageFrame} ${pdfCls}" style="${styleVars}">
                             ${wmHTML}
                             <div class="sheet-inner">
                                 ${renderSingleRoomContent(room, idx, false)}
@@ -4823,7 +6619,7 @@
                 const compactVars = buildStyleVars(0.76);
                 stack.innerHTML = chunks.map(pair => `
                     <div class="sheet-scale-shell">
-                        <div class="paper-sheet multi-room-sheet ${design.pageFrame}" style="${compactVars}">
+                        <div class="paper-sheet multi-room-sheet ${design.pageFrame} ${pdfCls}" style="${compactVars}">
                             ${wmHTML}
                             <div class="sheet-inner">
                                 <div class="multi-rooms-grid">
@@ -4888,12 +6684,78 @@
         function bindSheetEditEvents() {
             const stack = document.getElementById('sheetsStack');
 
+            let dragSrcCell = null;
             stack.querySelectorAll('[data-cell="1"]').forEach(td => {
                 td.addEventListener('blur', (e) => {
                     const rIdx = +e.target.dataset.ridx;
                     const key = `${e.target.dataset.b}-${e.target.dataset.r}-${e.target.dataset.c}`;
                     if (!state.rooms[rIdx].overrides) state.rooms[rIdx].overrides = {};
                     state.rooms[rIdx].overrides[key] = e.target.innerText.trim();
+                    saveState();
+                    renderSheets();
+                });
+                td.addEventListener('dragstart', (e) => {
+                    dragSrcCell = {
+                        rIdx: +td.dataset.ridx,
+                        b: +td.dataset.b,
+                        r: +td.dataset.r,
+                        c: +td.dataset.c,
+                        text: td.innerText.trim()
+                    };
+                    if (e.dataTransfer) {
+                        e.dataTransfer.effectAllowed = 'move';
+                        e.dataTransfer.setData('text/plain', dragSrcCell.text);
+                    }
+                });
+                td.addEventListener('dragover', (e) => {
+                    if (!dragSrcCell) return;
+                    e.preventDefault();
+                    td.classList.add('drag-over');
+                });
+                td.addEventListener('dragleave', () => td.classList.remove('drag-over'));
+                td.addEventListener('drop', (e) => {
+                    e.preventDefault();
+                    td.classList.remove('drag-over');
+                    if (!dragSrcCell) return;
+                    const dst = {
+                        rIdx: +td.dataset.ridx,
+                        b: +td.dataset.b,
+                        r: +td.dataset.r,
+                        c: +td.dataset.c,
+                        text: td.innerText.trim()
+                    };
+                    if (dragSrcCell.rIdx === dst.rIdx && dragSrcCell.b === dst.b && dragSrcCell.r === dst.r && dragSrcCell.c === dst.c) {
+                        dragSrcCell = null;
+                        return;
+                    }
+                    pushUndoSnapshot();
+                    const sRoom = state.rooms[dragSrcCell.rIdx];
+                    const dRoom = state.rooms[dst.rIdx];
+                    if (!sRoom.overrides) sRoom.overrides = {};
+                    if (!dRoom.overrides) dRoom.overrides = {};
+                    sRoom.overrides[`${dragSrcCell.b}-${dragSrcCell.r}-${dragSrcCell.c}`] = dst.text;
+                    dRoom.overrides[`${dst.b}-${dst.r}-${dst.c}`] = dragSrcCell.text;
+                    dragSrcCell = null;
+                    saveState();
+                    renderSheets();
+                    toast('দুটি আসন অদলবদল করা হয়েছে');
+                });
+                td.addEventListener('contextmenu', (e) => {
+                    e.preventDefault();
+                    const rIdx = +td.dataset.ridx;
+                    const key = `${td.dataset.b}-${td.dataset.r}-${td.dataset.c}`;
+                    const room = state.rooms[rIdx];
+                    if (!room) return;
+                    if (!room.overrides) room.overrides = {};
+                    pushUndoSnapshot();
+                    const cur = td.innerText.trim();
+                    if (cur === 'সংরক্ষিত') {
+                        delete room.overrides[key];
+                        toast('আসনটি পুনরুদ্ধার করা হয়েছে');
+                    } else {
+                        room.overrides[key] = 'সংরক্ষিত';
+                        toast('আসনটি "সংরক্ষিত" হিসেবে চিহ্নিত হয়েছে');
+                    }
                     saveState();
                     renderSheets();
                 });
@@ -5238,17 +7100,51 @@
         function renderSidebar() {
             const { inst, design, page } = state;
 
-            const activeMode = state.viewMode === 'room-wise' ? 'room-wise' : 'seat-plan';
+            const validModes = ['seat-plan', 'room-wise', 'stickers', 'attendance', 'notice', 'door-sign'];
+            const activeMode = validModes.includes(state.viewMode) ? state.viewMode : 'seat-plan';
             document.body.dataset.viewMode = activeMode;
-            if (activeMode === 'room-wise') {
+            if (activeMode !== 'seat-plan') {
                 const activeTab = document.querySelector('.nav-tab.active');
                 if (activeTab && activeTab.dataset.tab === 'tab-design') {
                     document.querySelectorAll('.nav-tab').forEach(t => t.classList.toggle('active', t.dataset.tab === 'tab-rooms'));
                     document.querySelectorAll('.tab-pane').forEach(p => p.classList.toggle('active', p.id === 'tab-rooms'));
                 }
             }
-            document.getElementById('vmSeatBtn').classList.toggle('active', activeMode === 'seat-plan');
-            document.getElementById('vmRoomWiseBtn').classList.toggle('active', activeMode === 'room-wise');
+            document.querySelectorAll('.vm-btn').forEach(b => b.classList.toggle('active', b.dataset.mode === activeMode));
+
+            const pp = state.design.pdfParts || {};
+            [
+                ['pdfPartInstChk', 'showInst'], ['pdfPartAddrChk', 'showAddr'],
+                ['pdfPartExamChk', 'showExam'], ['pdfPartDateTimeChk', 'showDateTime'],
+                ['pdfPartRoomChk', 'showRoom'], ['pdfPartNotesChk', 'showNotes'],
+                ['pdfPartSigChk', 'showSig'], ['pdfPartCodeChk', 'showCode'],
+                ['pdfPartCustomChk', 'showCustom'], ['pdfPartFrameChk', 'showFrame']
+            ].forEach(([id, key]) => {
+                const el = document.getElementById(id);
+                if (el) el.checked = pp[key] !== false;
+            });
+
+            document.getElementById('stColsSel').value = String((state.stickers && state.stickers.cols) || 4);
+            document.getElementById('stScopeSel').value = (state.stickers && state.stickers.scope) || 'all';
+            document.getElementById('stShowSchoolChk').checked = !state.stickers || state.stickers.showSchool !== false;
+            document.getElementById('stShowSeatPosChk').checked = !state.stickers || state.stickers.showSeatPos !== false;
+            document.getElementById('attScopeSel').value = (state.attendance && state.attendance.scope) || 'all';
+            document.getElementById('attShowSchoolChk').checked = !state.attendance || state.attendance.showSchool !== false;
+            document.getElementById('attShowSignChk').checked = !state.attendance || state.attendance.showSign !== false;
+            document.getElementById('ntColsSel').value = String((state.notice && state.notice.cols) || 2);
+            document.getElementById('ntNoteInp').value = (state.notice && state.notice.note) || '';
+            const ntQr = document.getElementById('ntShowQrChk');
+            if (ntQr) ntQr.checked = !state.notice || state.notice.showQr !== false;
+            const dsSc = document.getElementById('dsScopeSel');
+            if (dsSc) dsSc.value = (state.doorSign && state.doorSign.scope) || 'all';
+            const dsQr = document.getElementById('dsShowQrChk');
+            if (dsQr) dsQr.checked = !state.doorSign || state.doorSign.showQr !== false;
+            const dsIv = document.getElementById('dsShowInvigChk');
+            if (dsIv) dsIv.checked = !state.doorSign || state.doorSign.showInvig !== false;
+            const dsAr = document.getElementById('dsRoomArrowSel');
+            if (dsAr && state.rooms[state.activeRoom]) dsAr.value = state.rooms[state.activeRoom].arrow || '';
+            const shQr = document.getElementById('showSheetQrChk');
+            if (shQr) shQr.checked = !!state.design.showSheetQr;
             document.getElementById('rwSubtitleInp').value = state.roomWise.subtitle || 'কক্ষ ভিত্তিক আসন বিন্যাস:';
             document.getElementById('rwPerPageSel').value = String(state.roomWise.perPage != null ? state.roomWise.perPage : 6);
             document.getElementById('rwRollPadSel').value = String(state.roomWise.padCount != null ? state.roomWise.padCount : 2);
@@ -5731,9 +7627,10 @@
             // View Mode Switcher (Seat Plan vs Room-Wise Summary)
             document.querySelectorAll('.vm-btn').forEach(btn => {
                 btn.addEventListener('click', () => {
-                    state.viewMode = btn.dataset.mode;
-                    document.body.dataset.viewMode = state.viewMode === 'room-wise' ? 'room-wise' : 'seat-plan';
-                    if (state.viewMode === 'room-wise') {
+                    const validModes = ['seat-plan', 'room-wise', 'stickers', 'attendance', 'notice', 'door-sign'];
+                    state.viewMode = validModes.includes(btn.dataset.mode) ? btn.dataset.mode : 'seat-plan';
+                    document.body.dataset.viewMode = state.viewMode;
+                    if (state.viewMode !== 'seat-plan') {
                         const activeTab = document.querySelector('.nav-tab.active');
                         if (activeTab && activeTab.dataset.tab === 'tab-design') {
                             document.querySelectorAll('.nav-tab').forEach(t => t.classList.toggle('active', t.dataset.tab === 'tab-rooms'));
@@ -5743,7 +7640,15 @@
                     saveState();
                     renderSidebar();
                     renderSheets();
-                    toast(state.viewMode === 'room-wise' ? 'কক্ষ ভিত্তিক তালিকা চালু হয়েছে' : 'আসন বিন্যাস শিট চালু হয়েছে');
+                    const modeMsgs = {
+                        'seat-plan': 'আসন বিন্যাস শিট চালু হয়েছে',
+                        'room-wise': 'কক্ষ ভিত্তিক তালিকা চালু হয়েছে',
+                        'stickers': 'বেঞ্চ স্টিকার মোড চালু হয়েছে',
+                        'attendance': 'হাজিরা শিট মোড চালু হয়েছে',
+                        'notice': 'নোটিশ বোর্ড মোড চালু হয়েছে',
+                        'door-sign': 'দরজার পোস্টার মোড চালু হয়েছে'
+                    };
+                    toast(modeMsgs[state.viewMode] || 'মোড পরিবর্তিত হয়েছে');
                 });
             });
 
@@ -6305,6 +8210,730 @@
             renderSidebar();
             renderSheets();
         });
+
+        [
+            ['pdfPartInstChk', 'showInst'], ['pdfPartAddrChk', 'showAddr'],
+            ['pdfPartExamChk', 'showExam'], ['pdfPartDateTimeChk', 'showDateTime'],
+            ['pdfPartRoomChk', 'showRoom'], ['pdfPartNotesChk', 'showNotes'],
+            ['pdfPartSigChk', 'showSig'], ['pdfPartCodeChk', 'showCode'],
+            ['pdfPartCustomChk', 'showCustom'], ['pdfPartFrameChk', 'showFrame']
+        ].forEach(([id, key]) => {
+            const el = document.getElementById(id);
+            if (!el) return;
+            el.addEventListener('change', (e) => {
+                if (!state.design.pdfParts) state.design.pdfParts = {};
+                state.design.pdfParts[key] = e.target.checked;
+                saveState();
+                renderSheets();
+            });
+        });
+
+        document.getElementById('stColsSel').addEventListener('change', e => { state.stickers.cols = +e.target.value; saveState(); renderSheets(); });
+        document.getElementById('stScopeSel').addEventListener('change', e => { state.stickers.scope = e.target.value; saveState(); renderSheets(); });
+        document.getElementById('stShowSchoolChk').addEventListener('change', e => { state.stickers.showSchool = e.target.checked; saveState(); renderSheets(); });
+        document.getElementById('stShowSeatPosChk').addEventListener('change', e => { state.stickers.showSeatPos = e.target.checked; saveState(); renderSheets(); });
+        document.getElementById('attScopeSel').addEventListener('change', e => { state.attendance.scope = e.target.value; saveState(); renderSheets(); });
+        document.getElementById('attShowSchoolChk').addEventListener('change', e => { state.attendance.showSchool = e.target.checked; saveState(); renderSheets(); });
+        document.getElementById('attShowSignChk').addEventListener('change', e => { state.attendance.showSign = e.target.checked; saveState(); renderSheets(); });
+        document.getElementById('ntColsSel').addEventListener('change', e => { state.notice.cols = +e.target.value; saveState(); renderSheets(); });
+        document.getElementById('ntNoteInp').addEventListener('input', e => { state.notice.note = e.target.value; saveState(); renderSheets(); });
+        document.getElementById('ntShowQrChk').addEventListener('change', e => { state.notice.showQr = e.target.checked; saveState(); renderSheets(); });
+        document.getElementById('showSheetQrChk').addEventListener('change', e => { state.design.showSheetQr = e.target.checked; saveState(); renderSheets(); });
+        document.getElementById('dsScopeSel').addEventListener('change', e => { if (!state.doorSign) state.doorSign = {}; state.doorSign.scope = e.target.value; saveState(); renderSheets(); });
+        document.getElementById('dsShowQrChk').addEventListener('change', e => { if (!state.doorSign) state.doorSign = {}; state.doorSign.showQr = e.target.checked; saveState(); renderSheets(); });
+        document.getElementById('dsShowInvigChk').addEventListener('change', e => { if (!state.doorSign) state.doorSign = {}; state.doorSign.showInvig = e.target.checked; saveState(); renderSheets(); });
+        document.getElementById('dsRoomArrowSel').addEventListener('change', e => {
+            const rm = state.rooms[state.activeRoom];
+            if (rm) { rm.arrow = e.target.value; saveState(); renderSheets(); }
+        });
+
+        const stModal = document.getElementById('smartToolsModal');
+        const stDistRows = [
+            { name: 'মেহেরপুর সরকারি উচ্চ বিদ্যালয়', start: '131575', end: '131630', skip: '', tag: 'বিজ্ঞান' },
+            { name: 'জিনিয়াস ল্যাবরেটরি স্কুল এন্ড কলেজ', start: '137117', end: '137170', skip: '', tag: 'মানবিক' }
+        ];
+        let pendingAutoRooms = null;
+
+        function jumpToRoomIndex(rIdx) {
+            if (typeof rIdx !== 'number' || rIdx < 0 || rIdx >= state.rooms.length) return;
+            state.activeRoom = rIdx;
+            stModal.classList.remove('open');
+            renderSidebar();
+            renderSheets();
+            toast(`${state.rooms[rIdx].title || 'নির্বাচিত কক্ষ'} খোলা হয়েছে`);
+        }
+
+        function parseCsvLine(line) {
+            const result = [];
+            let cur = '';
+            let inQuotes = false;
+            for (let i = 0; i < line.length; i++) {
+                const ch = line[i];
+                if (ch === '"') {
+                    if (inQuotes && line[i + 1] === '"') { cur += '"'; i++; }
+                    else { inQuotes = !inQuotes; }
+                } else if (ch === ',' && !inQuotes) {
+                    result.push(cur.trim());
+                    cur = '';
+                } else {
+                    cur += ch;
+                }
+            }
+            result.push(cur.trim());
+            return result;
+        }
+
+        function parseSkipSet(skipStr) {
+            const s = new Set();
+            if (!skipStr || !skipStr.trim()) return s;
+            skipStr.split(/[,،\s]+/).forEach(tok => {
+                const n = parseIntSmart(tok);
+                if (!isNaN(n)) s.add(n);
+            });
+            return s;
+        }
+
+        function computeAutoRoomsPlan() {
+            const cap = Math.max(2, Math.min(120, parseIntSmart(document.getElementById('stAutoCapInp').value) || 40));
+            let roomNo = parseIntSmart(document.getElementById('stAutoStartRoomInp').value) || 101;
+            const pattern = document.getElementById('stAutoPatternSel').value || 'column';
+            const loc = (document.getElementById('stAutoLocInp').value || '').trim() || 'একাডেমিক ভবন নিচতলা';
+
+            const queues = stDistRows
+                .map(r => {
+                    const skipSet = parseSkipSet(r.skip);
+                    const rolls = getRollList({ start: r.start, end: r.end, skip: r.skip });
+                    return { name: r.name.trim(), rolls, skipSet, tag: (r.tag || '').trim() };
+                })
+                .filter(q => q.name && q.rolls.length > 0);
+
+            const totalStudents = queues.reduce((sum, q) => sum + q.rolls.length, 0);
+            const newRooms = [];
+            const useMixer = !document.getElementById('stAutoMixChk') || document.getElementById('stAutoMixChk').checked;
+            while (queues.some(q => q.rolls.length > 0)) {
+                const activeQueues = queues.filter(q => q.rolls.length > 0);
+                let picked = activeQueues.slice(0, Math.min(2, activeQueues.length));
+                if (useMixer && activeQueues.length >= 2) {
+                    const first = activeQueues[0];
+                    const diffTag = activeQueues.find(q => q !== first && q.tag && first.tag && q.tag !== first.tag);
+                    picked = diffTag ? [first, diffTag] : [first, activeQueues[1]];
+                }
+                const groupCount = picked.length;
+                const takePerSchool = Math.max(1, Math.floor(cap / groupCount));
+                const cols = [];
+                picked.forEach(q => {
+                    const chunk = q.rolls.splice(0, takePerSchool);
+                    if (chunk.length) {
+                        const lo = Math.min(chunk[0], chunk[chunk.length - 1]);
+                        const hi = Math.max(chunk[0], chunk[chunk.length - 1]);
+                        const chunkSkip = [];
+                        q.skipSet.forEach(num => {
+                            if (num >= lo && num <= hi) chunkSkip.push(num);
+                        });
+                        chunkSkip.sort((a, b) => a - b);
+                        cols.push({
+                            head: q.name,
+                            label: q.name,
+                            start: String(chunk[0]),
+                            end: String(chunk[chunk.length - 1]),
+                            skip: chunkSkip.join(', ')
+                        });
+                    }
+                });
+                const maxRows = Math.max(1, ...cols.map(c => getRollList(c).length));
+                newRooms.push({
+                    id: 'r-auto-' + Date.now() + '-' + newRooms.length,
+                    title: `কক্ষ নং – ${formatNum(roomNo++, true)}`,
+                    location: loc,
+                    sameLocAsPrev: false,
+                    pattern,
+                    seatsPerBench: Math.max(1, cols.length),
+                    blocks: [{ rows: maxRows, cols }],
+                    overrides: {},
+                    summaryOverrides: {}
+                });
+            }
+            return { totalStudents, newRooms };
+        }
+
+        function updateAutoPreviewBar() {
+            const bar = document.getElementById('stAutoPreviewBar');
+            if (!bar) return;
+            const { totalStudents, newRooms } = computeAutoRoomsPlan();
+            if (!totalStudents) {
+                bar.innerHTML = '<span>অন্তত ১টি বিদ্যালয় ও বৈধ রোল পরিসর লিখুন</span><span>০টি কক্ষ</span>';
+                return;
+            }
+            bar.innerHTML = `<span>মোট পরীক্ষার্থী: ${formatNum(totalStudents, true)} জন</span><span>আনুমানিক কক্ষ: ${formatNum(newRooms.length, true)}টি</span>`;
+        }
+
+        function closeAutoConfirmBar() {
+            pendingAutoRooms = null;
+            const cb = document.getElementById('stAutoConfirmBar');
+            if (cb) cb.classList.remove('open');
+        }
+
+        function renderStDistRows() {
+            const mount = document.getElementById('stDistRowsMount');
+            mount.innerHTML = stDistRows.map((row, idx) => `
+                <div class="st-dist-row-tagged">
+                    <div class="st-dist-cell st-dc-name" data-mlabel="বিদ্যালয়ের নাম">
+                        <input type="text" data-didx="${idx}" data-dk="name" value="${esc(row.name)}" placeholder="বিদ্যালয়ের নাম">
+                    </div>
+                    <div class="st-dist-cell" data-mlabel="শুরুর রোল">
+                        <input type="text" data-didx="${idx}" data-dk="start" value="${esc(row.start)}" placeholder="শুরুর রোল">
+                    </div>
+                    <div class="st-dist-cell" data-mlabel="শেষ রোল">
+                        <input type="text" data-didx="${idx}" data-dk="end" value="${esc(row.end)}" placeholder="শেষ রোল">
+                    </div>
+                    <div class="st-dist-cell" data-mlabel="বাদ (ঐচ্ছিক)">
+                        <input type="text" data-didx="${idx}" data-dk="skip" value="${esc(row.skip)}" placeholder="১৩১৫৮০, ...">
+                    </div>
+                    <div class="st-dist-cell" data-mlabel="বিভাগ/ট্যাগ">
+                        <select data-didx="${idx}" data-dk="tag" style="min-height:36px; padding:4px 6px; font-size:0.8rem;">
+                            ${['সাধারণ', 'বিজ্ঞান', 'মানবিক', 'ব্যবসায়', 'ছেলে', 'মেয়ে'].map(tg => `<option value="${tg}" ${(row.tag || 'সাধারণ') === tg ? 'selected' : ''}>${tg}</option>`).join('')}
+                        </select>
+                    </div>
+                    <button type="button" class="grp-del-btn st-dist-del" data-ddel="${idx}" title="মুছুন"${stDistRows.length <= 1 ? ' disabled style="opacity:0.4; cursor:not-allowed;"' : ''}>✕</button>
+                </div>
+            `).join('');
+            mount.querySelectorAll('input[data-didx], select[data-didx]').forEach(inp => {
+                const evt = inp.tagName === 'SELECT' ? 'change' : 'input';
+                inp.addEventListener(evt, () => {
+                    stDistRows[+inp.dataset.didx][inp.dataset.dk] = inp.value;
+                    closeAutoConfirmBar();
+                    updateAutoPreviewBar();
+                });
+            });
+            mount.querySelectorAll('button[data-ddel]').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    if (stDistRows.length > 1) {
+                        stDistRows.splice(+btn.dataset.ddel, 1);
+                        closeAutoConfirmBar();
+                        renderStDistRows();
+                    }
+                });
+            });
+            updateAutoPreviewBar();
+        }
+
+        function findRollGapsAndCapacityWarnings() {
+            const bySchool = new Map();
+            const roomCounts = [];
+            state.rooms.forEach((room, rIdx) => {
+                let rTotal = 0;
+                (room.blocks || []).forEach((blk, bIdx) => {
+                    const { cols, grid } = buildMatrix(room, blk, bIdx);
+                    const safeCols = cols || [];
+                    safeCols.forEach(col => {
+                        const name = (col.label || col.head || '').trim();
+                        if (!name) return;
+                        if (!bySchool.has(name)) bySchool.set(name, { nums: new Set(), skips: new Set() });
+                        const entry = bySchool.get(name);
+                        parseSkipSet(col.skip).forEach(s => entry.skips.add(s));
+                    });
+                    grid.forEach(row => row.forEach(cell => {
+                        if (cell.text && cell.text.trim()) {
+                            rTotal++;
+                            if (cell.num !== null) {
+                                const name = (cell.label || '').trim();
+                                if (name && bySchool.has(name)) bySchool.get(name).nums.add(cell.num);
+                            }
+                        }
+                    }));
+                });
+                roomCounts.push({ rIdx, title: room.title || `কক্ষ ${formatNum(rIdx + 1, true)}`, count: rTotal });
+            });
+            const gaps = [];
+            bySchool.forEach((entry, school) => {
+                if (entry.nums.size < 2) return;
+                const sorted = Array.from(entry.nums).sort((a, b) => a - b);
+                const missing = [];
+                for (let i = 1; i < sorted.length; i++) {
+                    if (sorted[i] - sorted[i - 1] > 1) {
+                        for (let n = sorted[i - 1] + 1; n < sorted[i]; n++) {
+                            if (!entry.skips.has(n)) missing.push(n);
+                            if (missing.length >= 20) break;
+                        }
+                    }
+                    if (missing.length >= 20) break;
+                }
+                if (missing.length) gaps.push({ school, missing });
+            });
+            const capWarnings = [];
+            if (roomCounts.length >= 2) {
+                const avg = roomCounts.reduce((a, b) => a + b.count, 0) / roomCounts.length;
+                roomCounts.forEach(rc => {
+                    if (avg >= 10 && Math.abs(rc.count - avg) > avg * 0.45) {
+                        capWarnings.push({ ...rc, avg: Math.round(avg) });
+                    }
+                });
+            }
+            return { gaps, capWarnings };
+        }
+
+        function renderStConflicts() {
+            const out = document.getElementById('stConflictOut');
+            const conflicts = findRollConflicts();
+            const totalSeated = findRollConflicts._lastTotalSeated || 0;
+            const summaryHTML = `
+                <div class="st-summary-strip">
+                    <div class="st-stat-tile"><span>মোট কক্ষ</span><strong>${formatNum(state.rooms.length, true)}টি</strong></div>
+                    <div class="st-stat-tile"><span>মোট আসন</span><strong>${formatNum(totalSeated, true)} জন</strong></div>
+                    <div class="st-stat-tile ${conflicts.length ? 'has-err' : ''}"><span>ডুপ্লিকেট রোল</span><strong>${formatNum(conflicts.length, true)}টি</strong></div>
+                </div>
+            `;
+            const { gaps, capWarnings } = findRollGapsAndCapacityWarnings();
+            const gapsHTML = gaps.map(g => `
+                <div class="st-warn-card">
+                    <strong>রোল গ্যাপ (বাদ পড়া রোল) — ${esc(g.school)}:</strong>
+                    <div style="margin-top:3px;">${g.missing.map(n => formatNum(n, state.design.bnDigits)).join(', ')}${g.missing.length >= 20 ? ' ...' : ''}</div>
+                    <div style="font-size:0.74rem; opacity:0.85; margin-top:2px;">যদি এগুলো অনুপস্থিত হয়, তাহলে "অনুপস্থিত রোল" ঘরে লিখে দিন।</div>
+                </div>
+            `).join('');
+            const capHTML = capWarnings.map(cw => `
+                <div class="st-warn-card">
+                    <strong>অসমান কক্ষ ধারণক্ষমতা:</strong> ${esc(cw.title)}-এ ${formatNum(cw.count, true)} জন (গড়: ${formatNum(cw.avg, true)} জন)
+                </div>
+            `).join('');
+            if (!conflicts.length) {
+                out.innerHTML = summaryHTML + `
+                    <div class="st-ok-box">
+                        <span class="material-symbols-outlined">check_circle</span>
+                        <div>কোনো ডুপ্লিকেট রোল পাওয়া যায়নি! সব রোল ঠিক আছে।</div>
+                    </div>
+                ` + gapsHTML + capHTML;
+                return;
+            }
+            out.innerHTML = summaryHTML +
+                `<div style="margin-bottom:6px; font-weight:700; color:#dc2626; font-size:0.86rem;">মোট ${formatNum(conflicts.length, true)}টি ডুপ্লিকেট রোল পাওয়া গেছে (ক্লিক করে কক্ষে যান):</div>` +
+                conflicts.map(c => `
+                    <div class="st-conflict-card">
+                        <div><strong>রোল: ${formatNum(c.roll, state.design.bnDigits)}</strong> (${formatNum(c.hits.length, true)} বার পাওয়া গেছে)</div>
+                        <div class="st-hit-chips">
+                            ${c.hits.map(h => `
+                                <button type="button" class="st-hit-chip" data-jumproom="${h.rIdx}" title="এই কক্ষে যান">
+                                    <span class="material-symbols-outlined" style="font-size:14px;">meeting_room</span>
+                                    ${esc(h.roomTitle)} • ${esc(h.label)} (টেবিল ${formatNum(h.tableNo, true)}, বেঞ্চ ${formatNum(h.benchNo, true)})
+                                </button>
+                            `).join('')}
+                        </div>
+                    </div>
+                `).join('');
+            out.innerHTML += gapsHTML + capHTML;
+            out.querySelectorAll('[data-jumproom]').forEach(btn => {
+                btn.addEventListener('click', () => jumpToRoomIndex(+btn.dataset.jumproom));
+            });
+        }
+
+        function setCsvStatus(msg, isError = false) {
+            const box = document.getElementById('stCsvStatus');
+            if (!box) return;
+            box.className = 'st-status-box ' + (isError ? 'err' : 'ok');
+            box.innerHTML = `<span class="material-symbols-outlined" style="font-size:18px;">${isError ? 'error' : 'check_circle'}</span><span>${esc(msg)}</span>`;
+        }
+
+        document.getElementById('openSmartToolsBtn').addEventListener('click', () => {
+            stModal.classList.add('open');
+            closeAutoConfirmBar();
+            renderStConflicts();
+            renderStDistRows();
+            updateConflictBadge();
+            const searchInp = document.getElementById('stRollSearchInp');
+            if (searchInp && document.getElementById('st-search').classList.contains('active')) {
+                setTimeout(() => searchInp.focus(), 60);
+            }
+        });
+        document.getElementById('closeSmartToolsBtn').addEventListener('click', () => {
+            closeAutoConfirmBar();
+            stModal.classList.remove('open');
+        });
+        stModal.addEventListener('click', (e) => {
+            if (e.target === stModal) {
+                closeAutoConfirmBar();
+                stModal.classList.remove('open');
+            }
+        });
+        window.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && stModal.classList.contains('open')) {
+                closeAutoConfirmBar();
+                stModal.classList.remove('open');
+            }
+        });
+
+        document.querySelectorAll('.st-tab').forEach(tab => {
+            tab.addEventListener('click', () => {
+                document.querySelectorAll('.st-tab').forEach(t => t.classList.toggle('active', t === tab));
+                document.querySelectorAll('.st-pane').forEach(p => p.classList.toggle('active', p.id === tab.dataset.sttab));
+                if (tab.dataset.sttab === 'st-conflict') renderStConflicts();
+                if (tab.dataset.sttab === 'st-auto') updateAutoPreviewBar();
+                if (tab.dataset.sttab === 'st-search') {
+                    setTimeout(() => document.getElementById('stRollSearchInp').focus(), 40);
+                }
+                if (tab.dataset.sttab === 'st-duty') renderInvigilatorsUI();
+                if (tab.dataset.sttab === 'st-shifts') renderShiftsUI();
+                if (tab.dataset.sttab === 'st-share') refreshWhatsAppSummary();
+            });
+        });
+        /* =====================================================================
+           INVIGILATOR DUTY ROSTER, MULTI-SHIFT SWITCHER & WHATSAPP SUMMARY
+           ===================================================================== */
+        function renderInvigilatorsUI() {
+            const listMount = document.getElementById('stInvigListMount');
+            const rosterMount = document.getElementById('stDutyRosterMount');
+            if (!listMount || !rosterMount) return;
+            const list = state.invigilators || [];
+            if (!list.length) {
+                listMount.innerHTML = '<div style="font-size:0.8rem; color:var(--md-on-surface-variant);">কোনো শিক্ষক যোগ করা হয়নি। উপরে নাম লিখে যোগ করুন।</div>';
+            } else {
+                listMount.innerHTML = list.map((t, i) => `
+                    <div class="st-item-row">
+                        <div class="st-item-info">
+                            <strong>${esc(t.name)}</strong>
+                            <span>${esc([t.role, t.phone].filter(Boolean).join(' • ') || 'কক্ষ পরিদর্শক')}</span>
+                        </div>
+                        <button type="button" class="grp-del-btn" data-delinvig="${i}" title="মুছুন">✕</button>
+                    </div>
+                `).join('');
+                listMount.querySelectorAll('[data-delinvig]').forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        state.invigilators.splice(+btn.dataset.delinvig, 1);
+                        saveState();
+                        renderInvigilatorsUI();
+                    });
+                });
+            }
+            rosterMount.innerHTML = `
+                <table class="st-duty-table">
+                    <thead><tr><th>কক্ষ নং</th><th>পরীক্ষার্থী</th><th>দায়িত্বপ্রাপ্ত পরিদর্শক</th></tr></thead>
+                    <tbody>
+                        ${state.rooms.map((r, i) => `
+                            <tr>
+                                <td><strong>${esc(r.title || `কক্ষ ${formatNum(i + 1, true)}`)}</strong></td>
+                                <td>${formatNum(getRoomSummary(r).totalNum, true)} জন</td>
+                                <td>${esc(r.invigilator || 'নির্ধারিত নয়')}</td>
+                            </tr>
+                        `).join('')}
+                    </tbody>
+                </table>
+            `;
+        }
+
+        function renderShiftsUI() {
+            const mount = document.getElementById('stShiftsListMount');
+            if (!mount) return;
+            const list = state.shifts || [];
+            if (!list.length) {
+                mount.innerHTML = '<div class="st-empty-hint"><span class="material-symbols-outlined">schedule</span>একাধিক শিফট বা পরীক্ষার তারিখ যোগ করে এক ক্লিকে পরিবর্তন করুন।</div>';
+                return;
+            }
+            mount.innerHTML = list.map((sh, i) => `
+                <div class="st-item-row ${state.activeShiftId === sh.id ? 'active-shift' : ''}">
+                    <div class="st-item-info">
+                        <strong>${esc(sh.name)}</strong>
+                        <span>${esc([sh.exam, sh.date, sh.time].filter(Boolean).join(' • '))}</span>
+                    </div>
+                    <div style="display:flex; gap:5px; align-items:center;">
+                        <button type="button" class="md-btn md-btn-tonal md-btn-sm" data-useshift="${i}" style="min-height:28px; padding:0 10px;">
+                            ${state.activeShiftId === sh.id ? 'চালু আছে' : 'চালু করুন'}
+                        </button>
+                        <button type="button" class="grp-del-btn" data-delshift="${i}" title="মুছুন">✕</button>
+                    </div>
+                </div>
+            `).join('');
+            mount.querySelectorAll('[data-useshift]').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const sh = state.shifts[+btn.dataset.useshift];
+                    if (!sh) return;
+                    state.activeShiftId = sh.id;
+                    if (sh.exam) state.inst.exam = sh.exam;
+                    if (sh.date) state.inst.examDate = sh.date;
+                    if (sh.time) state.inst.examTime = sh.time;
+                    saveState();
+                    renderShiftsUI();
+                    renderSidebar();
+                    renderSheets();
+                    toast(`"${sh.name}" চালু হয়েছে`);
+                });
+            });
+            mount.querySelectorAll('[data-delshift]').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const idx = +btn.dataset.delshift;
+                    const rem = state.shifts.splice(idx, 1)[0];
+                    if (rem && state.activeShiftId === rem.id) state.activeShiftId = '';
+                    saveState();
+                    renderShiftsUI();
+                });
+            });
+        }
+
+        function buildWhatsAppSummaryText() {
+            const incDate = !document.getElementById('stShareIncludeDateChk') || document.getElementById('stShareIncludeDateChk').checked;
+            const incDuty = !document.getElementById('stShareIncludeDutyChk') || document.getElementById('stShareIncludeDutyChk').checked;
+            const lines = [];
+            lines.push(`📌 ${state.inst.name || 'পরীক্ষার আসন বিন্যাস'}`);
+            if (state.inst.addr) lines.push(`${state.inst.addr}`);
+            if (incDate && (state.inst.examDate || state.inst.examTime)) {
+                lines.push(`🗓 ${[state.inst.examDate, state.inst.examTime].filter(Boolean).join(' | ')}`);
+            }
+            lines.push('');
+            let grand = 0;
+            state.rooms.forEach((r, i) => {
+                const rw = getRoomWiseRows(r);
+                grand += rw.totalNum;
+                const loc = (r.location || '').replace(/\n/g, ' ').trim();
+                lines.push(`🏫 ${r.title || 'কক্ষ ' + formatNum(i + 1, true)} (${formatNum(rw.totalNum, true)} জন)${loc ? ' — ' + loc : ''}`);
+                rw.rows.forEach(it => {
+                    lines.push(`  • ${it.label}: ${it.rollText.replace(/\s*=\s*$/, '')} (${formatNum(it.countNum, true)} জন)`);
+                });
+                if (incDuty && r.invigilator) lines.push(`  👤 পরিদর্শক: ${r.invigilator}`);
+            });
+            lines.push('');
+            lines.push(`✅ সর্বমোট: ${formatNum(state.rooms.length, true)}টি কক্ষ | ${formatNum(grand, true)} জন পরীক্ষার্থী`);
+            return lines.join('\n');
+        }
+
+        function refreshWhatsAppSummary() {
+            const ta = document.getElementById('stShareTextArea');
+            if (ta) ta.value = buildWhatsAppSummaryText();
+        }
+
+        document.getElementById('stAddInvigBtn').addEventListener('click', () => {
+            const nameEl = document.getElementById('stInvigNameInp');
+            const roleEl = document.getElementById('stInvigRoleInp');
+            const phoneEl = document.getElementById('stInvigPhoneInp');
+            const name = nameEl.value.trim();
+            if (!name) { toast('শিক্ষকের নাম লিখুন'); return; }
+            state.invigilators.push({ id: 'inv-' + Date.now(), name, role: roleEl.value.trim(), phone: phoneEl.value.trim() });
+            nameEl.value = ''; roleEl.value = ''; phoneEl.value = '';
+            saveState();
+            renderInvigilatorsUI();
+            toast(`"${name}" তালিকায় যুক্ত হয়েছেন`);
+        });
+
+        document.getElementById('stAutoAssignDutyBtn').addEventListener('click', () => {
+            if (!state.invigilators.length) { toast('প্রথমে অন্তত ১ জন শিক্ষক যোগ করুন'); return; }
+            pushUndoSnapshot();
+            const shuffled = [...state.invigilators].sort(() => Math.random() - 0.5);
+            state.rooms.forEach((r, i) => {
+                const teacher = shuffled[i % shuffled.length];
+                r.invigilator = teacher.name;
+            });
+            saveState();
+            renderInvigilatorsUI();
+            renderSheets();
+            toast('সকল কক্ষে পরিদর্শক অটো-বণ্টন হয়েছে!');
+        });
+
+        document.getElementById('stPrintDutyBtn').addEventListener('click', () => {
+            const w = window.open('', '_blank', 'width=800,height=600');
+            if (!w) { toast('পপ-আপ ব্লক হয়েছে — ব্রাউজারে অনুমতি দিন'); return; }
+            w.document.write(`<!DOCTYPE html><html lang="bn"><head><meta charset="UTF-8"><title>কক্ষ পরিদর্শক ডিউটি রোস্টার</title><style>body{font-family:sans-serif;padding:24px;}h2{margin:0 0 4px;}p{margin:0 0 16px;color:#475569;}table{width:100%;border-collapse:collapse;}th,td{border:1px solid #0f172a;padding:8px 10px;text-align:left;}th{background:#f1f5f9;}</style></head><body><h2>${esc(state.inst.name)}</h2><p>${esc(state.inst.addr)} — কক্ষ পরিদর্শক ডিউটি রোস্টার</p><table><thead><tr><th>ক্র.</th><th>কক্ষ নং</th><th>পরীক্ষার্থী</th><th>দায়িত্বপ্রাপ্ত পরিদর্শক</th><th>স্বাক্ষর</th></tr></thead><tbody>${state.rooms.map((r, i) => `<tr><td>${formatNum(i + 1, true)}</td><td>${esc(r.title)}</td><td>${formatNum(getRoomSummary(r).totalNum, true)} জন</td><td>${esc(r.invigilator || '')}</td><td></td></tr>`).join('')}</tbody></table></body></html>`);
+            w.document.close();
+            setTimeout(() => { try { w.print(); } catch (e) {} }, 250);
+        });
+
+        document.getElementById('stAddShiftBtn').addEventListener('click', () => {
+            const nameEl = document.getElementById('stShiftNameInp');
+            const examEl = document.getElementById('stShiftExamInp');
+            const dateEl = document.getElementById('stShiftDateInp');
+            const timeEl = document.getElementById('stShiftTimeInp');
+            const name = nameEl.value.trim();
+            if (!name) { toast('শিফটের নাম লিখুন'); return; }
+            const sh = { id: 'sh-' + Date.now(), name, exam: examEl.value.trim(), date: dateEl.value.trim(), time: timeEl.value.trim() };
+            state.shifts.push(sh);
+            state.activeShiftId = sh.id;
+            if (sh.exam) state.inst.exam = sh.exam;
+            if (sh.date) state.inst.examDate = sh.date;
+            if (sh.time) state.inst.examTime = sh.time;
+            nameEl.value = ''; examEl.value = ''; dateEl.value = ''; timeEl.value = '';
+            saveState();
+            renderShiftsUI();
+            renderSidebar();
+            renderSheets();
+            toast(`"${name}" যোগ ও চালু হয়েছে`);
+        });
+
+        document.getElementById('stShareIncludeDateChk').addEventListener('change', refreshWhatsAppSummary);
+        document.getElementById('stShareIncludeDutyChk').addEventListener('change', refreshWhatsAppSummary);
+        document.getElementById('stRefreshSummaryBtn').addEventListener('click', () => { refreshWhatsAppSummary(); toast('সারাংশ আপডেট হয়েছে'); });
+        document.getElementById('stCopySummaryBtn').addEventListener('click', () => {
+            const txt = buildWhatsAppSummaryText();
+            copyTextSafe(txt).then(() => toast('সারাংশ ক্লিপবোর্ডে কপি হয়েছে!'));
+        });
+
+
+        function renderRollSearchResults(valRaw) {
+            const out = document.getElementById('stRollSearchOut');
+            const clr = document.getElementById('stRollSearchClearBtn');
+            const val = (valRaw || '').trim();
+            if (clr) clr.classList.toggle('visible', !!val);
+            if (!val) {
+                out.innerHTML = `<div class="st-empty-hint"><span class="material-symbols-outlined">person_search</span>রোল নম্বর লিখলেই সাথে সাথে কক্ষ নম্বর, টেবিল, বেঞ্চ ও আসনের অবস্থান দেখানো হবে।</div>`;
+                return;
+            }
+            const hits = searchStudentSeat(val);
+            if (!hits.length) {
+                out.innerHTML = `<div class="st-empty-hint" style="border-color:#fca5a5; color:var(--md-error);"><span class="material-symbols-outlined">search_off</span><strong>"${esc(val)}"</strong> রোল নম্বরটি কোনো কক্ষে পাওয়া যায়নি।</div>`;
+                return;
+            }
+            out.innerHTML = hits.map(h => `
+                <div class="st-result-card">
+                    <div class="st-result-top">
+                        <div class="st-result-roll">
+                            <span class="material-symbols-outlined" style="font-size:20px;">badge</span>
+                            রোল: ${esc(h.roll)} → ${esc(h.roomTitle)}
+                        </div>
+                        <button type="button" class="md-btn md-btn-tonal md-btn-sm" data-sjump="${h.rIdx}" style="min-height:30px; padding:0 11px;">
+                            <span class="material-symbols-outlined" style="font-size:15px;">open_in_new</span>কক্ষে যান
+                        </button>
+                    </div>
+                    <div class="st-result-grid">
+                        <div class="st-result-stat"><span>টেবিল</span><strong>${formatNum(h.tableNo, true)}</strong></div>
+                        <div class="st-result-stat"><span>বেঞ্চ</span><strong>${formatNum(h.benchNo, true)}</strong></div>
+                        <div class="st-result-stat"><span>কলাম / আসন</span><strong>${formatNum(h.seatCol, true)}</strong></div>
+                    </div>
+                    <div class="st-result-meta">
+                        <span><strong>অবস্থান:</strong> ${esc(h.location)}</span>
+                        <span><strong>বিদ্যালয়:</strong> ${esc(h.school)}</span>
+                    </div>
+                </div>
+            `).join('');
+            out.querySelectorAll('[data-sjump]').forEach(btn => {
+                btn.addEventListener('click', () => jumpToRoomIndex(+btn.dataset.sjump));
+            });
+        }
+
+        document.getElementById('stRollSearchInp').addEventListener('input', (e) => renderRollSearchResults(e.target.value));
+        document.getElementById('stRollSearchClearBtn').addEventListener('click', () => {
+            const inp = document.getElementById('stRollSearchInp');
+            inp.value = '';
+            renderRollSearchResults('');
+            inp.focus();
+        });
+
+        ['stAutoCapInp', 'stAutoStartRoomInp', 'stAutoPatternSel', 'stAutoLocInp'].forEach(id => {
+            const el = document.getElementById(id);
+            if (!el) return;
+            el.addEventListener('input', () => { closeAutoConfirmBar(); updateAutoPreviewBar(); });
+            el.addEventListener('change', () => { closeAutoConfirmBar(); updateAutoPreviewBar(); });
+        });
+
+        document.getElementById('stAddDistRowBtn').addEventListener('click', () => {
+            stDistRows.push({ name: '', start: '', end: '', skip: '' });
+            closeAutoConfirmBar();
+            renderStDistRows();
+        });
+
+        document.getElementById('stRunAutoBtn').addEventListener('click', () => {
+            const { totalStudents, newRooms } = computeAutoRoomsPlan();
+            if (!totalStudents || !newRooms.length) {
+                toast('অন্তত একটি বিদ্যালয় ও বৈধ রোল পরিসর লিখুন');
+                return;
+            }
+            pendingAutoRooms = newRooms;
+            document.getElementById('stAutoConfirmText').textContent =
+                `বর্তমান ${formatNum(state.rooms.length, true)}টি কক্ষ প্রতিস্থাপিত হয়ে ${formatNum(newRooms.length, true)}টি নতুন কক্ষ (${formatNum(totalStudents, true)} জন পরীক্ষার্থী) তৈরি হবে। (Undo দিয়ে ফেরত আনতে পারবেন)`;
+            document.getElementById('stAutoConfirmBar').classList.add('open');
+        });
+
+        document.getElementById('stAutoCancelBtn').addEventListener('click', () => closeAutoConfirmBar());
+
+        document.getElementById('stAutoProceedBtn').addEventListener('click', () => {
+            if (!pendingAutoRooms || !pendingAutoRooms.length) return;
+            const createdCount = pendingAutoRooms.length;
+            pushUndoSnapshot();
+            state.rooms = pendingAutoRooms;
+            state.activeRoom = 0;
+            pendingAutoRooms = null;
+            closeAutoConfirmBar();
+            saveState();
+            renderSidebar();
+            renderSheets();
+            stModal.classList.remove('open');
+            toast(`${formatNum(createdCount, true)}টি কক্ষ স্বয়ংক্রিয়ভাবে তৈরি হয়েছে!`);
+        });
+
+        document.getElementById('stDownloadSampleCsvBtn').addEventListener('click', () => {
+            const csv = '\uFEFFকক্ষ নম্বর,অবস্থান,বিদ্যালয়ের নাম,শুরুর রোল,শেষ রোল,অনুপস্থিত রোল\nকক্ষ নং – ১০১,একাডেমিক ভবন নিচতলা,মেহেরপুর সরকারি উচ্চ বিদ্যালয়,131575,131594,\nকক্ষ নং – ১০১,একাডেমিক ভবন নিচতলা,জিনিয়াস ল্যাবরেটরি স্কুল এন্ড কলেজ,137117,137136,\nকক্ষ নং – ১০২,একাডেমিক ভবন নিচতলা,মেহেরপুর সরকারি উচ্চ বিদ্যালয়,131595,131614,"131600, 131605"\n';
+            const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+            const a = document.createElement('a');
+            a.href = URL.createObjectURL(blob);
+            a.download = 'seat-plan-sample.csv';
+            a.click();
+            URL.revokeObjectURL(a.href);
+        });
+
+        document.getElementById('stCsvFileInp').addEventListener('change', (e) => {
+            const file = e.target.files[0];
+            if (!file) return;
+            const mode = (document.getElementById('stCsvModeSel') && document.getElementById('stCsvModeSel').value) || 'replace';
+            const reader = new FileReader();
+            reader.onload = () => {
+                const lines = String(reader.result || '').replace(/^\uFEFF/, '').split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+                if (lines.length < 2) {
+                    setCsvStatus('CSV ফাইলে পর্যাপ্ত তথ্য পাওয়া যায়নি।', true);
+                    return;
+                }
+                const byRoom = new Map();
+                for (let i = 1; i < lines.length; i++) {
+                    const parts = parseCsvLine(lines[i]);
+                    if (parts.length < 5) continue;
+                    const [roomTitle, loc, school, startRaw, endRaw, skipRaw = ''] = parts;
+                    const start = formatNum(startRaw, false);
+                    const end = formatNum(endRaw, false);
+                    const skip = formatNum(skipRaw, false);
+                    if (!roomTitle || !school || isNaN(parseIntSmart(start)) || isNaN(parseIntSmart(end))) continue;
+                    if (!byRoom.has(roomTitle)) {
+                        byRoom.set(roomTitle, {
+                            id: 'r-csv-' + Date.now() + '-' + byRoom.size,
+                            title: roomTitle,
+                            location: loc || '',
+                            sameLocAsPrev: false,
+                            pattern: 'column',
+                            seatsPerBench: 2,
+                            blocks: [{ rows: 1, cols: [] }],
+                            overrides: {},
+                            summaryOverrides: {}
+                        });
+                    }
+                    byRoom.get(roomTitle).blocks[0].cols.push({ head: school, label: school, start, end, skip });
+                }
+                const imported = Array.from(byRoom.values());
+                if (!imported.length) {
+                    setCsvStatus('কোনো বৈধ সারি পাওয়া যায়নি। কলাম ক্রম ও রোল নম্বর যাচাই করুন।', true);
+                    return;
+                }
+                let totalImportedStudents = 0;
+                imported.forEach(r => {
+                    const cols = r.blocks[0].cols;
+                    r.seatsPerBench = Math.max(1, Math.min(12, cols.length));
+                    r.blocks[0].rows = Math.max(1, ...cols.map(c => {
+                        const cnt = getRollList(c).length;
+                        totalImportedStudents += cnt;
+                        return cnt;
+                    }));
+                });
+                pushUndoSnapshot();
+                if (mode === 'append') {
+                    state.rooms = [...state.rooms, ...imported];
+                    state.activeRoom = state.rooms.length - imported.length;
+                } else {
+                    state.rooms = imported;
+                    state.activeRoom = 0;
+                }
+                saveState();
+                renderSidebar();
+                renderSheets();
+                const actionTxt = mode === 'append' ? 'যুক্ত' : 'ইমপোর্ট';
+                setCsvStatus(`${formatNum(imported.length, true)}টি কক্ষ (${formatNum(totalImportedStudents, true)} জন পরীক্ষার্থী) সফলভাবে ${actionTxt} হয়েছে!`);
+                toast(`${formatNum(imported.length, true)}টি কক্ষ ${actionTxt} হয়েছে`);
+            };
+            reader.readAsText(file, 'utf-8');
+            e.target.value = '';
+        });
+
     </script>
+
 </body>
 </html>
