@@ -5102,6 +5102,7 @@
                     showSumMeta: true,
                     entityLabelMode: 'auto',
                     align: { header: 'center', body: 'center', summary: 'left', footer: 'right' },
+                    headerLabels: {},
                     summaryTitle: 'ছাত্রছাত্রীদের মোট হিসাব',
                     summaryTotalLabel: 'সর্বমোট পরীক্ষার্থী',
                     bnDigits: true,
@@ -5209,7 +5210,11 @@
             parsed.roomWise = { ...def.roomWise, ...(parsed.roomWise || {}) };
             if (!Array.isArray(parsed.inst.customTexts)) parsed.inst.customTexts = [];
             parsed.design = { ...def.design, ...(parsed.design || {}) };
-            parsed.design.align = { ...def.design.align, ...(parsed.design.align || {}) };
+            const savedAlign = (typeof loadAlignPrefs === 'function') ? loadAlignPrefs() : null;
+            parsed.design.align = { ...def.design.align, ...(savedAlign || {}), ...(parsed.design.align || {}) };
+            if (!parsed.design.headerLabels || typeof parsed.design.headerLabels !== 'object') {
+                parsed.design.headerLabels = {};
+            }
             parsed.design.fontSizes = { ...getDefaultFontSizes(), ...(parsed.design.fontSizes || {}) };
             parsed.design.pdfParts = { ...def.design.pdfParts, ...(parsed.design.pdfParts || {}) };
             if (parsed.design.summaryStyle === 'arrow' || parsed.design.summaryStyle === 'boxed') {
@@ -5370,7 +5375,8 @@
             const lbl = document.getElementById('lastSavedLabel');
             const badge = document.getElementById('defaultBadge');
             const clearBtn = document.getElementById('clearDefaultBtn');
-            const ts = localStorage.getItem(LAST_SAVED_KEY);
+            let ts = '';
+            try { ts = localStorage.getItem(LAST_SAVED_KEY) || ''; } catch (e) {}
             if (lbl) lbl.textContent = ts ? `সর্বশেষ সেভ: ${ts}` : 'স্বয়ংক্রিয়ভাবে ব্রাউজারে সেভ হচ্ছে';
             const hasDef = !!getUserDefault();
             if (badge) badge.style.display = hasDef ? 'inline-block' : 'none';
@@ -5440,7 +5446,7 @@
 
         function saveMyWorkExplicit() {
             const stamp = new Date().toLocaleString('bn-BD', { hour: '2-digit', minute: '2-digit', day: '2-digit', month: 'short' });
-            localStorage.setItem(LAST_SAVED_KEY, stamp);
+            try { localStorage.setItem(LAST_SAVED_KEY, stamp); } catch (e) {}
             saveState(true);
             updateSaveMetaUI();
             toast(`আপনার কাজ সংরক্ষিত হয়েছে (${stamp})`);
@@ -7048,7 +7054,7 @@
                 const arrow = (room.arrow || '').trim();
                 return `
                     <div class="sheet-scale-shell">
-                        <div ${getPaperAlignAttrs()} class="paper-sheet one-room-page ${pdfCls}" style="${styleVars}">
+                        <div ${getPaperAlignAttrs()} class="paper-sheet one-room-page ${design.pageFrame} ${pdfCls}" style="${styleVars}">
                             <div class="door-poster">
                                 <div>
                                     <div class="door-poster-top">
@@ -8761,7 +8767,7 @@
             });
 
             document.getElementById('clearDefaultBtn').addEventListener('click', () => {
-                localStorage.removeItem(USER_DEFAULT_KEY);
+                try { localStorage.removeItem(USER_DEFAULT_KEY); } catch (e) {}
                 updateSaveMetaUI();
                 toast('ব্যক্তিগত ডিফল্ট মুছে ফেলা হয়েছে');
             });
@@ -8785,6 +8791,8 @@
                     toast('আপনার সংরক্ষিত ডিফল্টে রিসেট হয়েছে');
                 } else {
                     state = getDefaultState();
+                    const keptAlign = loadAlignPrefs();
+                    if (keptAlign) state.design.align = { ...state.design.align, ...keptAlign };
                     toast('মূল ডিফল্ট সেটিংসে রিসেট হয়েছে');
                 }
                 saveState();
@@ -9131,8 +9139,7 @@
                             `).join('')}
                         </div>
                     </div>
-                `).join('');
-            out.innerHTML += gapsHTML + capHTML;
+                `).join('') + gapsHTML + capHTML;
             out.querySelectorAll('[data-jumproom]').forEach(btn => {
                 btn.addEventListener('click', () => jumpToRoomIndex(+btn.dataset.jumproom));
             });
