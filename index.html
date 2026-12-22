@@ -43,6 +43,7 @@
         .paper-sheet.pdf-hide-sig .rw-sig-wrap,
         .paper-sheet.pdf-hide-sig .sig-box,
         .paper-sheet.pdf-hide-sig .rw-footer { display: none !important; }
+        .paper-sheet.pdf-hide-sig-line .sig-line { display: none !important; }
         .paper-sheet.pdf-hide-center-code .sig-code,
         .paper-sheet.pdf-hide-center-code .center-code-line { display: none !important; }
         .paper-sheet.pdf-hide-custom .custom-text-block { display: none !important; }
@@ -241,6 +242,161 @@
         .paper-sheet[data-align-foot="justify"] .sig-row { justify-content: space-between !important; }
         .paper-sheet[data-align-foot="justify"] .sig-block { text-align: center !important; }
         .paper-sheet[data-align-foot="justify"] .sig-line { margin: 0 auto 5px !important; }
+
+
+        /* COMPLETE THEME-WIDE ALIGNMENT OVERRIDES (Flex + Tables + Inline Styles) */
+        /* 1. Headers across ALL header styles (classic, banner, ribbon, crest, split, blueprint, stripe) */
+        .paper-sheet[data-align-head="left"] .sheet-header .h-inst,
+        .paper-sheet[data-align-head="left"] .sheet-header .h-addr,
+        .paper-sheet[data-align-head="left"] .sheet-header .h-exam,
+        .paper-sheet[data-align-head="left"] .sheet-header .rw-subtitle,
+        .paper-sheet[data-align-head="left"] .sheet-header .h-room,
+        .paper-sheet[data-align-head="left"] .door-poster-top .h-inst,
+        .paper-sheet[data-align-head="left"] .door-poster-top .h-addr,
+        .paper-sheet[data-align-head="left"] .door-poster-top .h-datetime { text-align: left !important; }
+        .paper-sheet[data-align-head="left"] .sheet-header.head-split .header-flex-row { justify-content: flex-start !important; }
+        .paper-sheet[data-align-head="left"] .sheet-header.head-split .header-center-col { align-items: flex-start !important; text-align: left !important; }
+        .paper-sheet[data-align-head="left"] .sheet-header.head-stripe .header-flex-row { justify-content: flex-start !important; }
+        .paper-sheet[data-align-head="left"] .sheet-header.head-stripe .header-center-col { align-items: flex-start !important; text-align: left !important; }
+        .paper-sheet[data-align-head="left"] .door-poster-room-wrap { justify-content: flex-start !important; }
+        .paper-sheet[data-align-head="left"] .door-poster-loc { text-align: left !important; }
+
+        .paper-sheet[data-align-head="center"] .sheet-header .h-inst,
+        .paper-sheet[data-align-head="center"] .sheet-header .h-addr,
+        .paper-sheet[data-align-head="center"] .sheet-header .h-exam,
+        .paper-sheet[data-align-head="center"] .sheet-header .rw-subtitle,
+        .paper-sheet[data-align-head="center"] .sheet-header .h-room,
+        .paper-sheet[data-align-head="center"] .door-poster-top .h-inst,
+        .paper-sheet[data-align-head="center"] .door-poster-top .h-addr,
+        .paper-sheet[data-align-head="center"] .door-poster-top .h-datetime { text-align: center !important; }
+        .paper-sheet[data-align-head="center"] .sheet-header.head-split .header-flex-row { justify-content: center !important; }
+        .paper-sheet[data-align-head="center"] .sheet-header.head-split .header-center-col { align-items: center !important; text-align: center !important; }
+        .paper-sheet[data-align-head="center"] .sheet-header.head-stripe .header-flex-row { justify-content: center !important; }
+        .paper-sheet[data-align-head="center"] .sheet-header.head-stripe .header-center-col { align-items: center !important; text-align: center !important; }
+        .paper-sheet[data-align-head="center"] .door-poster-room-wrap { justify-content: center !important; }
+        .paper-sheet[data-align-head="center"] .door-poster-loc { text-align: center !important; }
+
+        .paper-sheet[data-align-head="right"] .sheet-header .h-inst,
+        .paper-sheet[data-align-head="right"] .sheet-header .h-addr,
+        .paper-sheet[data-align-head="right"] .sheet-header .h-exam,
+        .paper-sheet[data-align-head="right"] .sheet-header .rw-subtitle,
+        .paper-sheet[data-align-head="right"] .sheet-header .h-room,
+        .paper-sheet[data-align-head="right"] .door-poster-top .h-inst,
+        .paper-sheet[data-align-head="right"] .door-poster-top .h-addr,
+        .paper-sheet[data-align-head="right"] .door-poster-top .h-datetime { text-align: right !important; }
+        .paper-sheet[data-align-head="right"] .sheet-header.head-split .header-flex-row { justify-content: flex-end !important; }
+        .paper-sheet[data-align-head="right"] .sheet-header.head-split .header-center-col { align-items: flex-end !important; text-align: right !important; }
+        .paper-sheet[data-align-head="right"] .sheet-header.head-stripe .header-flex-row { justify-content: flex-end !important; }
+        .paper-sheet[data-align-head="right"] .sheet-header.head-stripe .header-center-col { align-items: flex-end !important; text-align: right !important; }
+        .paper-sheet[data-align-head="right"] .door-poster-room-wrap { justify-content: flex-end !important; }
+        .paper-sheet[data-align-head="right"] .door-poster-loc { text-align: right !important; }
+
+        .paper-sheet[data-align-head="justify"] .sheet-header .h-inst,
+        .paper-sheet[data-align-head="justify"] .sheet-header .h-addr,
+        .paper-sheet[data-align-head="justify"] .sheet-header .h-exam,
+        .paper-sheet[data-align-head="justify"] .sheet-header .rw-subtitle,
+        .paper-sheet[data-align-head="justify"] .door-poster-top .h-inst,
+        .paper-sheet[data-align-head="justify"] .door-poster-top .h-addr,
+        .paper-sheet[data-align-head="justify"] .door-poster-top .h-datetime { text-align: justify !important; }
+        .paper-sheet[data-align-head="justify"] .sheet-header.head-split .header-flex-row { justify-content: space-between !important; }
+        .paper-sheet[data-align-head="justify"] .sheet-header.head-stripe .header-flex-row { justify-content: space-between !important; }
+        .paper-sheet[data-align-head="justify"] .door-poster-room-wrap { justify-content: space-between !important; }
+
+        /* 2. Body tables (overrides inline text-align & .left class) */
+        .paper-sheet[data-align-body="left"] .att-table td.left,
+        .paper-sheet[data-align-body="left"] .rw-table td.rw-roll,
+        .paper-sheet[data-align-body="left"] .rw-table td.rw-cnt,
+        .paper-sheet[data-align-body="left"] .rw-table td.rw-room-no,
+        .paper-sheet[data-align-body="left"] .rw-table td.rw-total,
+        .paper-sheet[data-align-body="left"] .rw-table td.rw-loc,
+        .paper-sheet[data-align-body="left"] .door-school-box { text-align: left !important; justify-content: flex-start !important; }
+
+        .paper-sheet[data-align-body="center"] .att-table td.left,
+        .paper-sheet[data-align-body="center"] .rw-table td.rw-roll,
+        .paper-sheet[data-align-body="center"] .rw-table td.rw-cnt,
+        .paper-sheet[data-align-body="center"] .rw-table td.rw-room-no,
+        .paper-sheet[data-align-body="center"] .rw-table td.rw-total,
+        .paper-sheet[data-align-body="center"] .rw-table td.rw-loc,
+        .paper-sheet[data-align-body="center"] .door-school-box { text-align: center !important; justify-content: center !important; }
+
+        .paper-sheet[data-align-body="right"] .att-table td.left,
+        .paper-sheet[data-align-body="right"] .rw-table td.rw-roll,
+        .paper-sheet[data-align-body="right"] .rw-table td.rw-cnt,
+        .paper-sheet[data-align-body="right"] .rw-table td.rw-room-no,
+        .paper-sheet[data-align-body="right"] .rw-table td.rw-total,
+        .paper-sheet[data-align-body="right"] .rw-table td.rw-loc,
+        .paper-sheet[data-align-body="right"] .door-school-box { text-align: right !important; justify-content: flex-end !important; }
+
+        .paper-sheet[data-align-body="justify"] .att-table td.left,
+        .paper-sheet[data-align-body="justify"] .rw-table td.rw-roll,
+        .paper-sheet[data-align-body="justify"] .rw-table td.rw-cnt,
+        .paper-sheet[data-align-body="justify"] .rw-table td.rw-room-no,
+        .paper-sheet[data-align-body="justify"] .rw-table td.rw-total,
+        .paper-sheet[data-align-body="justify"] .rw-table td.rw-loc,
+        .paper-sheet[data-align-body="justify"] .door-school-box { text-align: justify !important; justify-content: space-between !important; }
+
+        /* 3. Summary & Notes across ALL 4 summary styles (kpi-cards, table-grid, colon-split, compact-strip) + Room-Wise summary */
+        .paper-sheet[data-align-sum="left"] .sum-grid-table th,
+        .paper-sheet[data-align-sum="left"] .sum-grid-table td,
+        .paper-sheet[data-align-sum="left"] .rw-school-sum-table th,
+        .paper-sheet[data-align-sum="left"] .rw-school-sum-table td,
+        .paper-sheet[data-align-sum="left"] .colon-table td,
+        .paper-sheet[data-align-sum="left"] .sum-colon-title { text-align: left !important; }
+        .paper-sheet[data-align-sum="left"] .sum-kpi-head,
+        .paper-sheet[data-align-sum="left"] .sum-kpi-row,
+        .paper-sheet[data-align-sum="left"] .sum-kpi-foot,
+        .paper-sheet[data-align-sum="left"] .sum-strip-row,
+        .paper-sheet[data-align-sum="left"] .sum-strip-foot,
+        .paper-sheet[data-align-sum="left"] .rw-school-sum-title { justify-content: flex-start !important; gap: 10px; }
+
+        .paper-sheet[data-align-sum="center"] .sum-grid-table th,
+        .paper-sheet[data-align-sum="center"] .sum-grid-table td,
+        .paper-sheet[data-align-sum="center"] .rw-school-sum-table th,
+        .paper-sheet[data-align-sum="center"] .rw-school-sum-table td,
+        .paper-sheet[data-align-sum="center"] .colon-table td,
+        .paper-sheet[data-align-sum="center"] .sum-colon-title { text-align: center !important; }
+        .paper-sheet[data-align-sum="center"] .sum-kpi-head,
+        .paper-sheet[data-align-sum="center"] .sum-kpi-row,
+        .paper-sheet[data-align-sum="center"] .sum-kpi-foot,
+        .paper-sheet[data-align-sum="center"] .sum-strip-row,
+        .paper-sheet[data-align-sum="center"] .sum-strip-foot,
+        .paper-sheet[data-align-sum="center"] .rw-school-sum-title { justify-content: center !important; gap: 10px; }
+
+        .paper-sheet[data-align-sum="right"] .sum-grid-table th,
+        .paper-sheet[data-align-sum="right"] .sum-grid-table td,
+        .paper-sheet[data-align-sum="right"] .rw-school-sum-table th,
+        .paper-sheet[data-align-sum="right"] .rw-school-sum-table td,
+        .paper-sheet[data-align-sum="right"] .colon-table td,
+        .paper-sheet[data-align-sum="right"] .sum-colon-title { text-align: right !important; }
+        .paper-sheet[data-align-sum="right"] .sum-kpi-head,
+        .paper-sheet[data-align-sum="right"] .sum-kpi-row,
+        .paper-sheet[data-align-sum="right"] .sum-kpi-foot,
+        .paper-sheet[data-align-sum="right"] .sum-strip-row,
+        .paper-sheet[data-align-sum="right"] .sum-strip-foot,
+        .paper-sheet[data-align-sum="right"] .rw-school-sum-title { justify-content: flex-end !important; gap: 10px; }
+
+        .paper-sheet[data-align-sum="justify"] .sum-grid-table th,
+        .paper-sheet[data-align-sum="justify"] .sum-grid-table td,
+        .paper-sheet[data-align-sum="justify"] .rw-school-sum-table th,
+        .paper-sheet[data-align-sum="justify"] .rw-school-sum-table td,
+        .paper-sheet[data-align-sum="justify"] .colon-table td,
+        .paper-sheet[data-align-sum="justify"] .sum-colon-title { text-align: justify !important; }
+        .paper-sheet[data-align-sum="justify"] .sum-kpi-head,
+        .paper-sheet[data-align-sum="justify"] .sum-kpi-row,
+        .paper-sheet[data-align-sum="justify"] .sum-kpi-foot,
+        .paper-sheet[data-align-sum="justify"] .sum-strip-row,
+        .paper-sheet[data-align-sum="justify"] .sum-strip-foot,
+        .paper-sheet[data-align-sum="justify"] .rw-school-sum-title { justify-content: space-between !important; }
+
+        /* 4. Footer / Signature across Attendance, Notice, Door Sign & Seat Plan */
+        .paper-sheet[data-align-foot="left"] .sig-row,
+        .paper-sheet[data-align-foot="left"] .door-poster-foot { justify-content: flex-start !important; text-align: left !important; }
+        .paper-sheet[data-align-foot="center"] .sig-row,
+        .paper-sheet[data-align-foot="center"] .door-poster-foot { justify-content: center !important; text-align: center !important; }
+        .paper-sheet[data-align-foot="right"] .sig-row,
+        .paper-sheet[data-align-foot="right"] .door-poster-foot { justify-content: flex-end !important; text-align: right !important; }
+        .paper-sheet[data-align-foot="justify"] .sig-row,
+        .paper-sheet[data-align-foot="justify"] .door-poster-foot { justify-content: space-between !important; }
 
         .storage-intel-pill {
             display: inline-flex; align-items: center; gap: 4px; font-size: 0.7rem; font-weight: 700;
@@ -3829,6 +3985,10 @@
                             <input type="range" id="sigSpaceRng" min="24" max="100" step="2" value="52">
                         </div>
                         <label class="switch-line">
+                            <span>স্বাক্ষরের উপরের দাগ (Line)</span>
+                            <input type="checkbox" id="showSigLineChk" checked>
+                        </label>
+                        <label class="switch-line">
                             <span>বাম পাশে কক্ষ পরিদর্শকের স্বাক্ষর</span>
                             <input type="checkbox" id="showInvigSigChk">
                         </label>
@@ -5079,6 +5239,7 @@
                     invigSigTitle: 'কক্ষ পরিদর্শকের স্বাক্ষর',
                     sigExtraSpace: true,
                     sigSpacePx: 52,
+                    showSigLine: true,
                     logo: DEFAULT_LOGO,
                     showLogo: true,
                     logoPos: 'left',
@@ -6718,6 +6879,7 @@
             def.parts.forEach(p => {
                 if (store[p.key] === false) cls.push(p.cls);
             });
+            if (state.inst && state.inst.showSigLine === false) cls.push('pdf-hide-sig-line');
             return cls.join(' ');
         }
 
@@ -6940,7 +7102,7 @@
                     <div class="sheet-scale-shell">
                         <div ${getPaperAlignAttrs()} class="paper-sheet one-room-page ${design.pageFrame} ${pdfCls}" style="${styleVars}">
                             <div class="sheet-inner">
-                                <div class="${getDocHeaderClass()}" style="text-align:center; margin-bottom:8px;">
+                                <div class="${getDocHeaderClass()}" style="margin-bottom:8px;">
                                     <div class="h-inst" style="font-size:17px;" contenteditable="true" data-inst="name">${esc(inst.name)}</div>
                                     <div class="h-addr" style="font-size:12px;" contenteditable="true" data-inst="addr">${esc(inst.addr)}</div>
                                     <div class="h-exam" style="font-size:13px; font-weight:700;" contenteditable="true" data-hlabel="attSub">${esc(getHeaderLabel('attSub', 'উপস্থিতি ও খাতা জমা নেওয়ার শিট'))}</div>
@@ -7016,7 +7178,7 @@
                 <div class="sheet-scale-shell">
                     <div ${getPaperAlignAttrs()} class="paper-sheet one-room-page ${design.pageFrame} ${pdfCls}" style="${styleVars}">
                         <div class="sheet-inner">
-                            <div class="${getDocHeaderClass()}" style="text-align:center; border-bottom:2.5px solid var(--accent-ink, #0f172a); padding-bottom:8px; margin-bottom:10px;">
+                            <div class="${getDocHeaderClass()}" style="border-bottom:2.5px solid var(--accent-ink, #0f172a); padding-bottom:8px; margin-bottom:10px;">
                                 <div class="h-inst" style="font-size:21px; font-weight:800;" contenteditable="true" data-inst="name">${esc(inst.name)}</div>
                                 <div class="h-addr" style="font-size:13px;" contenteditable="true" data-inst="addr">${esc(inst.addr)}</div>
                                 <div class="h-exam" style="font-size:15px; font-weight:700; margin-top:2px;" contenteditable="true" data-hlabel="ntSub">${esc(getHeaderLabel('ntSub', 'নোটিশ বোর্ড — আসন বিন্যাস সূচি'))} (মোট: ${formatNum(grandTotal, true)} জন)</div>
@@ -8042,6 +8204,8 @@
             document.querySelectorAll('[data-elmode]').forEach(btn => {
                 btn.classList.toggle('active', btn.dataset.elmode === elMode);
             });
+            const showSigLineChk = document.getElementById('showSigLineChk');
+            if (showSigLineChk) showSigLineChk.checked = inst.showSigLine !== false;
             const sigExtraChk = document.getElementById('sigExtraSpaceChk');
             if (sigExtraChk) sigExtraChk.checked = inst.sigExtraSpace !== false;
             const sigSpaceWrap = document.getElementById('sigSpaceWrap');
@@ -8535,6 +8699,12 @@
                     renderSheets();
                     toast(`হিসাবের লেবেল: "${getEntityLabel()}"`);
                 });
+            });
+            document.getElementById('showSigLineChk').addEventListener('change', (e) => {
+                state.inst.showSigLine = e.target.checked;
+                saveState();
+                renderSheets();
+                toast(e.target.checked ? 'স্বাক্ষরের উপরের দাগ চালু হয়েছে' : 'স্বাক্ষরের উপরের দাগ বন্ধ হয়েছে');
             });
             document.getElementById('sigExtraSpaceChk').addEventListener('change', (e) => {
                 state.inst.sigExtraSpace = e.target.checked;
