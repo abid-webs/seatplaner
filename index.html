@@ -17,6 +17,21 @@
             size: A4 portrait;
             margin: 0;
         }
+
+        /* VIEW-MODE SCOPED ORGANIZATION */
+        body[data-view-mode="seat-plan"] [data-mode-only="room-wise"] { display: none !important; }
+        body[data-view-mode="room-wise"] [data-mode-only="seat-plan"] { display: none !important; }
+        .mode-ctx-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            padding: 2px 8px;
+            border-radius: 999px;
+            font-size: 0.7rem;
+            font-weight: 700;
+            background: var(--md-primary-container);
+            color: var(--md-on-primary-container);
+        }
     </style>
 
     <style>
@@ -2607,7 +2622,7 @@
                 </button>
             </div>
 
-            <label class="toggle-pill" title="প্রতি পেজে ১টি রুম অন/অফ করুন">
+            <label class="toggle-pill" data-mode-only="seat-plan" title="প্রতি পেজে ১টি রুম অন/অফ করুন">
                 <span>প্রতি পেজে ১টি রুম</span>
                 <input type="checkbox" id="topOneRoomToggle" checked>
                 <span class="md-switch"></span>
@@ -2663,7 +2678,7 @@
                     <span class="material-symbols-outlined">school</span>
                     প্রতিষ্ঠান ও লেখা
                 </button>
-                <button type="button" class="nav-tab" data-tab="tab-design">
+                <button type="button" class="nav-tab" data-tab="tab-design" data-mode-only="seat-plan">
                     <span class="material-symbols-outlined">palette</span>
                     ডিজাইন টেমপ্লেট
                 </button>
@@ -2689,7 +2704,7 @@
                         <div class="chips-row" id="roomChipsMount"></div>
                     </div>
 
-                    <div class="m-card" id="allRoomsLocCard">
+                    <div class="m-card" id="allRoomsLocCard" data-mode-only="room-wise">
                         <div class="m-card-head">
                             <span class="head-title-ico"><span class="material-symbols-outlined">location_on</span>কক্ষের অবস্থান (সকল কক্ষ)</span>
                             <span style="font-size:0.74rem; color:var(--md-on-surface-variant); font-weight:600;">ভবন / তলা</span>
@@ -2728,7 +2743,7 @@
                             <label class="m-label">কেন্দ্র কোড</label>
                             <input type="text" id="centerCodeInp" placeholder="যেমন: কেন্দ্র কোড: মেহেরপুর-২৯৩">
                         </div>
-                        <div class="m-field">
+                        <div class="m-field" data-mode-only="seat-plan">
                             <label class="m-label">বুলেট নোট (প্রতি লাইনে একটি করে)</label>
                             <textarea id="bulletNotesInp" rows="3" placeholder="যেমন: পরীক্ষা শুরুর ৩০ মিনিট পূর্বে আসন গ্রহণ করতে হবে।"></textarea>
                         </div>
@@ -2753,7 +2768,7 @@
                     </div>
 
                     <!-- NEW: FREEDOM TO ADD CUSTOM TEXTS -->
-                    <div class="m-card">
+                    <div class="m-card" data-mode-only="seat-plan">
                         <div class="m-card-head">
                             <span class="head-title-ico"><span class="material-symbols-outlined">post_add</span>কাস্টম লেখা যোগ করুন</span>
                             <button type="button" class="md-btn md-btn-tonal md-btn-sm" id="addCustomTxtBtn"><span class="material-symbols-outlined" style="font-size:16px;">add</span>লেখা যোগ করুন</button>
@@ -2799,7 +2814,7 @@
                 </div>
 
                 <!-- TAB 3: DESIGN TEMPLATES -->
-                <div class="tab-pane" id="tab-design">
+                <div class="tab-pane" id="tab-design" data-mode-only="seat-plan">
                     <div class="m-card">
                         <div class="m-card-head">
                             <span class="head-title-ico"><span class="material-symbols-outlined">bookmark</span>আমার কাস্টম স্টাইল (সংরক্ষিত)</span>
@@ -2826,7 +2841,7 @@
                     <div class="m-card">
                         <div class="m-card-head"><span class="head-title-ico"><span class="material-symbols-outlined">tune</span>হিসাব, বর্ডার ও রঙ কাস্টমাইজেশন</span></div>
 
-                        <div class="m-field">
+                        <div class="m-field" data-mode-only="seat-plan">
                             <label class="m-label">মোট হিসাবের ডিজাইন</label>
                             <select id="summaryStyleSel">
                                 <option value="kpi-cards">আধুনিক কার্ড + রোল পরিসর ব্যাজ</option>
@@ -2835,7 +2850,7 @@
                                 <option value="compact-strip">মিনিমাল ডটেড-লিডার স্ট্রিপ</option>
                             </select>
                         </div>
-                        <div class="sum-edit-box m-field">
+                        <div class="sum-edit-box m-field" data-mode-only="seat-plan">
                             <label class="switch-line" style="min-height:30px;">
                                 <span>মোট হিসাবের অংশ দেখান</span>
                                 <input type="checkbox" id="showSummaryChk">
@@ -2879,7 +2894,7 @@
                         </div>
 
                         <div class="row-2 m-field">
-                            <div>
+                            <div data-mode-only="seat-plan">
                                 <label class="m-label">টেবিল বর্ডার</label>
                                 <select id="tableBorderSel">
                                     <option value="b-double">ডাবল বর্ডার</option>
@@ -2918,22 +2933,7 @@
                             <div class="swatch-row" id="swatchRowMount"></div>
                         </div>
 
-                        <label class="switch-line">
-                            <span>Zigzag বিকল্প সেলে ধূসর শেড</span>
-                            <input type="checkbox" id="zigzagShadeChk">
-                        </label>
-                        <label class="switch-line">
-                            <span>জোড়-বিজোড় সারিতে হালকা শেড</span>
-                            <input type="checkbox" id="zebraTintChk">
-                        </label>
-                        <label class="switch-line">
-                            <span>কলাম হেডার দেখান</span>
-                            <input type="checkbox" id="showColHeadChk">
-                        </label>
-                        <label class="switch-line">
-                            <span>বাংলা সংখ্যায় রোল (১২৩)</span>
-                            <input type="checkbox" id="bnDigitsChk">
-                        </label>
+
                     </div>
                 </div>
 
@@ -2945,10 +2945,7 @@
                     </div>
                     <div class="m-card">
                         <div class="m-card-head"><span class="head-title-ico"><span class="material-symbols-outlined">description</span>পেজ সেটআপ</span></div>
-                        <label class="switch-line" style="margin-bottom:8px;">
-                            <span>প্রতি পেজে ১টি রুম</span>
-                            <input type="checkbox" id="panelOneRoomToggle">
-                        </label>
+
                         <div class="row-2 m-field">
                             <div>
                                 <label class="m-label">পেজ সাইজ</label>
@@ -2969,7 +2966,44 @@
                         </div>
                     </div>
 
-                    <div class="m-card">
+                    <div class="m-card" data-mode-only="seat-plan">
+                        <div class="m-card-head">
+                            <span class="head-title-ico"><span class="material-symbols-outlined">grid_view</span>আসন বিন্যাস সেটিংস</span>
+                            <span class="mode-ctx-badge">আসন বিন্যাস</span>
+                        </div>
+                        <label class="switch-line" style="min-height:30px; font-size:0.82rem;">
+                            <span>প্রতি পেজে ১টি রুম</span>
+                            <input type="checkbox" id="panelOneRoomToggle">
+                        </label>
+                        <label class="switch-line" style="min-height:30px; font-size:0.82rem;">
+                            <span>কলাম হেডার দেখান</span>
+                            <input type="checkbox" id="showColHeadChk">
+                        </label>
+                        <label class="switch-line" style="min-height:30px; font-size:0.82rem;">
+                            <span>Zigzag বিকল্প সেলে ধূসর শেড</span>
+                            <input type="checkbox" id="zigzagShadeChk">
+                        </label>
+                        <label class="switch-line" style="min-height:30px; font-size:0.82rem;">
+                            <span>জোড়-বিজোড় সারিতে হালকা শেড</span>
+                            <input type="checkbox" id="zebraTintChk">
+                        </label>
+                        <label class="switch-line" style="min-height:30px; font-size:0.82rem;">
+                            <span>বাংলা সংখ্যায় রোল (১২৩)</span>
+                            <input type="checkbox" id="bnDigitsChk">
+                        </label>
+                        <div class="row-2 m-field" style="margin-top:8px; padding-top:8px; border-top:1px dashed var(--md-outline-variant);">
+                            <div>
+                                <label class="m-label"><span>ঘরের উচ্চতা</span><span class="m-val-chip"><span id="cellHeightVal">34</span>px</span></label>
+                                <input type="range" id="cellHeightRng" min="22" max="54" value="34">
+                            </div>
+                            <div>
+                                <label class="m-label"><span>টেবিলের ফাঁকা জায়গা</span><span class="m-val-chip"><span id="tableGapVal">12</span>px</span></label>
+                                <input type="range" id="tableGapRng" min="4" max="26" value="12">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="m-card" data-mode-only="room-wise">
                         <div class="m-card-head">
                             <span class="head-title-ico"><span class="material-symbols-outlined">table_rows</span>কক্ষ ভিত্তিক তালিকা সেটিংস</span>
                             <button type="button" class="md-btn md-btn-tonal md-btn-sm" id="exportRwCsvBtn" title="Excel/CSV হিসেবে ডাউনলোড করুন" style="min-height:28px; padding:0 9px; font-size:0.74rem;"><span class="material-symbols-outlined" style="font-size:15px;">download</span>Excel / CSV</button>
@@ -3028,30 +3062,28 @@
                                 <input type="checkbox" id="rwGroupByLocChk">
                             </label>
                         </div>
+                        <label class="switch-line" style="min-height:30px; font-size:0.8rem;">
+                            <span>প্রতিষ্ঠানভিত্তিক মোট পরীক্ষার্থী সারাংশ</span>
+                            <input type="checkbox" id="rwShowSchoolSumChk">
+                        </label>
                         <div class="row-2">
-                            <label class="switch-line" style="min-height:28px; font-size:0.78rem;">
-                                <span>প্রতিষ্ঠানভিত্তিক সারাংশ</span>
-                                <input type="checkbox" id="rwShowSchoolSumChk">
-                            </label>
                             <label class="switch-line" style="min-height:28px; font-size:0.78rem;">
                                 <span>পৃষ্ঠা নম্বর (১/২)</span>
                                 <input type="checkbox" id="rwShowPageNumChk">
-                            </label>
-                        </div>
-                        <div class="row-2">
-                            <label class="switch-line" style="min-height:28px; font-size:0.78rem;">
-                                <span>কক্ষ শুধু সংখ্যা (১০১)</span>
-                                <input type="checkbox" id="rwShortRoomNoChk">
                             </label>
                             <label class="switch-line" style="min-height:28px; font-size:0.78rem;">
                                 <span>সর্বমোট সারি</span>
                                 <input type="checkbox" id="rwShowGrandTotalChk">
                             </label>
                         </div>
+                        <label class="switch-line" style="min-height:28px; font-size:0.78rem;">
+                            <span>কক্ষ শুধু সংখ্যা (১০১)</span>
+                            <input type="checkbox" id="rwShortRoomNoChk">
+                        </label>
                     </div>
 
                     <div class="m-card">
-                        <div class="m-card-head"><span class="head-title-ico"><span class="material-symbols-outlined">font_download</span>ফন্ট ও ঘরের উচ্চতা</span></div>
+                        <div class="m-card-head"><span class="head-title-ico"><span class="material-symbols-outlined">font_download</span>ফন্ট ও পেজ মার্জিন</span></div>
                         <div class="m-field">
                             <label class="m-label">ডকুমেন্টের ফন্ট</label>
                             <select id="fontFamilySel">
@@ -3077,18 +3109,8 @@
                                 <input type="range" id="fontScaleRng" min="70" max="130" value="100">
                             </div>
                             <div>
-                                <label class="m-label"><span>ঘরের উচ্চতা</span><span class="m-val-chip"><span id="cellHeightVal">34</span>px</span></label>
-                                <input type="range" id="cellHeightRng" min="22" max="54" value="34">
-                            </div>
-                        </div>
-                        <div class="row-2 m-field">
-                            <div>
                                 <label class="m-label"><span>পেজ মার্জিন</span><span class="m-val-chip"><span id="sheetPadVal">10</span>mm</span></label>
                                 <input type="range" id="sheetPadRng" min="5" max="20" value="10">
-                            </div>
-                            <div>
-                                <label class="m-label"><span>টেবিলের ফাঁকা জায়গা</span><span class="m-val-chip"><span id="tableGapVal">12</span>px</span></label>
-                                <input type="range" id="tableGapRng" min="4" max="26" value="12">
                             </div>
                         </div>
                     </div>
@@ -5216,8 +5238,17 @@
         function renderSidebar() {
             const { inst, design, page } = state;
 
-            document.getElementById('vmSeatBtn').classList.toggle('active', state.viewMode !== 'room-wise');
-            document.getElementById('vmRoomWiseBtn').classList.toggle('active', state.viewMode === 'room-wise');
+            const activeMode = state.viewMode === 'room-wise' ? 'room-wise' : 'seat-plan';
+            document.body.dataset.viewMode = activeMode;
+            if (activeMode === 'room-wise') {
+                const activeTab = document.querySelector('.nav-tab.active');
+                if (activeTab && activeTab.dataset.tab === 'tab-design') {
+                    document.querySelectorAll('.nav-tab').forEach(t => t.classList.toggle('active', t.dataset.tab === 'tab-rooms'));
+                    document.querySelectorAll('.tab-pane').forEach(p => p.classList.toggle('active', p.id === 'tab-rooms'));
+                }
+            }
+            document.getElementById('vmSeatBtn').classList.toggle('active', activeMode === 'seat-plan');
+            document.getElementById('vmRoomWiseBtn').classList.toggle('active', activeMode === 'room-wise');
             document.getElementById('rwSubtitleInp').value = state.roomWise.subtitle || 'কক্ষ ভিত্তিক আসন বিন্যাস:';
             document.getElementById('rwPerPageSel').value = String(state.roomWise.perPage != null ? state.roomWise.perPage : 6);
             document.getElementById('rwRollPadSel').value = String(state.roomWise.padCount != null ? state.roomWise.padCount : 2);
@@ -5253,6 +5284,7 @@
             const room = state.rooms[state.activeRoom];
             const editorMount = document.getElementById('roomEditorMount');
             if (room) {
+                const isRW = state.viewMode === 'room-wise';
                 const ovCount = Object.keys(room.overrides || {}).length;
                 const blocksHTML = room.blocks.map((blk, bIdx) => {
                     const safeSeats = getBlockSeatCount(room, blk);
@@ -5267,15 +5299,15 @@
                                     ${activeCols.length > 1 ? `<button type="button" class="grp-del-btn" data-delgrp="${bIdx}-${cIdx}" title="এই গ্রুপটি মুছুন">✕</button>` : ''}
                                 </div>
                             </div>
-                            <div class="${design.showColHead ? 'row-2' : ''} m-field">
-                                ${design.showColHead ? `
+                            <div class="${(!isRW && design.showColHead) ? 'row-2' : ''} m-field">
+                                ${(!isRW && design.showColHead) ? `
                                     <div>
                                         <label class="m-label">কলাম হেডার</label>
                                         <textarea rows="2" data-b="${bIdx}" data-c="${cIdx}" data-k="head" style="resize:vertical; min-height:42px; line-height:1.35;">${esc(col.head)}</textarea>
                                     </div>
                                 ` : ''}
                                 <div>
-                                    <label class="m-label">শ্রেণি / শিফট লেবেল</label>
+                                    <label class="m-label">${isRW ? 'বিদ্যালয়ের নাম (তালিকায়)' : 'শ্রেণি / শিফট লেবেল'}</label>
                                     <input type="text" data-b="${bIdx}" data-c="${cIdx}" data-k="label" value="${esc(col.label)}">
                                 </div>
                             </div>
@@ -5299,11 +5331,13 @@
                     return `
                         <div class="m-card">
                             <div class="m-card-head">
-                                <span class="head-title-ico"><span class="material-symbols-outlined">table_chart</span>টেবিল / কলাম গ্রুপ ${formatNum(bIdx + 1, true)}</span>
+                                <span class="head-title-ico"><span class="material-symbols-outlined">${isRW ? 'apartment' : 'table_chart'}</span>${isRW ? `বিদ্যালয় ও রোল গ্রুপ ${formatNum(bIdx + 1, true)}` : `টেবিল / কলাম গ্রুপ ${formatNum(bIdx + 1, true)}`}</span>
                                 <div style="display:flex; align-items:center; gap:6px;">
                                     <button type="button" class="md-btn md-btn-tonal md-btn-sm" data-addgrp="${bIdx}" style="min-height:30px; padding:0 9px; font-size:0.76rem;"><span class="material-symbols-outlined" style="font-size:15px;">group_add</span>গ্রুপ</button>
-                                    <span style="font-size:0.78rem; color:var(--md-on-surface-variant);">বেঞ্চ:</span>
-                                    <input type="number" min="1" max="25" value="${blk.rows}" data-rows="${bIdx}" style="width:56px; min-height:30px; padding:4px 6px; font-size:0.84rem;">
+                                    <div data-mode-only="seat-plan" style="display:flex; align-items:center; gap:4px;">
+                                        <span style="font-size:0.78rem; color:var(--md-on-surface-variant);">বেঞ্চ:</span>
+                                        <input type="number" min="1" max="25" value="${blk.rows}" data-rows="${bIdx}" style="width:56px; min-height:30px; padding:4px 6px; font-size:0.84rem;">
+                                    </div>
                                 </div>
                             </div>
                             ${colsHTML}
@@ -5323,12 +5357,12 @@
                                 ${state.rooms.length > 1 ? `<button type="button" class="md-btn md-btn-danger md-btn-sm" id="delRoomBtn"><span class="material-symbols-outlined" style="font-size:16px;">delete</span>মুছুন</button>` : ''}
                             </div>
                         </div>
-                        <div class="row-3 m-field">
+                        <div class="${isRW ? 'm-field' : 'row-3 m-field'}">
                             <div>
                                 <label class="m-label">কক্ষ নম্বর</label>
                                 <input type="text" id="roomTitleInp" value="${esc(room.title)}">
                             </div>
-                            <div>
+                            <div data-mode-only="seat-plan">
                                 <label class="m-label">টেবিল সংখ্যা</label>
                                 <select id="tableCountSel">
                                     <option value="1" ${room.blocks.length === 1 ? 'selected' : ''}>১টি টেবিল</option>
@@ -5337,7 +5371,7 @@
                                     <option value="4" ${room.blocks.length === 4 ? 'selected' : ''}>৪টি টেবিল</option>
                                 </select>
                             </div>
-                            <div>
+                            <div data-mode-only="seat-plan">
                                 <label class="m-label">বেঞ্চে আসন</label>
                                 <select id="benchSeatsSel">
                                     ${Array.from({ length: 12 }, (_, idx) => {
@@ -5348,7 +5382,7 @@
                                 </select>
                             </div>
                         </div>
-                        <div class="m-field">
+                        <div class="m-field" data-mode-only="room-wise">
                             <label class="m-label">কক্ষের অবস্থান (ভবন ও তলা)</label>
                             <input type="text" id="roomLocationInp" value="${esc((room.location || '').replace(/\n/g, ' '))}" placeholder="যেমন: একাডেমিক ভবন নিচতলা">
                             ${state.activeRoom > 0 ? `
@@ -5358,7 +5392,7 @@
                                 </label>
                             ` : ''}
                         </div>
-                        <div class="m-field">
+                        <div class="m-field" data-mode-only="seat-plan">
                             <label class="m-label">
                                 <span>রোল বিন্যাস পদ্ধতি</span>
                                 <button type="button" id="applyPatAllBtn" style="border:none; background:none; color:var(--md-primary); font-family:var(--ui-font); font-size:0.74rem; font-weight:700; cursor:pointer;">সব কক্ষে প্রয়োগ</button>
@@ -5698,6 +5732,14 @@
             document.querySelectorAll('.vm-btn').forEach(btn => {
                 btn.addEventListener('click', () => {
                     state.viewMode = btn.dataset.mode;
+                    document.body.dataset.viewMode = state.viewMode === 'room-wise' ? 'room-wise' : 'seat-plan';
+                    if (state.viewMode === 'room-wise') {
+                        const activeTab = document.querySelector('.nav-tab.active');
+                        if (activeTab && activeTab.dataset.tab === 'tab-design') {
+                            document.querySelectorAll('.nav-tab').forEach(t => t.classList.toggle('active', t.dataset.tab === 'tab-rooms'));
+                            document.querySelectorAll('.tab-pane').forEach(p => p.classList.toggle('active', p.id === 'tab-rooms'));
+                        }
+                    }
                     saveState();
                     renderSidebar();
                     renderSheets();
