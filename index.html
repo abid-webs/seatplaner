@@ -2033,6 +2033,121 @@
             margin-top: 8px;
         }
 
+
+        /* Top Bar View Mode Switcher (Seat Plan vs Room-Wise Summary) */
+        .view-mode-switch {
+            display: inline-flex;
+            align-items: center;
+            height: 38px;
+            background-color: var(--md-surface-container);
+            border: 1px solid var(--md-outline-variant);
+            border-radius: var(--radius-full);
+            padding: 3px;
+            gap: 2px;
+        }
+        .vm-btn {
+            border: none;
+            background: transparent;
+            color: var(--md-on-surface-variant);
+            font-family: var(--ui-font);
+            font-size: 0.8rem;
+            font-weight: 700;
+            height: 30px;
+            padding: 0 11px;
+            border-radius: var(--radius-full);
+            cursor: pointer;
+            white-space: nowrap;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            transition: all 0.16s ease;
+        }
+        .vm-btn.active {
+            background-color: var(--md-primary);
+            color: var(--md-on-primary);
+            box-shadow: var(--md-elev-1);
+        }
+
+        /* Room-Wise Seat Plan Summary Table (কক্ষ ভিত্তিক আসন বিন্যাস) */
+        .rw-subtitle {
+            font-size: calc(var(--fs-exam) * var(--doc-scale));
+            font-weight: 700;
+            color: var(--accent-ink);
+            margin-top: 2px;
+            line-height: 1.25;
+        }
+        .rw-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 8px 0 14px;
+            background-color: #ffffff;
+            color: #000000;
+            font-size: calc(var(--fs-summary) * var(--doc-scale));
+            border: 1.5px solid var(--accent-ink);
+        }
+        .rw-table th {
+            background-color: var(--accent-soft);
+            color: var(--accent-ink);
+            border: 1px solid var(--accent-ink);
+            padding: 6px 5px;
+            font-weight: 700;
+            text-align: center;
+            line-height: 1.2;
+            -webkit-print-color-adjust: exact;
+            print-color-adjust: exact;
+        }
+        .rw-table td {
+            border: 1px solid var(--accent-ink);
+            padding: 4.5px 6px;
+            vertical-align: middle;
+            line-height: 1.25;
+        }
+        .rw-table td.rw-room-no {
+            text-align: center;
+            font-weight: 700;
+            font-size: calc(var(--fs-summary) * var(--doc-scale) * 1.12);
+            white-space: nowrap;
+            background-color: #ffffff;
+        }
+        .rw-table td.rw-roll {
+            text-align: right;
+            white-space: nowrap;
+            font-weight: 600;
+        }
+        .rw-table td.rw-cnt {
+            text-align: center;
+            font-weight: 700;
+            white-space: nowrap;
+        }
+        .rw-table td.rw-total {
+            text-align: center;
+            font-weight: 700;
+            font-size: calc(var(--fs-summary) * var(--doc-scale) * 1.06);
+            white-space: nowrap;
+            background-color: #ffffff;
+        }
+        .rw-table td.rw-loc {
+            text-align: center;
+            font-weight: 600;
+            font-size: calc(var(--fs-summary) * var(--doc-scale) * 0.9);
+            line-height: 1.25;
+            background-color: #ffffff;
+        }
+        .rw-table tr.rw-alt-row td.rw-shade {
+            background-color: #d9d9d9 !important;
+            -webkit-print-color-adjust: exact;
+            print-color-adjust: exact;
+        }
+        .rw-table tr.rw-grand-row td {
+            background-color: var(--accent-soft);
+            border-top: 2px solid var(--accent-ink);
+            font-weight: 700;
+            color: var(--accent-ink);
+            padding: 6px 8px;
+            -webkit-print-color-adjust: exact;
+            print-color-adjust: exact;
+        }
+
         /* Toast Snackbar */
         .snackbar {
             position: fixed;
@@ -2143,13 +2258,24 @@
             </div>
             <div class="brand-text">
                 <span class="brand-title">আসন বিন্যাস জেনারেটর</span>
-                <span class="brand-sub">Developer: আবিদ আল জামী</span>
+                <span class="brand-sub">ডেভেলপার: আবিদ আল জামী</span>
             </div>
         </div>
 
         <div class="top-controls">
+            <div class="view-mode-switch" role="tablist" aria-label="প্রিভিউ মোড">
+                <button type="button" class="vm-btn active" id="vmSeatBtn" data-mode="seat-plan" title="কক্ষ অনুযায়ী আসন বিন্যাস শিট">
+                    <span class="material-symbols-outlined" style="font-size:16px;">grid_view</span>
+                    আসন বিন্যাস
+                </button>
+                <button type="button" class="vm-btn" id="vmRoomWiseBtn" data-mode="room-wise" title="কক্ষ ভিত্তিক আসন বিন্যাস সারাংশ তালিকা">
+                    <span class="material-symbols-outlined" style="font-size:16px;">table_rows</span>
+                    কক্ষ ভিত্তিক তালিকা
+                </button>
+            </div>
+
             <label class="toggle-pill" title="প্রতি পেজে ১টি রুম অন/অফ করুন">
-                <span>রুম = ১ পেজ</span>
+                <span>প্রতি রুমে ১ পেজ</span>
                 <input type="checkbox" id="topOneRoomToggle" checked>
                 <span class="md-switch"></span>
             </label>
@@ -2487,6 +2613,47 @@
                                 </select>
                             </div>
                         </div>
+                    </div>
+
+                    <div class="m-card">
+                        <div class="m-card-head"><span>কক্ষ ভিত্তিক তালিকা সেটিংস</span></div>
+                        <div class="m-field">
+                            <label class="m-label">তালিকার শিরোনাম (সাব-হেডার)</label>
+                            <input type="text" id="rwSubtitleInp" placeholder="কক্ষ ভিত্তিক আসন বিন্যাস:">
+                        </div>
+                        <div class="row-2 m-field">
+                            <div>
+                                <label class="m-label">প্রতি পেজে কক্ষ</label>
+                                <select id="rwPerPageSel">
+                                    <option value="0">সবগুলো ১ পেজে</option>
+                                    <option value="4">৪টি কক্ষ</option>
+                                    <option value="5">৫টি কক্ষ</option>
+                                    <option value="6">৬টি কক্ষ</option>
+                                    <option value="7">৭টি কক্ষ</option>
+                                    <option value="8">৮টি কক্ষ</option>
+                                    <option value="10">১০টি কক্ষ</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="m-label">রোল দেখানোর ধরন</label>
+                                <select id="rwRollPadSel">
+                                    <option value="2">২ অঙ্ক (০১, ০৭)</option>
+                                    <option value="0">সাধারণ (১, ৭)</option>
+                                </select>
+                            </div>
+                        </div>
+                        <label class="switch-line" style="min-height:30px;">
+                            <span>বিকল্প সারিতে ধূসর শেড</span>
+                            <input type="checkbox" id="rwAltShadeChk">
+                        </label>
+                        <label class="switch-line" style="min-height:30px;">
+                            <span>কক্ষ নং শুধু সংখ্যায় (১০১)</span>
+                            <input type="checkbox" id="rwShortRoomNoChk">
+                        </label>
+                        <label class="switch-line" style="min-height:30px;">
+                            <span>নিচে সর্বমোট (Grand Total) সারি</span>
+                            <input type="checkbox" id="rwShowGrandTotalChk">
+                        </label>
                     </div>
 
                     <div class="m-card">
@@ -2909,6 +3076,15 @@
                 zoom: 1.0,
                 zoomView: false,
                 oneRoomPerPage: true,
+                viewMode: 'seat-plan',
+                roomWise: {
+                    subtitle: 'কক্ষ ভিত্তিক আসন বিন্যাস:',
+                    perPage: 6,
+                    altShade: true,
+                    shortRoomNo: true,
+                    showGrandTotal: true,
+                    padCount: 2
+                },
                 page: {
                     size: 'A4',
                     orientation: 'portrait'
@@ -2963,6 +3139,7 @@
                     {
                         id: 'r-101',
                         title: 'কক্ষ নং – ১০১',
+                        location: 'একাডেমিক ভবন\nনিচতলা',
                         seatsPerBench: 2,
                         pattern: 'zigzag',
                         overrides: {},
@@ -2996,6 +3173,7 @@
                     {
                         id: 'r-102',
                         title: 'কক্ষ নং – ১০২',
+                        location: 'একাডেমিক ভবন\nনিচতলা',
                         seatsPerBench: 2,
                         pattern: 'zigzag',
                         overrides: {},
@@ -3033,6 +3211,8 @@
         function migrateState(parsed) {
             const def = getDefaultState();
             parsed.inst = { ...def.inst, ...(parsed.inst || {}) };
+            parsed.viewMode = parsed.viewMode === 'room-wise' ? 'room-wise' : 'seat-plan';
+            parsed.roomWise = { ...def.roomWise, ...(parsed.roomWise || {}) };
             if (!Array.isArray(parsed.inst.customTexts)) parsed.inst.customTexts = [];
             parsed.design = { ...def.design, ...(parsed.design || {}) };
             parsed.design.fontSizes = { ...getDefaultFontSizes(), ...(parsed.design.fontSizes || {}) };
@@ -3624,6 +3804,189 @@
             `;
         }
 
+
+        function padCountNum(n, minDigits, useBn) {
+            let s = String(n);
+            if (minDigits > 0 && s.length < minDigits) {
+                s = s.padStart(minDigits, '0');
+            }
+            return formatNum(s, useBn);
+        }
+
+        function formatRoomNoForList(title, shortMode) {
+            if (!shortMode) return title || '';
+            const stripped = String(title || '').replace(/^.*?কক্ষ\s*নং\s*[–—:-]*\s*/u, '').trim();
+            return stripped || title || '';
+        }
+
+        function formatRollsCompact(nums, useBn) {
+            if (!nums || !nums.length) return '';
+            const sorted = [...nums].sort((a, b) => a - b);
+            const ranges = [];
+            let start = sorted[0];
+            let prev = sorted[0];
+            for (let i = 1; i < sorted.length; i++) {
+                if (sorted[i] === prev) continue;
+                if (sorted[i] === prev + 1) {
+                    prev = sorted[i];
+                } else {
+                    ranges.push([start, prev]);
+                    start = sorted[i];
+                    prev = sorted[i];
+                }
+            }
+            ranges.push([start, prev]);
+            const parts = ranges.map(([a, b]) => {
+                if (a === b) return formatNum(a, useBn);
+                if (b === a + 1) return `${formatNum(a, useBn)}, ${formatNum(b, useBn)}`;
+                return `${formatNum(a, useBn)} থেকে ${formatNum(b, useBn)}`;
+            });
+            return parts.join(', ') + ' =';
+        }
+
+        function getRoomWiseRows(room) {
+            const useBn = state.design.bnDigits;
+            const pad = (state.roomWise && state.roomWise.padCount != null) ? +state.roomWise.padCount : 2;
+            const map = new Map();
+            room.blocks.forEach((blk, bIdx) => {
+                const { grid } = buildMatrix(room, blk, bIdx);
+                grid.forEach(row => row.forEach(cell => {
+                    if (cell.num !== null && cell.text.trim() !== '') {
+                        const rawLbl = (cell.label || '').trim() || 'অন্যান্য';
+                        const cleanLbl = rawLbl.replace(/[—–-]+$/, '').replace(/রোল\s*নং\s*$/u, '').trim() || rawLbl;
+                        if (!map.has(cleanLbl)) map.set(cleanLbl, []);
+                        map.get(cleanLbl).push(cell.num);
+                    }
+                }));
+            });
+
+            const rows = [];
+            let total = 0;
+            map.forEach((nums, label) => {
+                if (!nums.length) return;
+                total += nums.length;
+                rows.push({
+                    label,
+                    rollText: formatRollsCompact(nums, useBn),
+                    countNum: nums.length,
+                    countStr: padCountNum(nums.length, pad, useBn)
+                });
+            });
+            return {
+                rows,
+                totalNum: total,
+                totalStr: padCountNum(total, pad, useBn)
+            };
+        }
+
+        function renderRoomWisePageHTML(roomEntries, showGrandTotalRow, grandTotalNum) {
+            const { inst, design, roomWise } = state;
+            const useBn = design.bnDigits;
+            const pad = (roomWise && roomWise.padCount != null) ? +roomWise.padCount : 2;
+            const hasLogo = inst.showLogo && inst.logo;
+            const lSize = inst.logoSize || 64;
+
+            const leftLogoHTML = (hasLogo && inst.logoPos === 'left')
+                ? `<div class="header-logo-box"><img src="${inst.logo}" style="width:${lSize}px; height:${lSize}px;" alt="Logo"></div>`
+                : '';
+            const centerLogoHTML = (hasLogo && inst.logoPos === 'center')
+                ? `<img src="${inst.logo}" style="width:${lSize}px; height:${lSize}px; object-fit:contain; margin-bottom:2px;" alt="Logo">`
+                : '';
+            const spacerRight = (hasLogo && inst.logoPos === 'left')
+                ? `<div class="header-logo-box" style="width:${lSize}px; visibility:hidden;" aria-hidden="true"></div>`
+                : '';
+
+            let rowCounter = 0;
+            const bodyRowsHTML = roomEntries.map(({ room, idx }) => {
+                const rw = getRoomWiseRows(room);
+                const rList = rw.rows.length ? rw.rows : [{ label: '—', rollText: '—', countStr: padCountNum(0, pad, useBn) }];
+                const span = rList.length;
+                const roomNoDisp = formatRoomNoForList(room.title, roomWise.shortRoomNo);
+                const locDisp = (room.location || '').trim() || '—';
+
+                return rList.map((r, rPos) => {
+                    const altCls = (roomWise.altShade && rowCounter % 2 === 0) ? 'rw-alt-row' : '';
+                    rowCounter++;
+                    return `<tr class="${altCls}">
+                        ${rPos === 0 ? `<td class="rw-room-no" rowspan="${span}" contenteditable="true" data-ridx="${idx}" data-roomtitle="1">${esc(roomNoDisp)}</td>` : ''}
+                        <td class="rw-shade" contenteditable="true" data-ridx="${idx}" data-sumk="label-${rPos}">${esc(r.label)}</td>
+                        <td class="rw-roll rw-shade">${esc(r.rollText)}</td>
+                        <td class="rw-cnt rw-shade">${esc(r.countStr)}</td>
+                        ${rPos === 0 ? `<td class="rw-total" rowspan="${span}">${esc(rw.totalStr)}</td>` : ''}
+                        ${rPos === 0 ? `<td class="rw-loc" rowspan="${span}" contenteditable="true" data-ridx="${idx}" data-roomloc="1">${nl2br(locDisp)}</td>` : ''}
+                    </tr>`;
+                }).join('');
+            }).join('');
+
+            const grandRowHTML = showGrandTotalRow ? `
+                <tr class="rw-grand-row">
+                    <td colspan="4" style="text-align:right;">সর্বমোট পরীক্ষার্থী (${formatNum(state.rooms.length, useBn)}টি কক্ষ)</td>
+                    <td style="text-align:center;">${esc(padCountNum(grandTotalNum, pad, useBn))}</td>
+                    <td></td>
+                </tr>
+            ` : '';
+
+            const sigBlock = `
+                <div class="sig-block">
+                    <div class="sig-line"></div>
+                    <div class="sig-name" contenteditable="true" data-inst="sigName">${esc(inst.sigName)}</div>
+                    <div contenteditable="true" data-inst="sigDetails">${nl2br(inst.sigDetails)}</div>
+                    ${(inst.centerCode || '').trim() ? `<div contenteditable="true" data-inst="centerCode">${esc(inst.centerCode)}</div>` : ''}
+                </div>
+            `;
+            const invigSigBlock = inst.showInvigSig ? `
+                <div class="sig-block">
+                    <div class="sig-line"></div>
+                    <div class="sig-name" contenteditable="true" data-inst="invigSigTitle">${esc(inst.invigSigTitle || 'কক্ষ পরিদর্শকের স্বাক্ষর')}</div>
+                </div>
+            ` : '';
+
+            return `
+                <div>
+                    ${renderCustomTextsAt('header-top')}
+                    <div class="sheet-header">
+                        <div class="header-flex-row">
+                            ${leftLogoHTML}
+                            <div class="header-center-col">
+                                ${centerLogoHTML}
+                                <div class="h-inst" contenteditable="true" data-inst="name">${esc(inst.name)}</div>
+                                <div class="h-addr" contenteditable="true" data-inst="addr">${esc(inst.addr)}</div>
+                                <div class="rw-subtitle" contenteditable="true" data-rwk="subtitle">${esc(roomWise.subtitle || 'কক্ষ ভিত্তিক আসন বিন্যাস:')}</div>
+                            </div>
+                            ${spacerRight}
+                        </div>
+                    </div>
+                    ${(inst.examDate || inst.examTime) ? `<div class="exam-meta-strip">
+                        ${inst.examDate ? `<span contenteditable="true" data-inst="examDate">তারিখ: ${esc(inst.examDate)}</span>` : ''}
+                        ${inst.examTime ? `<span contenteditable="true" data-inst="examTime">সময়: ${esc(inst.examTime)}</span>` : ''}
+                    </div>` : ''}
+                    ${renderCustomTextsAt('header-bottom')}
+
+                    <table class="rw-table">
+                        <thead>
+                            <tr>
+                                <th style="width:9%;">কক্ষ<br>নং</th>
+                                <th style="width:31%;">বিদ্যালয়ের নাম</th>
+                                <th style="width:27%;">রোল নম্বরসমূহ</th>
+                                <th style="width:8%;">সংখ্যা</th>
+                                <th style="width:9%;">মোট<br>সংখ্যা</th>
+                                <th style="width:16%;">কক্ষের<br>অবস্থান</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            ${bodyRowsHTML}
+                            ${grandRowHTML}
+                        </tbody>
+                    </table>
+                    ${renderCustomTextsAt('table-bottom')}
+                </div>
+                <div class="sheet-footer">
+                    <div class="sig-row ${inst.showInvigSig ? 'dual-sig' : ''}">${invigSigBlock}${sigBlock}</div>
+                    ${renderCustomTextsAt('footer-bottom')}
+                </div>
+            `;
+        }
+
         function renderSheets() {
             applyPageCSS();
             updateGlobalStatsUI();
@@ -3634,7 +3997,35 @@
                 ? `<img src="${inst.logo}" class="watermark-img" style="width:${inst.logoSize * 3}px; height:${inst.logoSize * 3}px; opacity:${(inst.wmOpacity || 12) / 100};" alt="">`
                 : '';
 
-            if (state.oneRoomPerPage) {
+            if (state.viewMode === 'room-wise') {
+                const styleVars = buildStyleVars(1);
+                const perPage = parseInt(state.roomWise.perPage, 10) || 0;
+                const indexed = state.rooms.map((room, idx) => ({ room, idx }));
+                const chunks = [];
+                if (perPage > 0) {
+                    for (let i = 0; i < indexed.length; i += perPage) {
+                        chunks.push(indexed.slice(i, i + perPage));
+                    }
+                } else {
+                    chunks.push(indexed);
+                }
+                let grandTotal = 0;
+                state.rooms.forEach(r => grandTotal += getRoomWiseRows(r).totalNum);
+
+                stack.innerHTML = chunks.map((chunk, pIdx) => {
+                    const isLast = pIdx === chunks.length - 1;
+                    return `
+                        <div class="sheet-scale-shell">
+                            <div class="paper-sheet one-room-page ${design.pageFrame}" style="${styleVars}">
+                                ${wmHTML}
+                                <div class="sheet-inner">
+                                    ${renderRoomWisePageHTML(chunk, isLast && !!state.roomWise.showGrandTotal, grandTotal)}
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                }).join('');
+            } else if (state.oneRoomPerPage) {
                 const styleVars = buildStyleVars(1);
                 stack.innerHTML = state.rooms.map((room, idx) => `
                     <div class="sheet-scale-shell">
@@ -3772,6 +4163,23 @@
                     saveState();
                     renderSidebar();
                     renderSheets();
+                });
+            });
+
+            stack.querySelectorAll('[data-roomloc="1"]').forEach(el => {
+                el.addEventListener('blur', (e) => {
+                    const rIdx = +e.target.dataset.ridx;
+                    state.rooms[rIdx].location = e.target.innerText.trim();
+                    saveState();
+                    renderSidebar();
+                });
+            });
+
+            stack.querySelectorAll('[data-rwk]').forEach(el => {
+                el.addEventListener('blur', (e) => {
+                    state.roomWise[e.target.dataset.rwk] = e.target.innerText.trim();
+                    saveState();
+                    renderSidebar();
                 });
             });
 
@@ -3982,6 +4390,14 @@
         function renderSidebar() {
             const { inst, design, page } = state;
 
+            document.getElementById('vmSeatBtn').classList.toggle('active', state.viewMode !== 'room-wise');
+            document.getElementById('vmRoomWiseBtn').classList.toggle('active', state.viewMode === 'room-wise');
+            document.getElementById('rwSubtitleInp').value = state.roomWise.subtitle || 'কক্ষ ভিত্তিক আসন বিন্যাস:';
+            document.getElementById('rwPerPageSel').value = String(state.roomWise.perPage != null ? state.roomWise.perPage : 6);
+            document.getElementById('rwRollPadSel').value = String(state.roomWise.padCount != null ? state.roomWise.padCount : 2);
+            document.getElementById('rwAltShadeChk').checked = !!state.roomWise.altShade;
+            document.getElementById('rwShortRoomNoChk').checked = !!state.roomWise.shortRoomNo;
+            document.getElementById('rwShowGrandTotalChk').checked = !!state.roomWise.showGrandTotal;
             document.getElementById('topOneRoomToggle').checked = !!state.oneRoomPerPage;
             document.getElementById('panelOneRoomToggle').checked = !!state.oneRoomPerPage;
 
@@ -4096,6 +4512,10 @@
                             </div>
                         </div>
                         <div class="m-field">
+                            <label class="m-label">কক্ষের অবস্থান (তালিকার জন্য)</label>
+                            <input type="text" id="roomLocationInp" value="${esc((room.location || '').replace(/\n/g, ' '))}" placeholder="যেমন: একাডেমিক ভবন নিচতলা">
+                        </div>
+                        <div class="m-field">
                             <label class="m-label">
                                 <span>রোল বিন্যাস পদ্ধতি</span>
                                 <button type="button" id="applyPatAllBtn" style="border:none; background:none; color:var(--md-primary); font-family:var(--ui-font); font-size:0.74rem; font-weight:700; cursor:pointer;">সব কক্ষে প্রয়োগ</button>
@@ -4109,6 +4529,12 @@
                     </div>
                     ${blocksHTML}
                 `;
+
+                document.getElementById('roomLocationInp').addEventListener('input', (e) => {
+                    room.location = e.target.value;
+                    saveState();
+                    renderSheets();
+                });
 
                 document.getElementById('roomTitleInp').addEventListener('input', (e) => {
                     room.title = e.target.value;
@@ -4404,6 +4830,49 @@
                 state.theme = state.theme === 'dark' ? 'light' : 'dark';
                 setTheme(state.theme);
                 saveState();
+            });
+
+            // View Mode Switcher (Seat Plan vs Room-Wise Summary)
+            document.querySelectorAll('.vm-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    state.viewMode = btn.dataset.mode;
+                    saveState();
+                    renderSidebar();
+                    renderSheets();
+                    toast(state.viewMode === 'room-wise' ? 'কক্ষ ভিত্তিক তালিকা চালু হয়েছে' : 'আসন বিন্যাস শিট চালু হয়েছে');
+                });
+            });
+
+            // Room-Wise List Settings
+            document.getElementById('rwSubtitleInp').addEventListener('input', (e) => {
+                state.roomWise.subtitle = e.target.value;
+                saveState();
+                renderSheets();
+            });
+            document.getElementById('rwPerPageSel').addEventListener('change', (e) => {
+                state.roomWise.perPage = parseInt(e.target.value, 10) || 0;
+                saveState();
+                renderSheets();
+            });
+            document.getElementById('rwRollPadSel').addEventListener('change', (e) => {
+                state.roomWise.padCount = parseInt(e.target.value, 10) || 0;
+                saveState();
+                renderSheets();
+            });
+            document.getElementById('rwAltShadeChk').addEventListener('change', (e) => {
+                state.roomWise.altShade = e.target.checked;
+                saveState();
+                renderSheets();
+            });
+            document.getElementById('rwShortRoomNoChk').addEventListener('change', (e) => {
+                state.roomWise.shortRoomNo = e.target.checked;
+                saveState();
+                renderSheets();
+            });
+            document.getElementById('rwShowGrandTotalChk').addEventListener('change', (e) => {
+                state.roomWise.showGrandTotal = e.target.checked;
+                saveState();
+                renderSheets();
             });
 
             // "রুম = ১ পেজ" Toggle Sync
