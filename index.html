@@ -1,0 +1,2888 @@
+
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>পরীক্ষার আসন বিন্যাস জেনারেটর Pro | Board & School Seat Plan</title>
+
+    <!-- Google Fonts: Anek Bangla (Primary UI Font) + Traditional & Modern Bengali Document Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Anek+Bangla:wght@400;500;600;700;800&family=Hind+Siliguri:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Noto+Sans+Bengali:wght@400;600;700&family=Noto+Serif+Bengali:wght@400;600;700&family=Tiro+Bangla:ital@0;1&display=swap" rel="stylesheet">
+
+    <!-- Real .docx Generator Library -->
+    <script src="https://unpkg.com/docx@8.5.0/build/index.umd.js"></script>
+
+    <style>
+        /* =====================================================================
+           1. DESIGN SYSTEM & MATERIAL / FLAT 2.0 TOKENS ('Anek Bangla')
+           ===================================================================== */
+        :root {
+            --bg-app: #edf2f7;
+            --bg-panel: #ffffff;
+            --bg-card: #f8fafc;
+            --bg-input: #ffffff;
+            --bg-hover: #f1f5f9;
+            --border-color: #cbd5e1;
+            --border-strong: #94a3b8;
+            --text-primary: #0f172a;
+            --text-secondary: #334155;
+            --text-muted: #64748b;
+            --primary: #1d4ed8;
+            --primary-hover: #1e40af;
+            --primary-soft: rgba(29, 78, 216, 0.09);
+            --success: #047857;
+            --success-hover: #065f46;
+            --danger: #dc2626;
+            --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06);
+            --shadow-md: 0 4px 14px rgba(15, 23, 42, 0.08);
+            --shadow-sheet: 0 14px 36px rgba(15, 23, 42, 0.16);
+            --radius-sm: 6px;
+            --radius-md: 10px;
+            --radius-lg: 14px;
+            --ui-font: 'Anek Bangla', sans-serif;
+            --mono-font: 'JetBrains Mono', monospace;
+        }
+
+        [data-theme="dark"] {
+            --bg-app: #090d16;
+            --bg-panel: #111827;
+            --bg-card: #1e293b;
+            --bg-input: #0f172a;
+            --bg-hover: #273549;
+            --border-color: #334155;
+            --border-strong: #475569;
+            --text-primary: #f8fafc;
+            --text-secondary: #cbd5e1;
+            --text-muted: #94a3b8;
+            --primary: #3b82f6;
+            --primary-hover: #2563eb;
+            --primary-soft: rgba(59, 130, 246, 0.16);
+            --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.35);
+            --shadow-md: 0 6px 16px rgba(0, 0, 0, 0.45);
+            --shadow-sheet: 0 18px 46px rgba(0, 0, 0, 0.65);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: var(--ui-font);
+            background-color: var(--bg-app);
+            color: var(--text-primary);
+            line-height: 1.5;
+            transition: background-color 0.2s, color 0.2s;
+            overflow-x: hidden;
+        }
+
+        /* =====================================================================
+           2. TOP APPLICATION BAR
+           ===================================================================== */
+        .app-header {
+            background-color: var(--bg-panel);
+            border-bottom: 1px solid var(--border-color);
+            padding: 0.65rem 1.25rem;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.75rem;
+            position: sticky;
+            top: 0;
+            z-index: 120;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .brand-logo {
+            width: 42px;
+            height: 42px;
+            border-radius: var(--radius-md);
+            background: linear-gradient(135deg, #1d4ed8, #2563eb);
+            color: #ffffff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 3px 10px rgba(29, 78, 216, 0.3);
+            flex-shrink: 0;
+        }
+
+        .brand-text h1 {
+            font-size: 1.15rem;
+            font-weight: 700;
+            line-height: 1.2;
+        }
+
+        .brand-text p {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            font-weight: 500;
+        }
+
+        .header-actions {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 0.45rem;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.38rem;
+            padding: 0.48rem 0.9rem;
+            font-family: var(--ui-font);
+            font-size: 0.88rem;
+            font-weight: 600;
+            border-radius: var(--radius-sm);
+            border: 1px solid transparent;
+            cursor: pointer;
+            transition: all 0.16s ease;
+            white-space: nowrap;
+        }
+
+        .btn:active { transform: scale(0.98); }
+
+        .btn-primary { background-color: var(--primary); color: #ffffff; }
+        .btn-primary:hover { background-color: var(--primary-hover); }
+
+        .btn-success { background-color: var(--success); color: #ffffff; }
+        .btn-success:hover { background-color: var(--success-hover); }
+
+        .btn-outline {
+            background-color: var(--bg-card);
+            color: var(--text-primary);
+            border-color: var(--border-color);
+        }
+        .btn-outline:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+            background-color: var(--bg-hover);
+        }
+
+        .btn-danger-soft {
+            background-color: rgba(220, 38, 38, 0.1);
+            color: var(--danger);
+            border-color: rgba(220, 38, 38, 0.25);
+        }
+        .btn-danger-soft:hover {
+            background-color: var(--danger);
+            color: #ffffff;
+        }
+
+        .btn-sm { padding: 0.34rem 0.65rem; font-size: 0.82rem; }
+        .btn-xs { padding: 0.22rem 0.48rem; font-size: 0.76rem; }
+
+        /* =====================================================================
+           3. RESPONSIVE WORKSPACE (SIDEBAR + LIVE PREVIEW)
+           ===================================================================== */
+        .workspace {
+            display: grid;
+            grid-template-columns: 475px 1fr;
+            min-height: calc(100vh - 64px);
+        }
+
+        @media (max-width: 1120px) {
+            .workspace { grid-template-columns: 1fr; }
+        }
+
+        .sidebar {
+            background-color: var(--bg-panel);
+            border-right: 1px solid var(--border-color);
+            padding: 1rem;
+            overflow-y: auto;
+            max-height: calc(100vh - 64px);
+        }
+
+        @media (max-width: 1120px) {
+            .sidebar {
+                max-height: none;
+                border-right: none;
+                border-bottom: 1px solid var(--border-color);
+            }
+        }
+
+        /* Navigation Tabs */
+        .nav-tabs {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 0.35rem;
+            background-color: var(--bg-card);
+            padding: 0.32rem;
+            border-radius: var(--radius-md);
+            border: 1px solid var(--border-color);
+            margin-bottom: 0.95rem;
+        }
+
+        .nav-tab {
+            padding: 0.52rem 0.35rem;
+            border: none;
+            border-radius: var(--radius-sm);
+            background: transparent;
+            color: var(--text-secondary);
+            font-family: var(--ui-font);
+            font-size: 0.86rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.18s;
+            text-align: center;
+        }
+
+        .nav-tab.active {
+            background-color: var(--primary);
+            color: #ffffff;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .tab-pane { display: none; }
+        .tab-pane.active { display: block; animation: fadeIn 0.2s ease; }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(4px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Cards & Forms */
+        .card {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-md);
+            padding: 0.88rem;
+            margin-bottom: 0.92rem;
+        }
+
+        .card-header {
+            font-size: 0.94rem;
+            font-weight: 700;
+            color: var(--primary);
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 0.45rem;
+            margin-bottom: 0.72rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.5rem;
+        }
+
+        .form-group { margin-bottom: 0.7rem; }
+        .form-group:last-child { margin-bottom: 0; }
+
+        .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 0.6rem; }
+        .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 0.45rem; }
+
+        label {
+            display: block;
+            font-size: 0.82rem;
+            font-weight: 600;
+            color: var(--text-secondary);
+            margin-bottom: 0.22rem;
+        }
+
+        input[type="text"],
+        input[type="number"],
+        select,
+        textarea {
+            width: 100%;
+            padding: 0.46rem 0.62rem;
+            font-family: var(--ui-font);
+            font-size: 0.9rem;
+            background-color: var(--bg-input);
+            color: var(--text-primary);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-sm);
+            outline: none;
+            transition: border-color 0.18s;
+        }
+
+        input:focus, select:focus, textarea:focus { border-color: var(--primary); }
+
+        input[type="range"] {
+            width: 100%;
+            accent-color: var(--primary);
+            cursor: pointer;
+        }
+
+        .checkbox-label {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.42rem;
+            font-size: 0.84rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            cursor: pointer;
+            margin: 0;
+        }
+
+        /* Preset Selector Cards */
+        .preset-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0.55rem;
+        }
+
+        .preset-card {
+            border: 1.5px solid var(--border-color);
+            background-color: var(--bg-input);
+            border-radius: var(--radius-sm);
+            padding: 0.55rem;
+            cursor: pointer;
+            transition: all 0.16s;
+            text-align: left;
+        }
+
+        .preset-card.active {
+            border-color: var(--primary);
+            background-color: var(--primary-soft);
+        }
+
+        .preset-card strong {
+            display: block;
+            font-size: 0.85rem;
+            color: var(--primary);
+        }
+
+        .preset-card span {
+            display: block;
+            font-size: 0.74rem;
+            color: var(--text-muted);
+            line-height: 1.3;
+            margin-top: 2px;
+        }
+
+        /* Pattern Mode Selector */
+        .pattern-selector {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 0.45rem;
+        }
+
+        .pattern-option {
+            border: 1.5px solid var(--border-color);
+            background-color: var(--bg-input);
+            border-radius: var(--radius-sm);
+            padding: 0.45rem 0.35rem;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.16s;
+        }
+
+        .pattern-option.active {
+            border-color: var(--primary);
+            background-color: var(--primary-soft);
+            color: var(--primary);
+        }
+
+        .pattern-option strong { display: block; font-size: 0.83rem; }
+        .pattern-option span { display: block; font-size: 0.71rem; color: var(--text-muted); }
+
+        /* Room Pills */
+        .room-pills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.4rem;
+            align-items: center;
+        }
+
+        .room-pill {
+            padding: 0.36rem 0.75rem;
+            border-radius: 999px;
+            font-family: var(--ui-font);
+            font-size: 0.84rem;
+            font-weight: 600;
+            border: 1px solid var(--border-color);
+            background-color: var(--bg-input);
+            color: var(--text-primary);
+            cursor: pointer;
+            transition: all 0.15s;
+        }
+
+        .room-pill.active {
+            background-color: var(--primary);
+            color: #ffffff;
+            border-color: var(--primary);
+        }
+
+        /* Block & Roll Group Editors */
+        .block-editor {
+            background-color: var(--bg-panel);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-sm);
+            padding: 0.68rem;
+            margin-bottom: 0.72rem;
+        }
+
+        .block-editor-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background-color: var(--bg-card);
+            padding: 0.36rem 0.55rem;
+            border-radius: 4px;
+            margin-bottom: 0.55rem;
+            font-size: 0.84rem;
+            font-weight: 700;
+        }
+
+        .subcol-box {
+            border-left: 3px solid var(--primary);
+            padding-left: 0.58rem;
+            margin-bottom: 0.62rem;
+            padding-bottom: 0.52rem;
+            border-bottom: 1px dashed var(--border-color);
+        }
+        .subcol-box:last-child { margin-bottom: 0; padding-bottom: 0; border-bottom: none; }
+
+        .badge-mono {
+            font-family: var(--mono-font);
+            font-size: 0.73rem;
+            padding: 0.12rem 0.42rem;
+            border-radius: 4px;
+            background-color: var(--primary-soft);
+            color: var(--primary);
+            font-weight: 600;
+        }
+
+        /* Logo Drop */
+        .logo-drop {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 0.55rem;
+            border: 1px dashed var(--border-strong);
+            border-radius: var(--radius-sm);
+            background-color: var(--bg-input);
+        }
+
+        .logo-thumb {
+            width: 58px;
+            height: 58px;
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-sm);
+            background: #ffffff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            flex-shrink: 0;
+        }
+        .logo-thumb img { width: 100%; height: 100%; object-fit: contain; }
+
+        /* =====================================================================
+           4. RIGHT PREVIEW STAGE & A4 PORTRAIT SHEETS (1 ROOM PER A4 PAGE)
+           ===================================================================== */
+        .preview-stage {
+            padding: 1.25rem;
+            overflow: auto;
+            max-height: calc(100vh - 64px);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 1.25rem;
+            background-image: radial-gradient(var(--border-color) 1px, transparent 1px);
+            background-size: 18px 18px;
+        }
+
+        @media (max-width: 1120px) {
+            .preview-stage { max-height: none; padding: 0.85rem 0.4rem; }
+        }
+
+        .preview-bar {
+            width: 100%;
+            max-width: 920px;
+            background-color: var(--bg-panel);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-md);
+            padding: 0.55rem 0.9rem;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.5rem;
+            box-shadow: var(--shadow-sm);
+        }
+
+        /* Individual A4 Portrait Page for Each Room */
+        .a4-sheet {
+            --doc-font: 'Tiro Bangla', 'Anek Bangla', serif;
+            --doc-scale: 1;
+            --cell-pad-v: 5px;
+            --cell-pad-h: 4px;
+            --table-gap: 12px;
+
+            width: 210mm;
+            min-height: 297mm;
+            padding: 10mm 11mm;
+            background-color: #ffffff;
+            color: #000000;
+            font-family: var(--doc-font);
+            box-shadow: var(--shadow-sheet);
+            position: relative;
+            flex-shrink: 0;
+            box-sizing: border-box;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .room-frame {
+            border: 1.5px solid #000000;
+            padding: 18px 20px 20px 20px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            flex: 1;
+            height: 100%;
+            background-color: #ffffff;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .room-frame.no-outer-border {
+            border: none;
+            padding: 8px 10px;
+        }
+
+        .room-watermark {
+            position: absolute;
+            top: 52%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            pointer-events: none;
+            z-index: 0;
+            object-fit: contain;
+        }
+
+        .room-content-layer {
+            position: relative;
+            z-index: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            flex: 1;
+            height: 100%;
+        }
+
+        /* Click-to-Edit Hover Highlight */
+        [contenteditable="true"] {
+            outline: none;
+            border-radius: 2px;
+            transition: background-color 0.15s, box-shadow 0.15s;
+            cursor: text;
+        }
+        [contenteditable="true"]:hover {
+            background-color: rgba(29, 78, 216, 0.08);
+            box-shadow: inset 0 0 0 1px rgba(29, 78, 216, 0.35);
+        }
+        [contenteditable="true"]:focus {
+            background-color: rgba(29, 78, 216, 0.14);
+            box-shadow: inset 0 0 0 1.5px #1d4ed8;
+        }
+
+        /* Document Header */
+        .doc-header {
+            position: relative;
+            text-align: center;
+            margin-bottom: 14px;
+            min-height: 64px;
+        }
+
+        .doc-logo-top-left {
+            position: absolute;
+            left: 6px;
+            top: 0;
+            object-fit: contain;
+        }
+
+        .doc-header-inline {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 14px;
+        }
+
+        .doc-header-top-center {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .doc-school-name {
+            font-size: calc(21px * var(--doc-scale));
+            font-weight: 700;
+            line-height: 1.25;
+        }
+
+        .doc-school-address {
+            font-size: calc(16.5px * var(--doc-scale));
+            font-weight: 600;
+            line-height: 1.25;
+            margin-top: 2px;
+        }
+
+        .doc-exam-name {
+            font-size: calc(18px * var(--doc-scale));
+            font-weight: 700;
+            line-height: 1.26;
+            margin-top: 2px;
+        }
+
+        .doc-room-title {
+            font-size: calc(25px * var(--doc-scale));
+            font-weight: 700;
+            margin-top: 4px;
+            line-height: 1.2;
+        }
+
+        /* Bench Columns Container */
+        .seat-blocks-row {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: var(--table-gap);
+            margin: 10px 0 20px 0;
+        }
+
+        .block-col {
+            flex: 1;
+        }
+
+        .block-col.stagger-down {
+            margin-top: 56px;
+        }
+
+        .block-col.narrow-mid {
+            flex: 0.74;
+        }
+
+        /* Table Border Decorations (Matching Both Attached Images) */
+        .seat-table {
+            width: 100%;
+            border-collapse: collapse;
+            table-layout: fixed;
+            background-color: rgba(255, 255, 255, 0.9);
+        }
+
+        .seat-table th,
+        .seat-table td {
+            text-align: center;
+            vertical-align: middle;
+            padding: var(--cell-pad-v) var(--cell-pad-h);
+            font-size: calc(16px * var(--doc-scale));
+            line-height: 1.22;
+            height: calc(35px * var(--doc-scale));
+            word-break: break-word;
+        }
+
+        .seat-table th {
+            font-weight: 700;
+            font-size: calc(14.5px * var(--doc-scale));
+            height: calc(40px * var(--doc-scale));
+        }
+
+        /* Decoration 1: Double Border Board Style (Image 1) */
+        .seat-table.deco-double {
+            border-collapse: separate;
+            border-spacing: 2px;
+            border: 1.5px solid #000000;
+            padding: 1px;
+        }
+        .seat-table.deco-double th,
+        .seat-table.deco-double td {
+            border: 1.2px solid #000000;
+            font-weight: 700;
+            font-size: calc(17.5px * var(--doc-scale));
+            height: calc(37px * var(--doc-scale));
+        }
+
+        /* Decoration 2: Single Crisp Border School Style (Image 2) */
+        .seat-table.deco-single th,
+        .seat-table.deco-single td {
+            border: 1px solid #000000;
+        }
+
+        /* Decoration 3: Thick Outer + Thin Inner */
+        .seat-table.deco-thick-outer {
+            border: 2px solid #000000;
+        }
+        .seat-table.deco-thick-outer th,
+        .seat-table.deco-thick-outer td {
+            border: 1px solid #000000;
+        }
+
+        /* Decoration 4: Dashed */
+        .seat-table.deco-dashed th,
+        .seat-table.deco-dashed td {
+            border: 1px dashed #000000;
+        }
+
+        /* Alternating Zigzag Cell Tint (Matches Image 1 Shaded Roll Boxes) */
+        .zigzag-shaded-cell {
+            background-color: #d9d9d9 !important;
+            -webkit-print-color-adjust: exact;
+            print-color-adjust: exact;
+        }
+
+        .cell-sub-header {
+            font-weight: 700 !important;
+            font-size: calc(14px * var(--doc-scale)) !important;
+            line-height: 1.15;
+        }
+
+        /* Footer Summary & Signature Sections */
+        .doc-footer-area {
+            margin-top: 8px;
+        }
+
+        /* Board Style Full-Width Summary Table (Matches Image 1) */
+        .board-summary-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: calc(15.5px * var(--doc-scale));
+            line-height: 1.5;
+            margin-bottom: 18px;
+        }
+
+        .board-summary-table td {
+            padding: 2px 4px;
+            vertical-align: top;
+        }
+
+        .board-summary-table td.summary-right {
+            text-align: right;
+            white-space: nowrap;
+        }
+
+        /* School Style Compact Summary + Signature Row (Matches Image 2) */
+        .school-footer-flex {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            gap: 14px;
+        }
+
+        .school-summary-table {
+            border-collapse: collapse;
+            font-size: calc(15.5px * var(--doc-scale));
+            line-height: 1.48;
+        }
+
+        .school-summary-table td {
+            padding: 1.5px 4px;
+            white-space: nowrap;
+        }
+
+        .school-summary-table td.colon {
+            padding: 1.5px 8px;
+            text-align: center;
+        }
+
+        /* Signature Block */
+        .signature-wrap {
+            display: flex;
+            justify-content: flex-end;
+            margin-top: 10px;
+        }
+
+        .signature-block {
+            text-align: center;
+            font-size: calc(15px * var(--doc-scale));
+            line-height: 1.35;
+            min-width: 240px;
+        }
+
+        .sig-name {
+            font-weight: 700;
+            font-size: calc(16px * var(--doc-scale));
+        }
+
+        /* Toast Notification */
+        .toast {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background-color: #0f172a;
+            color: #ffffff;
+            padding: 0.72rem 1.25rem;
+            border-radius: var(--radius-md);
+            font-family: var(--ui-font);
+            font-size: 0.9rem;
+            font-weight: 600;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.28);
+            z-index: 9999;
+            opacity: 0;
+            transform: translateY(15px);
+            pointer-events: none;
+            transition: all 0.22s ease;
+        }
+        .toast.show { opacity: 1; transform: translateY(0); }
+
+        /* =====================================================================
+           5. PRINT / PDF EXPORT: STRICTLY 1 ROOM PER DEDICATED A4 PORTRAIT PAGE
+           ===================================================================== */
+        @page {
+            size: A4 portrait;
+            margin: 0;
+        }
+
+        @media print {
+            html, body {
+                width: 210mm;
+                background: #ffffff !important;
+                margin: 0 !important;
+                padding: 0 !important;
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
+            }
+            .app-header,
+            .sidebar,
+            .preview-bar,
+            .toast {
+                display: none !important;
+            }
+            .workspace {
+                display: block !important;
+            }
+            .preview-stage {
+                padding: 0 !important;
+                margin: 0 !important;
+                max-height: none !important;
+                overflow: visible !important;
+                background: none !important;
+                display: block !important;
+            }
+            #sheetsMount {
+                transform: none !important;
+                gap: 0 !important;
+                display: block !important;
+            }
+            .a4-sheet {
+                width: 210mm !important;
+                height: 297mm !important;
+                min-height: 297mm !important;
+                max-height: 297mm !important;
+                box-shadow: none !important;
+                margin: 0 !important;
+                padding: 9mm 10mm !important;
+                page-break-after: always !important;
+                break-after: page !important;
+                overflow: hidden !important;
+            }
+            .a4-sheet:last-child {
+                page-break-after: auto !important;
+                break-after: auto !important;
+            }
+            [contenteditable="true"]:hover,
+            [contenteditable="true"]:focus {
+                background: transparent !important;
+                box-shadow: none !important;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- TOP HEADER BAR -->
+    <header class="app-header">
+        <div class="brand">
+            <div class="brand-logo">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                    <rect x="3" y="3" width="7" height="7" rx="1"></rect>
+                    <rect x="14" y="3" width="7" height="7" rx="1"></rect>
+                    <rect x="14" y="14" width="7" height="7" rx="1"></rect>
+                    <rect x="3" y="14" width="7" height="7" rx="1"></rect>
+                </svg>
+            </div>
+            <div class="brand-text">
+                <h1>পরীক্ষার আসন বিন্যাস জেনারেটর Pro</h1>
+                <p>প্রতি কক্ষের জন্য আলাদা A4 PDF • আসল Word (.docx) • Zigzag ও বোর্ড ডেকোরেশন</p>
+            </div>
+        </div>
+
+        <div class="header-actions">
+            <button class="btn btn-outline btn-sm" id="themeToggleBtn">🌙 ডার্ক মোড</button>
+            <button class="btn btn-outline btn-sm" id="exportJsonBtn" title="ব্যাকআপ সেভ করুন">💾 ব্যাকআপ</button>
+            <button class="btn btn-outline btn-sm" id="importJsonBtn" title="ব্যাকআপ লোড করুন">📂 লোড</button>
+            <input type="file" id="importJsonInput" accept=".json" style="display:none;">
+            <button class="btn btn-success" id="downloadDocxBtn">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                    <polyline points="14 2 14 8 20 8"></polyline>
+                </svg>
+                Word (.docx) ডাউনলোড
+            </button>
+            <button class="btn btn-primary" id="printPdfBtn">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                    <polyline points="6 9 6 2 18 2 18 9"></polyline>
+                    <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+                    <rect x="6" y="14" width="12" height="8"></rect>
+                </svg>
+                PDF / প্রিন্ট (প্রতি কক্ষ ১ A4)
+            </button>
+        </div>
+    </header>
+
+    <!-- MAIN WORKSPACE -->
+    <div class="workspace">
+
+        <!-- LEFT SIDEBAR CONTROLS -->
+        <aside class="sidebar">
+            <div class="nav-tabs">
+                <button class="nav-tab active" data-tab="pane-seats">১. কক্ষ ও Zigzag রোল</button>
+                <button class="nav-tab" data-tab="pane-school">২. প্রতিষ্ঠান ও লোগো</button>
+                <button class="nav-tab" data-tab="pane-deco">৩. ডেকোরেশন ও ফন্ট</button>
+            </div>
+
+            <!-- TAB 1: TEMPLATE PRESETS, ROOMS & ZIGZAG ROLLS -->
+            <div id="pane-seats" class="tab-pane active">
+                <div class="card">
+                    <div class="card-header">রেডিমেড ডিজাইন টেমপ্লেট (১ ক্লিকে লোড)</div>
+                    <div class="preset-grid">
+                        <button type="button" class="preset-card" id="loadBoardPresetBtn">
+                            <strong>🏛️ বোর্ড / কেন্দ্র স্টাইল</strong>
+                            <span>এসএসসি/পাবলিক পরীক্ষা, ডাবল বর্ডার, Zigzag শেড ও তীর চিহ্ন (➢)</span>
+                        </button>
+                        <button type="button" class="preset-card" id="loadSchoolPresetBtn">
+                            <strong>🏫 বিদ্যালয় শ্রেণি-শিফট</strong>
+                            <span>অর্ধ-বার্ষিক/বার্ষিক, কলাম হেডার (৪র্থ প্র-১), সিঙ্গেল বর্ডার</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <span>কক্ষ নির্বাচন (প্রতি কক্ষ = ১টি A4 পেজ)</span>
+                        <div style="display:flex; gap:0.35rem;">
+                            <button class="btn btn-outline btn-xs" id="duplicateRoomBtn">কপি</button>
+                            <button class="btn btn-primary btn-xs" id="addRoomBtn">+ নতুন কক্ষ</button>
+                        </div>
+                    </div>
+                    <div class="room-pills" id="roomPillsMount"></div>
+                </div>
+
+                <!-- Dynamic Active Room Controls -->
+                <div id="activeRoomMount"></div>
+            </div>
+
+            <!-- TAB 2: SCHOOL/CENTER INFO, CUSTOM LOGO & SIGNATURES -->
+            <div id="pane-school" class="tab-pane">
+                <div class="card">
+                    <div class="card-header">বিদ্যালয় / কেন্দ্রের লোগো</div>
+                    <div class="form-group">
+                        <div class="logo-drop">
+                            <div class="logo-thumb" id="logoThumb">
+                                <span style="font-size:11px; color:#64748b; text-align:center;">লোগো</span>
+                            </div>
+                            <div style="flex:1;">
+                                <input type="file" id="logoUploadInput" accept="image/*" style="font-size:0.78rem; padding:0.28rem;">
+                                <div style="display:flex; align-items:center; justify-content:space-between; margin-top:0.35rem;">
+                                    <label class="checkbox-label">
+                                        <input type="checkbox" id="showLogoCheck"> লোগো দেখান
+                                    </label>
+                                    <button type="button" class="btn btn-outline btn-xs" id="useSampleCrestBtn">নমুনা লোগো</button>
+                                    <button type="button" class="btn btn-danger-soft btn-xs" id="removeLogoBtn">মুছুন</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="grid-2 form-group">
+                        <div>
+                            <label>লোগোর অবস্থান</label>
+                            <select id="logoPositionSelect">
+                                <option value="top-left">উপরে বাম কোণায় (বোর্ড স্টাইল)</option>
+                                <option value="inline-left">শিরোনামের বাম পাশে</option>
+                                <option value="top-center">শিরোনামের উপরে মাঝে</option>
+                                <option value="watermark">পেজের মাঝে জলছাপ (Watermark)</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label>লোগোর সাইজ: <span id="logoSizeVal">64</span> px</label>
+                            <input type="range" id="logoSizeRange" min="36" max="220" value="64">
+                        </div>
+                    </div>
+
+                    <div class="form-group" id="watermarkOpacityGroup" style="display:none;">
+                        <label>জলছাপের স্বচ্ছতা: <span id="watermarkOpacityVal">12</span>%</label>
+                        <input type="range" id="watermarkOpacityRange" min="4" max="35" value="12">
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">হেডার ও শিরোনামের তথ্য</div>
+                    <div class="form-group">
+                        <label>প্রধান শিরোনাম (পরীক্ষা বা বিদ্যালয়ের নাম)</label>
+                        <input type="text" id="schoolNameInput">
+                    </div>
+                    <div class="form-group">
+                        <label>দ্বিতীয় লাইন (কেন্দ্রের নাম বা ঠিকানা)</label>
+                        <input type="text" id="schoolAddressInput">
+                    </div>
+                    <div class="form-group">
+                        <label>তৃতীয় লাইন (আসন বিন্যাস বা পরীক্ষার নাম)</label>
+                        <input type="text" id="examNameInput">
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">স্বাক্ষর অংশ (কেন্দ্র সচিব / প্রধান শিক্ষক)</div>
+                    <div class="form-group">
+                        <label>নাম</label>
+                        <input type="text" id="principalNameInput">
+                    </div>
+                    <div class="form-group">
+                        <label>পদবি ও প্রতিষ্ঠান / কেন্দ্র কোড (একাধিক লাইনে লিখুন)</label>
+                        <textarea id="principalDetailsInput" rows="5"></textarea>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TAB 3: DECORATIONS, BORDERS, BULLETS & CUSTOM FONTS -->
+            <div id="pane-deco" class="tab-pane">
+                <div class="card">
+                    <div class="card-header">টেবিল বর্ডার ও Zigzag ডেকোরেশন</div>
+                    <div class="grid-2 form-group">
+                        <div>
+                            <label>বর্ডার ডেকোরেশন স্টাইল</label>
+                            <select id="tableDecoSelect">
+                                <option value="deco-double">ডাবল বর্ডার বক্স (বোর্ড পরীক্ষা স্টাইল)</option>
+                                <option value="deco-single">সিঙ্গেল বর্ডার (সাধারণ বিদ্যালয় স্টাইল)</option>
+                                <option value="deco-thick-outer">মোটা আউটার + চিকন ইনার বর্ডার</option>
+                                <option value="deco-dashed">ড্যাশ বর্ডার (Dashed)</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label>সারণির উপরে শ্রেণি হেডার</label>
+                            <select id="showColHeadersSelect">
+                                <option value="hide">লুকানো (শুধু রোল নম্বর — বোর্ড স্টাইল)</option>
+                                <option value="show">দেখানো (যেমন: ৪র্থ প্র-১ — স্কুল স্টাইল)</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="checkbox-label">
+                            <input type="checkbox" id="zigzagShadeCheck"> বিকল্প রোল বক্সে হালকা ধূসর শেড দিন (Zigzag Highlight)
+                        </label>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="checkbox-label">
+                            <input type="checkbox" id="outerFrameCheck"> পুরো A4 পেজের চারপাশে আউটার বর্ডার ফ্রেম রাখুন
+                        </label>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">নিচের পরীক্ষার্থী সারসংক্ষেপ ডেকোরেশন</div>
+                    <div class="grid-2 form-group">
+                        <div>
+                            <label>সারসংক্ষেপ লেআউট ধরন</label>
+                            <select id="summaryStyleSelect">
+                                <option value="board-bullets">বাম পাশে প্রতিষ্ঠানের নাম + ডান পাশে রোল ও সংখ্যা</option>
+                                <option value="school-colon">কোলন (:) যুক্ত সংক্ষিপ্ত তালিকা</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label>বুলেট আইকন (Bullet Symbol)</label>
+                            <select id="bulletIconSelect">
+                                <option value="➢">➢ তীর চিহ্ন (বোর্ড স্টাইল)</option>
+                                <option value="➤">➤ গাঢ় তীর চিহ্ন</option>
+                                <option value="•">• সাধারণ বুলেট</option>
+                                <option value="▪">▪ বর্গাকার বুলেট</option>
+                                <option value="">কোনো চিহ্ন নেই</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">ডকুমেন্টের ফন্ট ও সাইজ কাস্টমাইজেশন</div>
+                    <div class="form-group">
+                        <label>ডকুমেন্টের বাংলা ফন্ট পছন্দ করুন</label>
+                        <select id="fontFamilySelect">
+                            <option value="'Tiro Bangla', serif">Tiro Bangla (ছাপাখানার ক্লাসিক ফন্ট)</option>
+                            <option value="'Anek Bangla', sans-serif">Anek Bangla (আধুনিক বাংলা ফন্ট)</option>
+                            <option value="'Hind Siliguri', sans-serif">Hind Siliguri (পরিচ্ছন্ন স্যান্স)</option>
+                            <option value="'Noto Serif Bengali', serif">Noto Serif Bengali (গুগল সেরিফ)</option>
+                            <option value="custom">কাস্টম সিস্টেম ফন্ট (Kalpurush, Nikosh, SolaimanLipi)</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group" id="customFontInputGroup" style="display:none;">
+                        <label>কম্পিউটারে ইনস্টল থাকা ফন্টের নাম লিখুন</label>
+                        <input type="text" id="customFontNameInput" placeholder="যেমন: Kalpurush, Nikosh, SolaimanLipi">
+                    </div>
+
+                    <div class="grid-3 form-group">
+                        <div>
+                            <label>ফন্ট সাইজ: <span id="fontScaleVal">100</span>%</label>
+                            <input type="range" id="fontScaleRange" min="80" max="125" value="100">
+                        </div>
+                        <div>
+                            <label>ঘরের উচ্চতা: <span id="cellPadVal">5</span>px</label>
+                            <input type="range" id="cellPadRange" min="2" max="12" value="5">
+                        </div>
+                        <div>
+                            <label>সারণির দূরত্ব: <span id="tableGapVal">12</span>px</label>
+                            <input type="range" id="tableGapRange" min="6" max="26" value="12">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- RIGHT LIVE A4 PREVIEW STAGE -->
+        <main class="preview-stage">
+            <div class="preview-bar">
+                <div style="display:flex; flex-wrap:wrap; align-items:center; gap:0.5rem;">
+                    <span class="badge-mono">১ কক্ষ = ১টি A4 পেজ</span>
+                    <span style="font-size:0.82rem; color:var(--text-secondary);">✏️ প্রিভিউ পেজের যেকোনো ঘরে সরাসরি ক্লিক করে এডিট করা যাবে</span>
+                </div>
+                <div style="display:flex; align-items:center; gap:0.65rem;">
+                    <span style="font-size:0.84rem; font-weight:600; color:var(--text-secondary);" id="globalStatsLabel"></span>
+                    <select id="zoomSelect" style="width:auto; padding:0.26rem 0.5rem; font-size:0.82rem;">
+                        <option value="0.65">জুম: ৬৫%</option>
+                        <option value="0.8">জুম: ৮০%</option>
+                        <option value="0.9" selected>জুম: ৯০%</option>
+                        <option value="1">জুম: ১০০%</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Individual A4 Sheets Mount -->
+            <div id="sheetsMount" style="display:flex; flex-direction:column; gap:1.5rem; align-items:center; transform-origin:top center;"></div>
+        </main>
+    </div>
+
+    <div class="toast" id="toast">সম্পন্ন হয়েছে!</div>
+
+    <script>
+        /* =====================================================================
+           1. BENGALI NUMERAL & STRING UTILITIES
+           ===================================================================== */
+        const EN_BN = {'0':'০','1':'১','2':'২','3':'৩','4':'৪','5':'৫','6':'৬','7':'৭','8':'৮','9':'৯'};
+        const BN_EN = {'০':'0','১':'1','২':'2','৩':'3','৪':'4','৫':'5','৬':'6','৭':'7','৮':'8','৯':'9'};
+
+        function toBn(val) {
+            if (val === null || val === undefined) return '';
+            return String(val).replace(/[0-9]/g, d => EN_BN[d]);
+        }
+
+        function toEnInt(val) {
+            if (val === null || val === undefined) return NaN;
+            const s = String(val).replace(/[০-৯]/g, d => BN_EN[d]).trim();
+            return parseInt(s, 10);
+        }
+
+        function padZeroBn(num) {
+            return toBn(num < 10 ? '0' + num : String(num));
+        }
+
+        function escapeHtml(str) {
+            return String(str || '')
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;');
+        }
+
+        function nl2br(str) {
+            return escapeHtml(str).replace(/\n/g, '<br>');
+        }
+
+        /* Crisp SVG Emblem Data URL for Sample School/Center Crest */
+        const SAMPLE_CREST_SVG = 'data:image/svg+xml;utf8,' + encodeURIComponent(`
+            <svg xmlns="http://www.w3.org/2000/svg" width="120" height="120" viewBox="0 0 120 120">
+                <circle cx="60" cy="60" r="56" fill="#fefce8" stroke="#15803d" stroke-width="5"/>
+                <circle cx="60" cy="60" r="46" fill="none" stroke="#b45309" stroke-width="2" stroke-dasharray="4 3"/>
+                <path d="M32 52 Q60 40 88 52 L88 76 Q60 64 32 76 Z" fill="#ffffff" stroke="#1e3a8a" stroke-width="2.5"/>
+                <line x1="60" y1="45" x2="60" y2="70" stroke="#1e3a8a" stroke-width="2"/>
+                <circle cx="60" cy="30" r="7" fill="#dc2626"/>
+                <text x="60" y="96" font-family="sans-serif" font-size="11" font-weight="bold" fill="#15803d" text-anchor="middle">এসো সুশিক্ষায়</text>
+            </svg>
+        `);
+
+        /* =====================================================================
+           2. TWO COMPLETE PRESETS MATCHING BOTH USER IMAGES
+           ===================================================================== */
+        function getBoardPresetState() {
+            return {
+                presetType: 'board',
+                theme: 'light',
+                school: {
+                    name: 'এসএসসি পরীক্ষা-২০২৬',
+                    address: 'কেন্দ্র: মেহেরপুর সরকারি বালিকা উচ্চ বিদ্যালয়',
+                    examName: 'আসন বিন্যাস',
+                    principalName: 'মোঃ আব্দুল লতিফ',
+                    principalDetails: 'প্রধান শিক্ষক (ভারপ্রাপ্ত)\nও\nকেন্দ্র সচিব\nকেন্দ্র: মেহেরপুর সরকারি বালিকা উচ্চ বিদ্যালয়,\nমেহেরপুর।\nকেন্দ্র কোড: মেহেরপুর-২৯৩',
+                    logoDataUrl: SAMPLE_CREST_SVG,
+                    showLogo: true,
+                    logoPosition: 'top-left',
+                    logoSize: 68,
+                    watermarkOpacity: 12
+                },
+                deco: {
+                    tableDeco: 'deco-double',
+                    showColHeaders: 'hide',
+                    zigzagShade: true,
+                    outerFrame: true,
+                    summaryStyle: 'board-bullets',
+                    bulletIcon: '➢',
+                    fontPreset: "'Tiro Bangla', serif",
+                    customFontName: 'Kalpurush',
+                    fontScale: 100,
+                    cellPad: 5,
+                    tableGap: 12
+                },
+                activeRoomIdx: 0,
+                rooms: [
+                    {
+                        id: 'room-101',
+                        roomTitle: 'কক্ষ নং – ১০১',
+                        seatsPerBench: 2,
+                        patternMode: 'zigzag',
+                        staggeredLayout: false,
+                        overrides: {},
+                        blocks: [
+                            {
+                                name: 'বাম সারি (৮ বেঞ্চ)',
+                                rows: 8,
+                                columns: [
+                                    { header: 'মেহেরপুর সরকারি', groupLabel: 'মেহেরপুর সরকারি উচ্চ বিদ্যালয় রোল নং—', startRoll: '131575', endRoll: '131582', excludedRolls: '', bottomSubHeader: '' },
+                                    { header: 'জিনিয়াস ল্যাবরেটরি', groupLabel: 'জিনিয়াস ল্যাবরেটরি স্কুল এন্ড কলেজ—', startRoll: '137117', endRoll: '137124', excludedRolls: '', bottomSubHeader: '' },
+                                    { header: 'অতিরিক্ত গ্রুপ', groupLabel: 'অন্যান্য প্রতিষ্ঠান—', startRoll: '138001', endRoll: '138008', excludedRolls: '', bottomSubHeader: '' }
+                                ]
+                            },
+                            {
+                                name: 'মাঝের সারি (৪ বেঞ্চ)',
+                                rows: 4,
+                                columns: [
+                                    { header: 'মেহেরপুর সরকারি', groupLabel: 'মেহেরপুর সরকারি উচ্চ বিদ্যালয় রোল নং—', startRoll: '131593', endRoll: '131596', excludedRolls: '', bottomSubHeader: '' },
+                                    { header: 'জিনিয়াস ল্যাবরেটরি', groupLabel: 'জিনিয়াস ল্যাবরেটরি স্কুল এন্ড কলেজ—', startRoll: '137135', endRoll: '137138', excludedRolls: '', bottomSubHeader: '' },
+                                    { header: 'অতিরিক্ত গ্রুপ', groupLabel: 'অন্যান্য প্রতিষ্ঠান—', startRoll: '138009', endRoll: '138012', excludedRolls: '', bottomSubHeader: '' }
+                                ]
+                            },
+                            {
+                                name: 'ডান সারি (১০ বেঞ্চ)',
+                                rows: 10,
+                                columns: [
+                                    { header: 'মেহেরপুর সরকারি', groupLabel: 'মেহেরপুর সরকারি উচ্চ বিদ্যালয় রোল নং—', startRoll: '131583', endRoll: '131592', excludedRolls: '', bottomSubHeader: '' },
+                                    { header: 'জিনিয়াস ল্যাবরেটরি', groupLabel: 'জিনিয়াস ল্যাবরেটরি স্কুল এন্ড কলেজ—', startRoll: '137125', endRoll: '137134', excludedRolls: '', bottomSubHeader: '' },
+                                    { header: 'অতিরিক্ত গ্রুপ', groupLabel: 'অন্যান্য প্রতিষ্ঠান—', startRoll: '138013', endRoll: '138022', excludedRolls: '', bottomSubHeader: '' }
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        id: 'room-102',
+                        roomTitle: 'কক্ষ নং – ১০২',
+                        seatsPerBench: 2,
+                        patternMode: 'zigzag',
+                        staggeredLayout: false,
+                        overrides: {},
+                        blocks: [
+                            {
+                                name: 'বাম সারি (৮ বেঞ্চ)',
+                                rows: 8,
+                                columns: [
+                                    { header: 'মেহেরপুর সরকারি', groupLabel: 'মেহেরপুর সরকারি উচ্চ বিদ্যালয় রোল নং—', startRoll: '131597', endRoll: '131604', excludedRolls: '', bottomSubHeader: '' },
+                                    { header: 'জিনিয়াস ল্যাবরেটরি', groupLabel: 'জিনিয়াস ল্যাবরেটরি স্কুল এন্ড কলেজ—', startRoll: '137139', endRoll: '137146', excludedRolls: '', bottomSubHeader: '' },
+                                    { header: 'অতিরিক্ত গ্রুপ', groupLabel: 'অন্যান্য প্রতিষ্ঠান—', startRoll: '138023', endRoll: '138030', excludedRolls: '', bottomSubHeader: '' }
+                                ]
+                            },
+                            {
+                                name: 'মাঝের সারি (৪ বেঞ্চ)',
+                                rows: 4,
+                                columns: [
+                                    { header: 'মেহেরপুর সরকারি', groupLabel: 'মেহেরপুর সরকারি উচ্চ বিদ্যালয় রোল নং—', startRoll: '131615', endRoll: '131618', excludedRolls: '', bottomSubHeader: '' },
+                                    { header: 'জিনিয়াস ল্যাবরেটরি', groupLabel: 'জিনিয়াস ল্যাবরেটরি স্কুল এন্ড কলেজ—', startRoll: '137157', endRoll: '137160', excludedRolls: '', bottomSubHeader: '' },
+                                    { header: 'অতিরিক্ত গ্রুপ', groupLabel: 'অন্যান্য প্রতিষ্ঠান—', startRoll: '138031', endRoll: '138034', excludedRolls: '', bottomSubHeader: '' }
+                                ]
+                            },
+                            {
+                                name: 'ডান সারি (১০ বেঞ্চ)',
+                                rows: 10,
+                                columns: [
+                                    { header: 'মেহেরপুর সরকারি', groupLabel: 'মেহেরপুর সরকারি উচ্চ বিদ্যালয় রোল নং—', startRoll: '131605', endRoll: '131614', excludedRolls: '', bottomSubHeader: '' },
+                                    { header: 'জিনিয়াস ল্যাবরেটরি', groupLabel: 'জিনিয়াস ল্যাবরেটরি স্কুল এন্ড কলেজ—', startRoll: '137147', endRoll: '137156', excludedRolls: '', bottomSubHeader: '' },
+                                    { header: 'অতিরিক্ত গ্রুপ', groupLabel: 'অন্যান্য প্রতিষ্ঠান—', startRoll: '138035', endRoll: '138044', excludedRolls: '', bottomSubHeader: '' }
+                                ]
+                            }
+                        ]
+                    }
+                ]
+            };
+        }
+
+        function getSchoolPresetState() {
+            return {
+                presetType: 'school',
+                theme: state ? state.theme : 'light',
+                school: {
+                    name: 'মেহেরপুর সরকারি বালিকা উচ্চ বিদ্যালয়,',
+                    address: 'মেহেরপুর।',
+                    examName: 'অর্ধ-বার্ষিক/প্রাক-নির্বাচনি পরীক্ষা ২০২৪',
+                    principalName: 'কাজী মোঃ আনিসুজ্জামান',
+                    principalDetails: 'প্রধান শিক্ষক (ভারপ্রাপ্ত)\nমেহেরপুর সরকারি বালিকা উচ্চ বিদ্যালয়,\nমেহেরপুর।',
+                    logoDataUrl: SAMPLE_CREST_SVG,
+                    showLogo: false,
+                    logoPosition: 'inline-left',
+                    logoSize: 58,
+                    watermarkOpacity: 12
+                },
+                deco: {
+                    tableDeco: 'deco-single',
+                    showColHeaders: 'show',
+                    zigzagShade: false,
+                    outerFrame: true,
+                    summaryStyle: 'school-colon',
+                    bulletIcon: '',
+                    fontPreset: "'Tiro Bangla', serif",
+                    customFontName: 'Kalpurush',
+                    fontScale: 100,
+                    cellPad: 4,
+                    tableGap: 14
+                },
+                activeRoomIdx: 0,
+                rooms: [
+                    {
+                        id: 'room-201',
+                        roomTitle: 'কক্ষ নং ২০১',
+                        seatsPerBench: 3,
+                        patternMode: 'vertical',
+                        staggeredLayout: true,
+                        overrides: {},
+                        blocks: [
+                            {
+                                name: 'বাম সারি (বেঞ্চ কলাম ১)',
+                                rows: 7,
+                                columns: [
+                                    { header: '৪র্থ\nপ্র-১', groupLabel: '৪র্থ প্রভাতি', startRoll: '3', endRoll: '9', excludedRolls: '', bottomSubHeader: '' },
+                                    { header: '৫ম\nপ্র-১', groupLabel: '৫ম প্রভাতি', startRoll: '2', endRoll: '9', excludedRolls: '7', bottomSubHeader: '' },
+                                    { header: '৪র্থ\nপ্র-১০', groupLabel: '৪র্থ প্রভাতি', startRoll: '11', endRoll: '16', excludedRolls: '', bottomSubHeader: '৪র্থ\nদি-১' }
+                                ]
+                            },
+                            {
+                                name: 'মাঝের সারি (বেঞ্চ কলাম ২)',
+                                rows: 5,
+                                columns: [
+                                    { header: '৫ম\nপ্র-১০', groupLabel: '৫ম প্রভাতি', startRoll: '11', endRoll: '15', excludedRolls: '', bottomSubHeader: '' },
+                                    { header: '৪র্থ\nদি-২', groupLabel: '৪র্থ দিবা', startRoll: '3', endRoll: '7', excludedRolls: '', bottomSubHeader: '' },
+                                    { header: '৫ম\nপ্র-১৬', groupLabel: '৫ম প্রভাতি', startRoll: '16', endRoll: '20', excludedRolls: '', bottomSubHeader: '' }
+                                ]
+                            },
+                            {
+                                name: 'ডান সারি (বেঞ্চ কলাম ৩)',
+                                rows: 9,
+                                columns: [
+                                    { header: '৫ম\nদি-১', groupLabel: '৫ম দিবা', startRoll: '2', endRoll: '12', excludedRolls: '6, 7', bottomSubHeader: '' },
+                                    { header: '৪র্থ\nদি-৮', groupLabel: '৪র্থ দিবা', startRoll: '9', endRoll: '16', excludedRolls: '', bottomSubHeader: '' },
+                                    { header: '৫ম\nদি-১৩', groupLabel: '৫ম দিবা', startRoll: '15', endRoll: '18', excludedRolls: '', bottomSubHeader: '' }
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        id: 'room-202',
+                        roomTitle: 'কক্ষ নং ২০২',
+                        seatsPerBench: 3,
+                        patternMode: 'vertical',
+                        staggeredLayout: true,
+                        overrides: {},
+                        blocks: [
+                            {
+                                name: 'বাম সারি (বেঞ্চ কলাম ১)',
+                                rows: 7,
+                                columns: [
+                                    { header: '৪র্থ\nপ্র-১৭', groupLabel: '৪র্থ প্রভাতি', startRoll: '18', endRoll: '24', excludedRolls: '', bottomSubHeader: '' },
+                                    { header: '৫ম\nপ্র-১৬', groupLabel: '৫ম প্রভাতি', startRoll: '17', endRoll: '23', excludedRolls: '', bottomSubHeader: '' },
+                                    { header: '৪র্থ\nপ্র-২৫', groupLabel: '৪র্থ প্রভাতি', startRoll: '26', endRoll: '31', excludedRolls: '', bottomSubHeader: '৪র্থ\nদি-১৭' }
+                                ]
+                            },
+                            {
+                                name: 'মাঝের সারি (বেঞ্চ কলাম ২)',
+                                rows: 6,
+                                columns: [
+                                    { header: '৫ম\nপ্র-২৪', groupLabel: '৫ম প্রভাতি', startRoll: '25', endRoll: '30', excludedRolls: '', bottomSubHeader: '' },
+                                    { header: '৪র্থ\nদি-১৮', groupLabel: '৪র্থ দিবা', startRoll: '19', endRoll: '24', excludedRolls: '', bottomSubHeader: '' },
+                                    { header: '৫ম\nপ্র-৩১', groupLabel: '৫ম প্রভাতি', startRoll: '31', endRoll: '36', excludedRolls: '', bottomSubHeader: '' }
+                                ]
+                            },
+                            {
+                                name: 'ডান সারি (বেঞ্চ কলাম ৩)',
+                                rows: 9,
+                                columns: [
+                                    { header: '৫ম\nদি-১৯', groupLabel: '৫ম দিবা', startRoll: '20', endRoll: '28', excludedRolls: '', bottomSubHeader: '' },
+                                    { header: '৪র্থ\nদি-২৫', groupLabel: '৪র্থ দিবা', startRoll: '26', endRoll: '31', excludedRolls: '', bottomSubHeader: '' },
+                                    { header: '৫ম\nদি-২৯', groupLabel: '৫ম দিবা', startRoll: '30', endRoll: '34', excludedRolls: '', bottomSubHeader: '' }
+                                ]
+                            }
+                        ]
+                    }
+                ]
+            };
+        }
+
+        let state = loadState();
+
+        function loadState() {
+            try {
+                const raw = localStorage.getItem('bd_seat_plan_v3_anek');
+                if (raw) {
+                    const parsed = JSON.parse(raw);
+                    if (parsed && parsed.rooms && parsed.school && parsed.deco) {
+                        return parsed;
+                    }
+                }
+            } catch (e) {
+                console.warn('LocalStorage read error:', e);
+            }
+            return getBoardPresetState();
+        }
+
+        function saveState() {
+            try {
+                localStorage.setItem('bd_seat_plan_v3_anek', JSON.stringify(state));
+            } catch (e) {
+                console.warn('LocalStorage write error:', e);
+            }
+        }
+
+        function showToast(msg) {
+            const el = document.getElementById('toast');
+            el.textContent = msg;
+            el.classList.add('show');
+            clearTimeout(window._toastTimer);
+            window._toastTimer = setTimeout(() => el.classList.remove('show'), 2400);
+        }
+
+        /* =====================================================================
+           3. ZIGZAG, VERTICAL & HORIZONTAL MATRIX ENGINE
+           ===================================================================== */
+        function parseColumnRolls(col) {
+            const start = toEnInt(col.startRoll);
+            const end = toEnInt(col.endRoll);
+            if (isNaN(start) || isNaN(end)) return [];
+
+            const excluded = new Set();
+            if (col.excludedRolls && col.excludedRolls.trim()) {
+                col.excludedRolls.split(/[,،\s]+/).forEach(tok => {
+                    const n = toEnInt(tok);
+                    if (!isNaN(n)) excluded.add(n);
+                });
+            }
+
+            const list = [];
+            if (start <= end) {
+                for (let r = start; r <= end; r++) {
+                    if (!excluded.has(r)) list.push(r);
+                }
+            } else {
+                for (let r = start; r >= end; r--) {
+                    if (!excluded.has(r)) list.push(r);
+                }
+            }
+            return list;
+        }
+
+        function buildBlockMatrix(room, block, bIdx) {
+            // In school 3-seat mode, middle block uses 2 seats unless user enables 3 columns
+            const activeColCount = (bIdx === 1 && room.seatsPerBench === 3 && state.deco.showColHeaders === 'show' && !block.forceThreeCols)
+                ? 2
+                : room.seatsPerBench;
+
+            const activeCols = block.columns.slice(0, activeColCount);
+            const colRollArrays = activeCols.map(c => parseColumnRolls(c));
+
+            const maxRolls = Math.max(
+                block.rows || 1,
+                ...colRollArrays.map((arr, idx) => arr.length + (activeCols[idx].bottomSubHeader ? 1 : 0))
+            );
+
+            const matrix = Array.from({ length: maxRolls }, () =>
+                Array.from({ length: activeColCount }, () => ({
+                    text: '',
+                    groupLabel: '',
+                    rollNum: null,
+                    isSubHeader: false,
+                    isShaded: false
+                }))
+            );
+
+            const pattern = room.patternMode || 'zigzag';
+
+            if (pattern === 'vertical') {
+                for (let c = 0; c < activeColCount; c++) {
+                    const rolls = colRollArrays[c];
+                    for (let r = 0; r < rolls.length; r++) {
+                        matrix[r][c] = {
+                            text: toBn(rolls[r]),
+                            groupLabel: activeCols[c].groupLabel,
+                            rollNum: rolls[r],
+                            isSubHeader: false,
+                            isShaded: c === 0
+                        };
+                    }
+                    if (activeCols[c].bottomSubHeader && activeCols[c].bottomSubHeader.trim() !== '') {
+                        const subRow = rolls.length;
+                        if (subRow < maxRolls) {
+                            matrix[subRow][c] = {
+                                text: activeCols[c].bottomSubHeader,
+                                groupLabel: '',
+                                rollNum: null,
+                                isSubHeader: true,
+                                isShaded: false
+                            };
+                        }
+                    }
+                }
+            } else if (pattern === 'zigzag') {
+                // True Diagonal Zigzag (Matches Image 1: Row 0 [Group A, Group B], Row 1 [Group B, Group A]...)
+                const pointers = new Array(activeColCount).fill(0);
+                for (let r = 0; r < maxRolls; r++) {
+                    for (let c = 0; c < activeColCount; c++) {
+                        const streamIdx = activeColCount > 1 ? (c + r) % activeColCount : 0;
+                        const streamRolls = colRollArrays[streamIdx];
+                        const ptr = pointers[streamIdx];
+
+                        if (ptr < streamRolls.length) {
+                            const rollVal = streamRolls[ptr];
+                            pointers[streamIdx]++;
+                            matrix[r][c] = {
+                                text: toBn(rollVal),
+                                groupLabel: activeCols[streamIdx].groupLabel,
+                                rollNum: rollVal,
+                                isSubHeader: false,
+                                isShaded: streamIdx === 0 // Shades Group A diagonally just like Image 1!
+                            };
+                        }
+                    }
+                }
+            } else if (pattern === 'horizontal') {
+                const pointers = new Array(activeColCount).fill(0);
+                for (let r = 0; r < maxRolls; r++) {
+                    for (let c = 0; c < activeColCount; c++) {
+                        const streamIdx = c % activeColCount;
+                        const streamRolls = colRollArrays[streamIdx];
+                        const ptr = pointers[streamIdx];
+                        if (ptr < streamRolls.length) {
+                            const rollVal = streamRolls[ptr];
+                            pointers[streamIdx]++;
+                            matrix[r][c] = {
+                                text: toBn(rollVal),
+                                groupLabel: activeCols[streamIdx].groupLabel,
+                                rollNum: rollVal,
+                                isSubHeader: false,
+                                isShaded: (r % 2 === 0)
+                            };
+                        }
+                    }
+                }
+            }
+
+            // Apply direct click-to-edit cell overrides
+            const overrides = room.overrides || {};
+            for (let r = 0; r < maxRolls; r++) {
+                for (let c = 0; c < activeColCount; c++) {
+                    const key = `${bIdx}-${r}-${c}`;
+                    if (Object.prototype.hasOwnProperty.call(overrides, key)) {
+                        const customVal = overrides[key];
+                        matrix[r][c].text = customVal;
+                        const parsedRoll = toEnInt(customVal);
+                        matrix[r][c].rollNum = !isNaN(parsedRoll) ? parsedRoll : null;
+                    }
+                }
+            }
+
+            return { activeCols, matrix };
+        }
+
+        function computeRoomSummary(room) {
+            const groups = new Map();
+
+            room.blocks.forEach((block, bIdx) => {
+                const { matrix } = buildBlockMatrix(room, block, bIdx);
+                matrix.forEach(row => {
+                    row.forEach(cell => {
+                        if (!cell.isSubHeader && cell.rollNum !== null && cell.text.trim() !== '') {
+                            const label = (cell.groupLabel || '').trim() || 'অন্যান্য';
+                            if (!groups.has(label)) groups.set(label, []);
+                            groups.get(label).push(cell.rollNum);
+                        }
+                    });
+                });
+            });
+
+            const lines = [];
+            let grandTotal = 0;
+
+            groups.forEach((rolls, label) => {
+                if (!rolls.length) return;
+                const minR = Math.min(...rolls);
+                const maxR = Math.max(...rolls);
+                const count = rolls.length;
+                grandTotal += count;
+
+                lines.push({
+                    label,
+                    boardRangeText: `${toBn(minR)} থেকে ${toBn(maxR)} = ${toBn(count)} জন।`,
+                    schoolRangeText: `${padZeroBn(minR)}-${padZeroBn(maxR)}=${toBn(count)} জন।`
+                });
+            });
+
+            return { lines, grandTotal };
+        }
+
+        /* =====================================================================
+           4. RENDER INDIVIDUAL A4 SHEETS (1 ROOM PER A4 PAGE)
+           ===================================================================== */
+        function renderSingleRoomPage(room, roomIdx) {
+            const { school, deco } = state;
+            const summary = computeRoomSummary(room);
+
+            const activeFont = deco.fontPreset === 'custom'
+                ? `'${deco.customFontName || 'Kalpurush'}', 'Tiro Bangla', sans-serif`
+                : deco.fontPreset;
+
+            const inlineVars = `
+                --doc-font: ${activeFont};
+                --doc-scale: ${(deco.fontScale || 100) / 100};
+                --cell-pad-v: ${deco.cellPad || 5}px;
+                --table-gap: ${deco.tableGap || 12}px;
+            `;
+
+            // Logo Positioning
+            const hasLogo = school.showLogo && school.logoDataUrl;
+            const lSize = school.logoSize || 64;
+            let topLeftLogoHTML = '';
+            let watermarkHTML = '';
+            let headerInnerHTML = '';
+
+            const titleLinesHTML = `
+                <div>
+                    <div class="doc-school-name" contenteditable="true" data-school-edit="name">${escapeHtml(school.name)}</div>
+                    <div class="doc-school-address" contenteditable="true" data-school-edit="address">${escapeHtml(school.address)}</div>
+                    <div class="doc-exam-name" contenteditable="true" data-school-edit="examName">${escapeHtml(school.examName)}</div>
+                    <div class="doc-room-title" contenteditable="true" data-room-idx="${roomIdx}" data-room-edit="roomTitle">${escapeHtml(room.roomTitle)}</div>
+                </div>
+            `;
+
+            if (hasLogo && school.logoPosition === 'top-left') {
+                topLeftLogoHTML = `<img src="${school.logoDataUrl}" class="doc-logo-top-left" style="width:${lSize}px; height:${lSize}px;" alt="Logo">`;
+                headerInnerHTML = titleLinesHTML;
+            } else if (hasLogo && school.logoPosition === 'inline-left') {
+                headerInnerHTML = `
+                    <div class="doc-header-inline">
+                        <img src="${school.logoDataUrl}" style="width:${lSize}px; height:${lSize}px; object-fit:contain;" alt="Logo">
+                        ${titleLinesHTML}
+                    </div>
+                `;
+            } else if (hasLogo && school.logoPosition === 'top-center') {
+                headerInnerHTML = `
+                    <div class="doc-header-top-center">
+                        <img src="${school.logoDataUrl}" style="width:${lSize}px; height:${lSize}px; object-fit:contain;" alt="Logo">
+                        ${titleLinesHTML}
+                    </div>
+                `;
+            } else if (hasLogo && school.logoPosition === 'watermark') {
+                const opacity = (school.watermarkOpacity || 12) / 100;
+                watermarkHTML = `<img src="${school.logoDataUrl}" class="room-watermark" style="width:${lSize * 3.2}px; height:${lSize * 3.2}px; opacity:${opacity};" alt="Watermark">`;
+                headerInnerHTML = titleLinesHTML;
+            } else {
+                headerInnerHTML = titleLinesHTML;
+            }
+
+            // Desk Columns HTML
+            const blocksHTML = room.blocks.map((block, bIdx) => {
+                const { activeCols, matrix } = buildBlockMatrix(room, block, bIdx);
+
+                const colClasses = ['block-col'];
+                if (room.staggeredLayout && bIdx < 2) colClasses.push('stagger-down');
+                if (bIdx === 1 && activeCols.length === 2 && room.seatsPerBench === 3) colClasses.push('narrow-mid');
+
+                const theadHTML = deco.showColHeaders === 'show'
+                    ? `<thead><tr>${activeCols.map((col, cIdx) => `
+                        <th contenteditable="true"
+                            data-room-idx="${roomIdx}"
+                            data-b="${bIdx}"
+                            data-c="${cIdx}"
+                            data-col-header-edit="true">${nl2br(col.header)}</th>
+                    `).join('')}</tr></thead>`
+                    : '';
+
+                const tbodyHTML = matrix.map((row, rIdx) => {
+                    const tds = row.map((cell, cIdx) => {
+                        const tdClasses = [];
+                        if (cell.isSubHeader) tdClasses.push('cell-sub-header');
+                        if (deco.zigzagShade && cell.isShaded && cell.text && !cell.isSubHeader) {
+                            tdClasses.push('zigzag-shaded-cell');
+                        }
+
+                        return `
+                            <td class="${tdClasses.join(' ')}"
+                                contenteditable="true"
+                                data-room-idx="${roomIdx}"
+                                data-b="${bIdx}"
+                                data-r="${rIdx}"
+                                data-c="${cIdx}"
+                                data-cell-edit="true">${nl2br(cell.text)}</td>
+                        `;
+                    }).join('');
+                    return `<tr>${tds}</tr>`;
+                }).join('');
+
+                return `
+                    <div class="${colClasses.join(' ')}">
+                        <table class="seat-table ${deco.tableDeco}">
+                            ${theadHTML}
+                            <tbody>${tbodyHTML}</tbody>
+                        </table>
+                    </div>
+                `;
+            }).join('');
+
+            // Summary & Signature Area
+            const bullet = deco.bulletIcon ? `${escapeHtml(deco.bulletIcon)} ` : '';
+            let footerHTML = '';
+
+            if (deco.summaryStyle === 'board-bullets') {
+                const boardRows = summary.lines.map(l => `
+                    <tr>
+                        <td>${bullet}${escapeHtml(l.label)}</td>
+                        <td class="summary-right">${escapeHtml(l.boardRangeText)}</td>
+                    </tr>
+                `).join('');
+
+                footerHTML = `
+                    <div class="doc-footer-area">
+                        <table class="board-summary-table">
+                            <tbody>
+                                ${boardRows}
+                                <tr>
+                                    <td></td>
+                                    <td class="summary-right" style="font-weight:700; font-size:calc(16.5px * var(--doc-scale));">মোট = ${toBn(summary.grandTotal)} জন।</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                        <div class="signature-wrap">
+                            <div class="signature-block">
+                                <div class="sig-name" contenteditable="true" data-school-edit="principalName">${escapeHtml(school.principalName)}</div>
+                                <div contenteditable="true" data-school-edit="principalDetails">${nl2br(school.principalDetails)}</div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            } else {
+                const schoolRows = summary.lines.map(l => `
+                    <tr>
+                        <td>${bullet}${escapeHtml(l.label)}</td>
+                        <td class="colon">:</td>
+                        <td>${escapeHtml(l.schoolRangeText)}</td>
+                    </tr>
+                `).join('');
+
+                footerHTML = `
+                    <div class="doc-footer-area">
+                        <div class="school-footer-flex">
+                            <table class="school-summary-table">
+                                <tbody>
+                                    ${schoolRows}
+                                    <tr style="font-weight:700;">
+                                        <td>মোট</td>
+                                        <td class="colon">:</td>
+                                        <td style="text-align:right;">=${toBn(summary.grandTotal)} জন।</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                            <div class="signature-block">
+                                <div class="sig-name" contenteditable="true" data-school-edit="principalName">${escapeHtml(school.principalName)}</div>
+                                <div contenteditable="true" data-school-edit="principalDetails">${nl2br(school.principalDetails)}</div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }
+
+            return `
+                <div class="a4-sheet" style="${inlineVars}">
+                    <div class="room-frame ${deco.outerFrame ? '' : 'no-outer-border'}">
+                        ${watermarkHTML}
+                        <div class="room-content-layer">
+                            <div>
+                                <div class="doc-header">
+                                    ${topLeftLogoHTML}
+                                    ${headerInnerHTML}
+                                </div>
+                                <div class="seat-blocks-row">
+                                    ${blocksHTML}
+                                </div>
+                            </div>
+                            ${footerHTML}
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function renderPreview() {
+            const mount = document.getElementById('sheetsMount');
+            const statsLabel = document.getElementById('globalStatsLabel');
+            const { rooms } = state;
+
+            let totalExaminees = 0;
+            rooms.forEach(r => { totalExaminees += computeRoomSummary(r).grandTotal; });
+            statsLabel.textContent = `মোট কক্ষ: ${toBn(rooms.length)}টি (${toBn(rooms.length)} পেজ) • মোট পরীক্ষার্থী: ${toBn(totalExaminees)} জন`;
+
+            mount.innerHTML = rooms.map((r, idx) => renderSingleRoomPage(r, idx)).join('');
+            bindDirectPreviewEditing();
+        }
+
+        function bindDirectPreviewEditing() {
+            const mount = document.getElementById('sheetsMount');
+
+            mount.querySelectorAll('[data-cell-edit="true"]').forEach(cell => {
+                cell.addEventListener('blur', (e) => {
+                    const rIdxRoom = parseInt(e.target.dataset.roomIdx, 10);
+                    const b = e.target.dataset.b;
+                    const r = e.target.dataset.r;
+                    const c = e.target.dataset.c;
+                    const newText = e.target.innerText.trim();
+
+                    const room = state.rooms[rIdxRoom];
+                    if (!room.overrides) room.overrides = {};
+                    room.overrides[`${b}-${r}-${c}`] = newText;
+
+                    saveState();
+                    renderPreview();
+                    showToast('সেল আপডেট হয়েছে!');
+                });
+            });
+
+            mount.querySelectorAll('[data-col-header-edit="true"]').forEach(th => {
+                th.addEventListener('blur', (e) => {
+                    const rIdxRoom = parseInt(e.target.dataset.roomIdx, 10);
+                    const b = parseInt(e.target.dataset.b, 10);
+                    const c = parseInt(e.target.dataset.c, 10);
+                    state.rooms[rIdxRoom].blocks[b].columns[c].header = e.target.innerText.trim();
+                    saveState();
+                    renderSidebar();
+                });
+            });
+
+            mount.querySelectorAll('[data-room-edit="roomTitle"]').forEach(el => {
+                el.addEventListener('blur', (e) => {
+                    const rIdxRoom = parseInt(e.target.dataset.roomIdx, 10);
+                    state.rooms[rIdxRoom].roomTitle = e.target.innerText.trim();
+                    saveState();
+                    renderSidebar();
+                });
+            });
+
+            mount.querySelectorAll('[data-school-edit]').forEach(el => {
+                el.addEventListener('blur', (e) => {
+                    const key = e.target.dataset.schoolEdit;
+                    state.school[key] = e.target.innerText.trim();
+                    saveState();
+                    renderSidebar();
+                });
+            });
+        }
+
+        /* =====================================================================
+           5. RENDER SIDEBAR CONTROLS
+           ===================================================================== */
+        function renderSidebar() {
+            const { school, deco } = state;
+
+            // Highlight active preset card
+            document.getElementById('loadBoardPresetBtn').classList.toggle('active', state.presetType === 'board');
+            document.getElementById('loadSchoolPresetBtn').classList.toggle('active', state.presetType === 'school');
+
+            // Sync Tab 2
+            document.getElementById('schoolNameInput').value = school.name;
+            document.getElementById('schoolAddressInput').value = school.address;
+            document.getElementById('examNameInput').value = school.examName;
+            document.getElementById('principalNameInput').value = school.principalName;
+            document.getElementById('principalDetailsInput').value = school.principalDetails;
+            document.getElementById('showLogoCheck').checked = !!school.showLogo;
+            document.getElementById('logoPositionSelect').value = school.logoPosition || 'top-left';
+            document.getElementById('logoSizeRange').value = school.logoSize || 64;
+            document.getElementById('logoSizeVal').textContent = school.logoSize || 64;
+            document.getElementById('watermarkOpacityRange').value = school.watermarkOpacity || 12;
+            document.getElementById('watermarkOpacityVal').textContent = school.watermarkOpacity || 12;
+            document.getElementById('watermarkOpacityGroup').style.display = school.logoPosition === 'watermark' ? 'block' : 'none';
+
+            const thumb = document.getElementById('logoThumb');
+            thumb.innerHTML = school.logoDataUrl
+                ? `<img src="${school.logoDataUrl}" alt="Logo">`
+                : `<span style="font-size:11px; color:#64748b;">লোগো</span>`;
+
+            // Sync Tab 3
+            document.getElementById('tableDecoSelect').value = deco.tableDeco || 'deco-double';
+            document.getElementById('showColHeadersSelect').value = deco.showColHeaders || 'hide';
+            document.getElementById('zigzagShadeCheck').checked = !!deco.zigzagShade;
+            document.getElementById('outerFrameCheck').checked = !!deco.outerFrame;
+            document.getElementById('summaryStyleSelect').value = deco.summaryStyle || 'board-bullets';
+            document.getElementById('bulletIconSelect').value = deco.bulletIcon !== undefined ? deco.bulletIcon : '➢';
+            document.getElementById('fontFamilySelect').value = deco.fontPreset;
+            document.getElementById('customFontInputGroup').style.display = deco.fontPreset === 'custom' ? 'block' : 'none';
+            document.getElementById('customFontNameInput').value = deco.customFontName || '';
+            document.getElementById('fontScaleRange').value = deco.fontScale || 100;
+            document.getElementById('fontScaleVal').textContent = deco.fontScale || 100;
+            document.getElementById('cellPadRange').value = deco.cellPad || 5;
+            document.getElementById('cellPadVal').textContent = deco.cellPad || 5;
+            document.getElementById('tableGapRange').value = deco.tableGap || 12;
+            document.getElementById('tableGapVal').textContent = deco.tableGap || 12;
+
+            // Sync Tab 1: Room Pills & Active Room Editor
+            if (state.activeRoomIdx >= state.rooms.length) {
+                state.activeRoomIdx = Math.max(0, state.rooms.length - 1);
+            }
+
+            const pillsMount = document.getElementById('roomPillsMount');
+            pillsMount.innerHTML = state.rooms.map((r, i) => `
+                <button type="button" class="room-pill ${i === state.activeRoomIdx ? 'active' : ''}" data-r-idx="${i}">
+                    ${escapeHtml(r.roomTitle || `কক্ষ ${i + 1}`)}
+                </button>
+            `).join('');
+
+            pillsMount.querySelectorAll('.room-pill').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    state.activeRoomIdx = parseInt(btn.dataset.rIdx, 10);
+                    renderSidebar();
+                });
+            });
+
+            const room = state.rooms[state.activeRoomIdx];
+            const activeMount = document.getElementById('activeRoomMount');
+            if (!room) { activeMount.innerHTML = ''; return; }
+
+            const overrideCount = Object.keys(room.overrides || {}).length;
+
+            const blocksHTML = room.blocks.map((block, bIdx) => {
+                const activeColCount = (bIdx === 1 && room.seatsPerBench === 3 && state.deco.showColHeaders === 'show' && !block.forceThreeCols)
+                    ? 2
+                    : room.seatsPerBench;
+
+                const subColsHTML = block.columns.slice(0, activeColCount).map((col, cIdx) => {
+                    const count = parseColumnRolls(col).length;
+                    return `
+                        <div class="subcol-box">
+                            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.3rem;">
+                                <span style="font-size:0.8rem; font-weight:700; color:var(--primary);">গ্রুপ / আসন ${toBn(cIdx + 1)}</span>
+                                <span class="badge-mono">রোল: ${toBn(count)}টি</span>
+                            </div>
+                            <div class="${deco.showColHeaders === 'show' ? 'grid-2' : ''}" style="margin-bottom:0.4rem;">
+                                ${deco.showColHeaders === 'show' ? `
+                                    <div>
+                                        <label>কলাম হেডার</label>
+                                        <input type="text" data-b="${bIdx}" data-c="${cIdx}" data-col-field="header" value="${escapeHtml(col.header.replace(/\n/g, ' '))}">
+                                    </div>
+                                ` : ''}
+                                <div>
+                                    <label>প্রতিষ্ঠান / শ্রেণি ও শিফট (নিচের হিসাবের জন্য)</label>
+                                    <input type="text" data-b="${bIdx}" data-c="${cIdx}" data-col-field="groupLabel" value="${escapeHtml(col.groupLabel)}">
+                                </div>
+                            </div>
+                            <div class="grid-3" style="margin-bottom:0.35rem;">
+                                <div>
+                                    <label>শুরুর রোল</label>
+                                    <input type="text" data-b="${bIdx}" data-c="${cIdx}" data-col-field="startRoll" value="${escapeHtml(col.startRoll)}">
+                                </div>
+                                <div>
+                                    <label>শেষ রোল</label>
+                                    <input type="text" data-b="${bIdx}" data-c="${cIdx}" data-col-field="endRoll" value="${escapeHtml(col.endRoll)}">
+                                </div>
+                                <div>
+                                    <label>বাদ রোল (কমা দিয়ে)</label>
+                                    <input type="text" data-b="${bIdx}" data-c="${cIdx}" data-col-field="excludedRolls" value="${escapeHtml(col.excludedRolls)}" placeholder="যেমন: ৬, ৭">
+                                </div>
+                            </div>
+                            ${room.patternMode === 'vertical' && deco.showColHeaders === 'show' ? `
+                                <div>
+                                    <label>নিচের সাব-হেডার (ঐচ্ছিক, যেমন: ৪র্থ দি-১)</label>
+                                    <input type="text" data-b="${bIdx}" data-c="${cIdx}" data-col-field="bottomSubHeader" value="${escapeHtml((col.bottomSubHeader || '').replace(/\n/g, ' '))}">
+                                </div>
+                            ` : ''}
+                        </div>
+                    `;
+                }).join('');
+
+                return `
+                    <div class="block-editor">
+                        <div class="block-editor-head">
+                            <span>${escapeHtml(block.name)}</span>
+                            <div style="display:flex; align-items:center; gap:0.4rem;">
+                                ${bIdx === 1 && room.seatsPerBench === 3 && deco.showColHeaders === 'show' ? `
+                                    <label class="checkbox-label" style="font-size:0.75rem;">
+                                        <input type="checkbox" data-force-three="${bIdx}" ${block.forceThreeCols ? 'checked' : ''}> ৩ কলাম
+                                    </label>
+                                ` : ''}
+                                <label style="margin:0; font-size:0.76rem;">বেঞ্চ সংখ্যা:</label>
+                                <input type="number" min="1" max="22" value="${block.rows}" data-block-rows="${bIdx}" style="width:52px; padding:0.15rem 0.3rem; font-size:0.8rem;">
+                            </div>
+                        </div>
+                        ${subColsHTML}
+                    </div>
+                `;
+            }).join('');
+
+            activeMount.innerHTML = `
+                <div class="card">
+                    <div class="card-header">
+                        <span>কক্ষের আসন বিন্যাস ও Zigzag সেটিংস</span>
+                        <div style="display:flex; gap:0.35rem;">
+                            ${overrideCount > 0 ? `<button type="button" class="btn btn-outline btn-xs" id="clearOverridesBtn">ম্যানুয়াল এডিট মুছুন (${toBn(overrideCount)})</button>` : ''}
+                            ${state.rooms.length > 1 ? `<button type="button" class="btn btn-danger-soft btn-xs" id="deleteRoomBtn">কক্ষ মুছুন</button>` : ''}
+                        </div>
+                    </div>
+
+                    <div class="grid-2 form-group">
+                        <div>
+                            <label>কক্ষ নম্বর / শিরোনাম</label>
+                            <input type="text" id="roomTitleInput" value="${escapeHtml(room.roomTitle)}">
+                        </div>
+                        <div>
+                            <label>প্রতি বেঞ্চে আসন সংখ্যা</label>
+                            <select id="seatsPerBenchSelect">
+                                <option value="1" ${room.seatsPerBench === 1 ? 'selected' : ''}>১ জন প্রতি বেঞ্চে</option>
+                                <option value="2" ${room.seatsPerBench === 2 ? 'selected' : ''}>২ জন প্রতি বেঞ্চে (বাম-ডান)</option>
+                                <option value="3" ${room.seatsPerBench === 3 ? 'selected' : ''}>৩ জন প্রতি বেঞ্চে (বাম-মাঝ-ডান)</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>রোল সাজানোর পদ্ধতি (Seating Pattern)</label>
+                        <div class="pattern-selector">
+                            <div class="pattern-option ${room.patternMode === 'zigzag' ? 'active' : ''}" data-pattern="zigzag">
+                                <strong>Zigzag পদ্ধতি</strong>
+                                <span>কোনাকুনি অদলবদল</span>
+                            </div>
+                            <div class="pattern-option ${room.patternMode === 'vertical' ? 'active' : ''}" data-pattern="vertical">
+                                <strong>কলাম অনুযায়ী</strong>
+                                <span>উপর থেকে নিচ</span>
+                            </div>
+                            <div class="pattern-option ${room.patternMode === 'horizontal' ? 'active' : ''}" data-pattern="horizontal">
+                                <strong>বেঞ্চ অনুযায়ী</strong>
+                                <span>পাশাপাশি ক্রমান্বয়ে</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="checkbox-label">
+                            <input type="checkbox" id="staggeredLayoutCheck" ${room.staggeredLayout ? 'checked' : ''}> বাম ও মাঝের সারণি নিচে নামিয়ে রাখুন (স্ট্যাগার্ড লেআউট)
+                        </label>
+                    </div>
+                </div>
+
+                ${blocksHTML}
+            `;
+
+            // Bind Active Room Controls
+            document.getElementById('roomTitleInput').addEventListener('input', (e) => {
+                room.roomTitle = e.target.value;
+                const activePill = pillsMount.querySelector('.room-pill.active');
+                if (activePill) activePill.textContent = room.roomTitle || 'কক্ষ';
+                saveState();
+                renderPreview();
+            });
+
+            document.getElementById('seatsPerBenchSelect').addEventListener('change', (e) => {
+                room.seatsPerBench = parseInt(e.target.value, 10);
+                room.blocks.forEach(blk => {
+                    while (blk.columns.length < 3) {
+                        blk.columns.push({
+                            header: `শ্রেণি\nক-${blk.columns.length + 1}`,
+                            groupLabel: 'অতিরিক্ত গ্রুপ—',
+                            startRoll: '101',
+                            endRoll: '108',
+                            excludedRolls: '',
+                            bottomSubHeader: ''
+                        });
+                    }
+                });
+                saveState();
+                renderSidebar();
+                renderPreview();
+            });
+
+            activeMount.querySelectorAll('.pattern-option').forEach(opt => {
+                opt.addEventListener('click', () => {
+                    room.patternMode = opt.dataset.pattern;
+                    saveState();
+                    renderSidebar();
+                    renderPreview();
+                });
+            });
+
+            document.getElementById('staggeredLayoutCheck').addEventListener('change', (e) => {
+                room.staggeredLayout = e.target.checked;
+                saveState();
+                renderPreview();
+            });
+
+            const clearOverridesBtn = document.getElementById('clearOverridesBtn');
+            if (clearOverridesBtn) {
+                clearOverridesBtn.addEventListener('click', () => {
+                    room.overrides = {};
+                    saveState();
+                    renderSidebar();
+                    renderPreview();
+                    showToast('ম্যানুয়াল সেল এডিট মুছে ফেলা হয়েছে।');
+                });
+            }
+
+            const deleteRoomBtn = document.getElementById('deleteRoomBtn');
+            if (deleteRoomBtn) {
+                deleteRoomBtn.addEventListener('click', () => {
+                    state.rooms.splice(state.activeRoomIdx, 1);
+                    state.activeRoomIdx = Math.max(0, state.activeRoomIdx - 1);
+                    saveState();
+                    renderSidebar();
+                    renderPreview();
+                    showToast('কক্ষটি মুছে ফেলা হয়েছে।');
+                });
+            }
+
+            activeMount.querySelectorAll('input[data-force-three]').forEach(chk => {
+                chk.addEventListener('change', (e) => {
+                    const bIdx = parseInt(e.target.dataset.forceThree, 10);
+                    room.blocks[bIdx].forceThreeCols = e.target.checked;
+                    saveState();
+                    renderSidebar();
+                    renderPreview();
+                });
+            });
+
+            activeMount.querySelectorAll('input[data-block-rows]').forEach(inp => {
+                inp.addEventListener('input', (e) => {
+                    const bIdx = parseInt(e.target.dataset.blockRows, 10);
+                    const val = parseInt(e.target.value, 10);
+                    if (!isNaN(val) && val >= 1 && val <= 25) {
+                        room.blocks[bIdx].rows = val;
+                        saveState();
+                        renderPreview();
+                    }
+                });
+            });
+
+            activeMount.querySelectorAll('input[data-col-field]').forEach(inp => {
+                inp.addEventListener('input', (e) => {
+                    const bIdx = parseInt(e.target.dataset.b, 10);
+                    const cIdx = parseInt(e.target.dataset.c, 10);
+                    const field = e.target.dataset.colField;
+                    let val = e.target.value;
+
+                    if (field === 'header' || field === 'bottomSubHeader') {
+                        val = val.replace(/\s+/, '\n');
+                    }
+                    room.blocks[bIdx].columns[cIdx][field] = val;
+
+                    const badge = e.target.closest('.subcol-box').querySelector('.badge-mono');
+                    if (badge) {
+                        badge.textContent = `রোল: ${toBn(parseColumnRolls(room.blocks[bIdx].columns[cIdx]).length)}টি`;
+                    }
+                    saveState();
+                    renderPreview();
+                });
+            });
+        }
+
+        /* =====================================================================
+           6. REAL .DOCX GENERATOR (USING DOCX.JS WITH 1 A4 PAGE PER ROOM)
+           ===================================================================== */
+        async function dataUrlToUint8Array(dataUrl) {
+            const res = await fetch(dataUrl);
+            const buf = await res.arrayBuffer();
+            return new Uint8Array(buf);
+        }
+
+        async function exportRealDocx() {
+            if (!window.docx) {
+                showToast('DOCX লাইব্রেরি লোড হচ্ছে, অনুগ্রহ করে একটু পর আবার চেষ্টা করুন।');
+                return;
+            }
+
+            showToast('Word (.docx) ফাইল তৈরি হচ্ছে...');
+
+            const {
+                Document, Packer, Paragraph, TextRun, Table, TableRow, TableCell,
+                WidthType, AlignmentType, BorderStyle, VerticalAlign, ImageRun, ShadingType
+            } = window.docx;
+
+            const { school, deco, rooms } = state;
+            const docFont = deco.fontPreset === 'custom'
+                ? (deco.customFontName || 'Kalpurush')
+                : deco.fontPreset.replace(/['"]/g, '').split(',')[0];
+
+            const isDoubleBorder = deco.tableDeco === 'deco-double';
+            const cellBorderStyle = isDoubleBorder
+                ? BorderStyle.DOUBLE
+                : (deco.tableDeco === 'deco-dashed' ? BorderStyle.DASHED : BorderStyle.SINGLE);
+            const cellBorderSize = isDoubleBorder ? 8 : (deco.tableDeco === 'deco-thick-outer' ? 8 : 6);
+
+            let logoBytes = null;
+            if (school.showLogo && school.logoDataUrl) {
+                try {
+                    logoBytes = await dataUrlToUint8Array(school.logoDataUrl);
+                } catch (err) {
+                    console.warn('Logo conversion failed for docx:', err);
+                }
+            }
+
+            const docChildren = [];
+
+            rooms.forEach((room, roomIdx) => {
+                const summary = computeRoomSummary(room);
+                const pageBreak = roomIdx > 0;
+
+                // 1. Header Section (with optional Logo)
+                const headerParas = [
+                    new Paragraph({
+                        alignment: AlignmentType.CENTER,
+                        spacing: { after: 40 },
+                        children: [new TextRun({ text: school.name, bold: true, size: 32, font: docFont })]
+                    }),
+                    new Paragraph({
+                        alignment: AlignmentType.CENTER,
+                        spacing: { after: 40 },
+                        children: [new TextRun({ text: school.address, bold: true, size: 25, font: docFont })]
+                    }),
+                    new Paragraph({
+                        alignment: AlignmentType.CENTER,
+                        spacing: { after: 40 },
+                        children: [new TextRun({ text: school.examName, bold: true, size: 27, font: docFont })]
+                    }),
+                    new Paragraph({
+                        alignment: AlignmentType.CENTER,
+                        spacing: { after: 140 },
+                        children: [new TextRun({ text: room.roomTitle, bold: true, size: 38, font: docFont })]
+                    })
+                ];
+
+                if (logoBytes && (school.logoPosition === 'top-left' || school.logoPosition === 'inline-left')) {
+                    const lDim = Math.min(72, school.logoSize || 64);
+                    const noBorder = { style: BorderStyle.NONE, size: 0, color: 'FFFFFF' };
+                    const noBorders = { top: noBorder, bottom: noBorder, left: noBorder, right: noBorder };
+
+                    docChildren.push(
+                        new Table({
+                            width: { size: 100, type: WidthType.PERCENTAGE },
+                            borders: noBorders,
+                            rows: [
+                                new TableRow({
+                                    children: [
+                                        new TableCell({
+                                            width: { size: 16, type: WidthType.PERCENTAGE },
+                                            borders: noBorders,
+                                            verticalAlign: VerticalAlign.CENTER,
+                                            children: [
+                                                new Paragraph({
+                                                    pageBreakBefore: pageBreak,
+                                                    alignment: AlignmentType.LEFT,
+                                                    children: [
+                                                        new ImageRun({
+                                                            data: logoBytes,
+                                                            transformation: { width: lDim, height: lDim }
+                                                        })
+                                                    ]
+                                                })
+                                            ]
+                                        }),
+                                        new TableCell({
+                                            width: { size: 84, type: WidthType.PERCENTAGE },
+                                            borders: noBorders,
+                                            verticalAlign: VerticalAlign.CENTER,
+                                            children: headerParas
+                                        })
+                                    ]
+                                })
+                            ]
+                        })
+                    );
+                } else {
+                    if (logoBytes && school.logoPosition === 'top-center') {
+                        const lDim = Math.min(72, school.logoSize || 64);
+                        docChildren.push(
+                            new Paragraph({
+                                pageBreakBefore: pageBreak,
+                                alignment: AlignmentType.CENTER,
+                                spacing: { after: 60 },
+                                children: [
+                                    new ImageRun({
+                                        data: logoBytes,
+                                        transformation: { width: lDim, height: lDim }
+                                    })
+                                ]
+                            })
+                        );
+                        docChildren.push(...headerParas);
+                    } else {
+                        if (pageBreak) {
+                            headerParas[0] = new Paragraph({
+                                pageBreakBefore: true,
+                                alignment: AlignmentType.CENTER,
+                                spacing: { after: 40 },
+                                children: [new TextRun({ text: school.name, bold: true, size: 32, font: docFont })]
+                            });
+                        }
+                        docChildren.push(...headerParas);
+                    }
+                }
+
+                // 2. Three Side-by-Side Desk Column Tables inside a Borderless Layout Wrapper Table
+                const blockTables = room.blocks.map((block, bIdx) => {
+                    const { activeCols, matrix } = buildBlockMatrix(room, block, bIdx);
+                    const tRows = [];
+
+                    if (deco.showColHeaders === 'show') {
+                        tRows.push(
+                            new TableRow({
+                                children: activeCols.map(col =>
+                                    new TableCell({
+                                        verticalAlign: VerticalAlign.CENTER,
+                                        borders: {
+                                            top: { style: cellBorderStyle, size: cellBorderSize, color: '000000' },
+                                            bottom: { style: cellBorderStyle, size: cellBorderSize, color: '000000' },
+                                            left: { style: cellBorderStyle, size: cellBorderSize, color: '000000' },
+                                            right: { style: cellBorderStyle, size: cellBorderSize, color: '000000' }
+                                        },
+                                        children: col.header.split('\n').map(line =>
+                                            new Paragraph({
+                                                alignment: AlignmentType.CENTER,
+                                                spacing: { before: 20, after: 20 },
+                                                children: [new TextRun({ text: line, bold: true, size: 22, font: docFont })]
+                                            })
+                                        )
+                                    })
+                                )
+                            })
+                        );
+                    }
+
+                    matrix.forEach(row => {
+                        tRows.push(
+                            new TableRow({
+                                children: row.map(cell => {
+                                    const shouldShade = deco.zigzagShade && cell.isShaded && cell.text && !cell.isSubHeader;
+                                    return new TableCell({
+                                        verticalAlign: VerticalAlign.CENTER,
+                                        shading: shouldShade
+                                            ? { type: ShadingType.CLEAR, color: 'auto', fill: 'D9D9D9' }
+                                            : undefined,
+                                        borders: {
+                                            top: { style: cellBorderStyle, size: cellBorderSize, color: '000000' },
+                                            bottom: { style: cellBorderStyle, size: cellBorderSize, color: '000000' },
+                                            left: { style: cellBorderStyle, size: cellBorderSize, color: '000000' },
+                                            right: { style: cellBorderStyle, size: cellBorderSize, color: '000000' }
+                                        },
+                                        children: (cell.text || ' ').split('\n').map(line =>
+                                            new Paragraph({
+                                                alignment: AlignmentType.CENTER,
+                                                spacing: { before: 45, after: 45 },
+                                                children: [
+                                                    new TextRun({
+                                                        text: line,
+                                                        bold: isDoubleBorder || cell.isSubHeader,
+                                                        size: isDoubleBorder ? 25 : 23,
+                                                        font: docFont
+                                                    })
+                                                ]
+                                            })
+                                        )
+                                    });
+                                })
+                            })
+                        );
+                    });
+
+                    const colChildren = [];
+                    if (room.staggeredLayout && bIdx < 2) {
+                        colChildren.push(new Paragraph({ spacing: { after: 420 }, children: [] }));
+                    }
+                    colChildren.push(
+                        new Table({
+                            width: { size: 100, type: WidthType.PERCENTAGE },
+                            rows: tRows
+                        })
+                    );
+                    return colChildren;
+                });
+
+                const noBorder = { style: BorderStyle.NONE, size: 0, color: 'FFFFFF' };
+                const spacerCell = (pct) => new TableCell({
+                    width: { size: pct, type: WidthType.PERCENTAGE },
+                    borders: { top: noBorder, bottom: noBorder, left: noBorder, right: noBorder },
+                    children: [new Paragraph({ children: [] })]
+                });
+
+                docChildren.push(
+                    new Table({
+                        width: { size: 100, type: WidthType.PERCENTAGE },
+                        borders: { top: noBorder, bottom: noBorder, left: noBorder, right: noBorder, insideH: noBorder, insideV: noBorder },
+                        rows: [
+                            new TableRow({
+                                children: [
+                                    new TableCell({
+                                        width: { size: 32, type: WidthType.PERCENTAGE },
+                                        borders: { top: noBorder, bottom: noBorder, left: noBorder, right: noBorder },
+                                        children: blockTables[0]
+                                    }),
+                                    spacerCell(2),
+                                    new TableCell({
+                                        width: { size: 32, type: WidthType.PERCENTAGE },
+                                        borders: { top: noBorder, bottom: noBorder, left: noBorder, right: noBorder },
+                                        children: blockTables[1]
+                                    }),
+                                    spacerCell(2),
+                                    new TableCell({
+                                        width: { size: 32, type: WidthType.PERCENTAGE },
+                                        borders: { top: noBorder, bottom: noBorder, left: noBorder, right: noBorder },
+                                        children: blockTables[2]
+                                    })
+                                ]
+                            })
+                        ]
+                    })
+                );
+
+                docChildren.push(new Paragraph({ spacing: { after: 160 }, children: [] }));
+
+                // 3. Summary Table
+                const bullet = deco.bulletIcon ? `${deco.bulletIcon} ` : '';
+                const sumRows = summary.lines.map(l =>
+                    new TableRow({
+                        children: [
+                            new TableCell({
+                                width: { size: 58, type: WidthType.PERCENTAGE },
+                                borders: { top: noBorder, bottom: noBorder, left: noBorder, right: noBorder },
+                                children: [
+                                    new Paragraph({
+                                        spacing: { before: 20, after: 20 },
+                                        children: [new TextRun({ text: `${bullet}${l.label}`, size: 24, font: docFont })]
+                                    })
+                                ]
+                            }),
+                            new TableCell({
+                                width: { size: 42, type: WidthType.PERCENTAGE },
+                                borders: { top: noBorder, bottom: noBorder, left: noBorder, right: noBorder },
+                                children: [
+                                    new Paragraph({
+                                        alignment: AlignmentType.RIGHT,
+                                        spacing: { before: 20, after: 20 },
+                                        children: [
+                                            new TextRun({
+                                                text: deco.summaryStyle === 'board-bullets' ? l.boardRangeText : `: ${l.schoolRangeText}`,
+                                                size: 24,
+                                                font: docFont
+                                            })
+                                        ]
+                                    })
+                                ]
+                            })
+                        ]
+                    })
+                );
+
+                sumRows.push(
+                    new TableRow({
+                        children: [
+                            new TableCell({
+                                width: { size: 58, type: WidthType.PERCENTAGE },
+                                borders: { top: noBorder, bottom: noBorder, left: noBorder, right: noBorder },
+                                children: [new Paragraph({ children: [] })]
+                            }),
+                            new TableCell({
+                                width: { size: 42, type: WidthType.PERCENTAGE },
+                                borders: { top: noBorder, bottom: noBorder, left: noBorder, right: noBorder },
+                                children: [
+                                    new Paragraph({
+                                        alignment: AlignmentType.RIGHT,
+                                        spacing: { before: 30, after: 30 },
+                                        children: [
+                                            new TextRun({
+                                                text: `মোট = ${toBn(summary.grandTotal)} জন।`,
+                                                bold: true,
+                                                size: 25,
+                                                font: docFont
+                                            })
+                                        ]
+                                    })
+                                ]
+                            })
+                        ]
+                    })
+                );
+
+                docChildren.push(
+                    new Table({
+                        width: { size: 100, type: WidthType.PERCENTAGE },
+                        borders: { top: noBorder, bottom: noBorder, left: noBorder, right: noBorder, insideH: noBorder, insideV: noBorder },
+                        rows: sumRows
+                    })
+                );
+
+                // 4. Bottom-Right Signature Block
+                const sigParas = [
+                    new Paragraph({
+                        alignment: AlignmentType.CENTER,
+                        spacing: { before: 180, after: 20 },
+                        children: [new TextRun({ text: school.principalName, bold: true, size: 25, font: docFont })]
+                    }),
+                    ...school.principalDetails.split('\n').map(line =>
+                        new Paragraph({
+                            alignment: AlignmentType.CENTER,
+                            spacing: { before: 15, after: 15 },
+                            children: [new TextRun({ text: line, size: 23, font: docFont })]
+                        })
+                    )
+                ];
+
+                docChildren.push(
+                    new Table({
+                        width: { size: 100, type: WidthType.PERCENTAGE },
+                        borders: { top: noBorder, bottom: noBorder, left: noBorder, right: noBorder, insideH: noBorder, insideV: noBorder },
+                        rows: [
+                            new TableRow({
+                                children: [
+                                    new TableCell({
+                                        width: { size: 52, type: WidthType.PERCENTAGE },
+                                        borders: { top: noBorder, bottom: noBorder, left: noBorder, right: noBorder },
+                                        children: [new Paragraph({ children: [] })]
+                                    }),
+                                    new TableCell({
+                                        width: { size: 48, type: WidthType.PERCENTAGE },
+                                        borders: { top: noBorder, bottom: noBorder, left: noBorder, right: noBorder },
+                                        children: sigParas
+                                    })
+                                ]
+                            })
+                        ]
+                    })
+                );
+            });
+
+            const doc = new Document({
+                sections: [
+                    {
+                        properties: {
+                            page: {
+                                size: { width: 11906, height: 16838 }, // Strict A4 Portrait (210mm x 297mm in twips)
+                                margin: { top: 680, bottom: 680, left: 720, right: 720 }
+                            }
+                        },
+                        children: docChildren
+                    }
+                ]
+            });
+
+            const blob = await Packer.toBlob(doc);
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `Exam_Seat_Plan_${new Date().toISOString().slice(0, 10)}.docx`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+            showToast('আসল Word (.docx) ফাইল ডাউনলোড সম্পন্ন হয়েছে!');
+        }
+
+        /* =====================================================================
+           7. INITIALIZATION & GLOBAL EVENT LISTENERS
+           ===================================================================== */
+        function initApp() {
+            // Navigation Tabs
+            document.querySelectorAll('.nav-tab').forEach(tab => {
+                tab.addEventListener('click', () => {
+                    document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+                    document.querySelectorAll('.tab-pane').forEach(p => p.classList.remove('active'));
+                    tab.classList.add('active');
+                    document.getElementById(tab.dataset.tab).classList.add('active');
+                });
+            });
+
+            // Dark / Light Mode
+            const applyTheme = (t) => {
+                document.documentElement.setAttribute('data-theme', t);
+                document.getElementById('themeToggleBtn').textContent = t === 'dark' ? '☀️ লাইট মোড' : '🌙 ডার্ক মোড';
+            };
+            applyTheme(state.theme || 'light');
+            document.getElementById('themeToggleBtn').addEventListener('click', () => {
+                state.theme = state.theme === 'dark' ? 'light' : 'dark';
+                applyTheme(state.theme);
+                saveState();
+            });
+
+            // Preset Buttons
+            document.getElementById('loadBoardPresetBtn').addEventListener('click', () => {
+                const t = state.theme;
+                state = getBoardPresetState();
+                state.theme = t;
+                saveState();
+                renderSidebar();
+                renderPreview();
+                showToast('বোর্ড / কেন্দ্র স্টাইল টেমপ্লেট লোড হয়েছে!');
+            });
+
+            document.getElementById('loadSchoolPresetBtn').addEventListener('click', () => {
+                const t = state.theme;
+                state = getSchoolPresetState();
+                state.theme = t;
+                saveState();
+                renderSidebar();
+                renderPreview();
+                showToast('বিদ্যালয় শ্রেণি-শিফট টেমপ্লেট লোড হয়েছে!');
+            });
+
+            // Add & Duplicate Room
+            document.getElementById('addRoomBtn').addEventListener('click', () => {
+                const baseNum = state.presetType === 'board' ? 101 : 201;
+                const nextNum = baseNum + state.rooms.length;
+                const template = JSON.parse(JSON.stringify(state.rooms[state.activeRoomIdx] || state.rooms[0]));
+                template.id = 'room-' + Date.now();
+                template.roomTitle = state.presetType === 'board' ? `কক্ষ নং – ${toBn(nextNum)}` : `কক্ষ নং ${toBn(nextNum)}`;
+                template.overrides = {};
+                state.rooms.push(template);
+                state.activeRoomIdx = state.rooms.length - 1;
+                saveState();
+                renderSidebar();
+                renderPreview();
+                showToast(`${template.roomTitle} (নতুন A4 পেজ) যোগ হয়েছে!`);
+            });
+
+            document.getElementById('duplicateRoomBtn').addEventListener('click', () => {
+                const curr = state.rooms[state.activeRoomIdx];
+                if (!curr) return;
+                const copy = JSON.parse(JSON.stringify(curr));
+                copy.id = 'room-' + Date.now();
+                copy.roomTitle = curr.roomTitle + ' (কপি)';
+                state.rooms.push(copy);
+                state.activeRoomIdx = state.rooms.length - 1;
+                saveState();
+                renderSidebar();
+                renderPreview();
+                showToast('কক্ষটি কপি করা হয়েছে!');
+            });
+
+            // School & Signature Inputs
+            const bindSchool = (id, key) => {
+                document.getElementById(id).addEventListener('input', (e) => {
+                    state.school[key] = e.target.value;
+                    saveState();
+                    renderPreview();
+                });
+            };
+            bindSchool('schoolNameInput', 'name');
+            bindSchool('schoolAddressInput', 'address');
+            bindSchool('examNameInput', 'examName');
+            bindSchool('principalNameInput', 'principalName');
+            bindSchool('principalDetailsInput', 'principalDetails');
+
+            // Logo Upload & Options
+            document.getElementById('logoUploadInput').addEventListener('change', (e) => {
+                const file = e.target.files[0];
+                if (!file) return;
+                const reader = new FileReader();
+                reader.onload = (ev) => {
+                    state.school.logoDataUrl = ev.target.result;
+                    state.school.showLogo = true;
+                    saveState();
+                    renderSidebar();
+                    renderPreview();
+                    showToast('লোগো আপলোড হয়েছে!');
+                };
+                reader.readAsDataURL(file);
+            });
+
+            document.getElementById('useSampleCrestBtn').addEventListener('click', () => {
+                state.school.logoDataUrl = SAMPLE_CREST_SVG;
+                state.school.showLogo = true;
+                saveState();
+                renderSidebar();
+                renderPreview();
+                showToast('নমুনা বিদ্যালয় লোগো যুক্ত হয়েছে!');
+            });
+
+            document.getElementById('showLogoCheck').addEventListener('change', (e) => {
+                state.school.showLogo = e.target.checked;
+                saveState();
+                renderPreview();
+            });
+
+            document.getElementById('removeLogoBtn').addEventListener('click', () => {
+                state.school.logoDataUrl = '';
+                state.school.showLogo = false;
+                document.getElementById('logoUploadInput').value = '';
+                saveState();
+                renderSidebar();
+                renderPreview();
+                showToast('লোগো মুছে ফেলা হয়েছে।');
+            });
+
+            document.getElementById('logoPositionSelect').addEventListener('change', (e) => {
+                state.school.logoPosition = e.target.value;
+                document.getElementById('watermarkOpacityGroup').style.display = e.target.value === 'watermark' ? 'block' : 'none';
+                saveState();
+                renderPreview();
+            });
+
+            document.getElementById('logoSizeRange').addEventListener('input', (e) => {
+                state.school.logoSize = parseInt(e.target.value, 10);
+                document.getElementById('logoSizeVal').textContent = state.school.logoSize;
+                saveState();
+                renderPreview();
+            });
+
+            document.getElementById('watermarkOpacityRange').addEventListener('input', (e) => {
+                state.school.watermarkOpacity = parseInt(e.target.value, 10);
+                document.getElementById('watermarkOpacityVal').textContent = state.school.watermarkOpacity;
+                saveState();
+                renderPreview();
+            });
+
+            // Decorations & Fonts
+            document.getElementById('tableDecoSelect').addEventListener('change', (e) => {
+                state.deco.tableDeco = e.target.value;
+                saveState();
+                renderPreview();
+            });
+
+            document.getElementById('showColHeadersSelect').addEventListener('change', (e) => {
+                state.deco.showColHeaders = e.target.value;
+                saveState();
+                renderSidebar();
+                renderPreview();
+            });
+
+            document.getElementById('zigzagShadeCheck').addEventListener('change', (e) => {
+                state.deco.zigzagShade = e.target.checked;
+                saveState();
+                renderPreview();
+            });
+
+            document.getElementById('outerFrameCheck').addEventListener('change', (e) => {
+                state.deco.outerFrame = e.target.checked;
+                saveState();
+                renderPreview();
+            });
+
+            document.getElementById('summaryStyleSelect').addEventListener('change', (e) => {
+                state.deco.summaryStyle = e.target.value;
+                saveState();
+                renderPreview();
+            });
+
+            document.getElementById('bulletIconSelect').addEventListener('change', (e) => {
+                state.deco.bulletIcon = e.target.value;
+                saveState();
+                renderPreview();
+            });
+
+            document.getElementById('fontFamilySelect').addEventListener('change', (e) => {
+                state.deco.fontPreset = e.target.value;
+                document.getElementById('customFontInputGroup').style.display = e.target.value === 'custom' ? 'block' : 'none';
+                saveState();
+                renderPreview();
+            });
+
+            document.getElementById('customFontNameInput').addEventListener('input', (e) => {
+                state.deco.customFontName = e.target.value;
+                saveState();
+                renderPreview();
+            });
+
+            document.getElementById('fontScaleRange').addEventListener('input', (e) => {
+                state.deco.fontScale = parseInt(e.target.value, 10);
+                document.getElementById('fontScaleVal').textContent = state.deco.fontScale;
+                saveState();
+                renderPreview();
+            });
+
+            document.getElementById('cellPadRange').addEventListener('input', (e) => {
+                state.deco.cellPad = parseInt(e.target.value, 10);
+                document.getElementById('cellPadVal').textContent = state.deco.cellPad;
+                saveState();
+                renderPreview();
+            });
+
+            document.getElementById('tableGapRange').addEventListener('input', (e) => {
+                state.deco.tableGap = parseInt(e.target.value, 10);
+                document.getElementById('tableGapVal').textContent = state.deco.tableGap;
+                saveState();
+                renderPreview();
+            });
+
+            // Zoom Control
+            document.getElementById('zoomSelect').addEventListener('change', (e) => {
+                document.getElementById('sheetsMount').style.transform = `scale(${e.target.value})`;
+            });
+
+            // JSON Backup & Restore
+            document.getElementById('exportJsonBtn').addEventListener('click', () => {
+                const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = `SeatPlan_Backup_${new Date().toISOString().slice(0, 10)}.json`;
+                a.click();
+                URL.revokeObjectURL(url);
+                showToast('ব্যাকআপ JSON ফাইল সেভ হয়েছে!');
+            });
+
+            document.getElementById('importJsonBtn').addEventListener('click', () => {
+                document.getElementById('importJsonInput').click();
+            });
+
+            document.getElementById('importJsonInput').addEventListener('change', (e) => {
+                const file = e.target.files[0];
+                if (!file) return;
+                const reader = new FileReader();
+                reader.onload = (ev) => {
+                    try {
+                        const imported = JSON.parse(ev.target.result);
+                        if (imported && imported.rooms && imported.school) {
+                            state = imported;
+                            saveState();
+                            renderSidebar();
+                            renderPreview();
+                            showToast('ব্যাকআপ সফলভাবে লোড হয়েছে!');
+                        }
+                    } catch (err) {
+                        showToast('সঠিক ব্যাকআপ ফাইল নির্বাচন করুন।');
+                    }
+                };
+                reader.readAsText(file);
+            });
+
+            // Print (1 Room per Dedicated A4 Page) & Real .DOCX Export
+            document.getElementById('printPdfBtn').addEventListener('click', () => {
+                window.print();
+            });
+
+            document.getElementById('downloadDocxBtn').addEventListener('click', exportRealDocx);
+        }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            initApp();
+            renderSidebar();
+            renderPreview();
+            const initialZoom = window.innerWidth < 1300 ? '0.65' : '0.9';
+            document.getElementById('zoomSelect').value = initialZoom;
+            document.getElementById('sheetsMount').style.transform = `scale(${initialZoom})`;
+        });
+    </script>
+</body>
+</html>
