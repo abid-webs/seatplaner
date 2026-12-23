@@ -8,7 +8,7 @@
     <!-- Google Fonts: Anek Bangla (Primary UI) & Bengali Document Fonts + Material Symbols -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Anek+Bangla:wght@400;500;600;700;800&family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Serif+Bengali:wght@400;600;700&family=Tiro+Bangla:ital@0;1&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Nunito:wght@400;500;600;700;800&family=Anek+Bangla:wght@400;500;600;700;800&family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Serif+Bengali:wght@400;600;700&family=Tiro+Bangla:ital@0;1&display=swap" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,400..600,0..1,0" rel="stylesheet">
 
     <!-- Dynamic @page Rule for Exact Print / PDF Sizing -->
@@ -4970,6 +4970,620 @@
         }
     </style>
 
+
+    <style id="anikotoTheme">
+        /* =====================================================================
+           ANIKOTO DESIGN SYSTEM — DEEP NAVY SLATE + BRIGHT CYAN + ROSE ACCENTS
+           Inspired by anikototv.bz/home: #0b1622 navy canvas, #142030 surfaces,
+           #20334d elevated cards, #26a3d6 cyan primary, #0084b9 sub accent,
+           #b1495c muted rose accent, skewed badge geometry, Nunito + Bangla.
+           NOTE: Printable .paper-sheet stays white paper with dark ink.
+           ===================================================================== */
+        :root[data-theme="anikoto"] {
+            --ak-bg: #0b1622;
+            --ak-bg-deep: #0c1622;
+            --ak-surface: #142030;
+            --ak-surface-elev: #20334d;
+            --ak-surface-dark: #101925;
+            --ak-surface-chip: #1f3149;
+            --ak-border: #3e526c;
+            --ak-border-subtle: #24364f;
+            --ak-primary: #26a3d6;
+            --ak-primary-hover: #3caedc;
+            --ak-primary-active: #42b0dd;
+            --ak-sub: #0084b9;
+            --ak-dub: #b1495c;
+            --ak-total: #2a3f5c;
+            --ak-text: #d7e3f1;
+            --ak-text-body: #a0b1c5;
+            --ak-text-muted: #8097b2;
+            --ak-text-dim: #515f75;
+
+            --md-primary: #26a3d6;
+            --md-on-primary: #ffffff;
+            --md-primary-container: rgba(38, 163, 214, 0.16);
+            --md-on-primary-container: #7dd3f5;
+
+            --md-secondary-container: #20334d;
+            --md-on-secondary-container: #d7e3f1;
+
+            --md-error: #e06c82;
+            --md-error-container: rgba(177, 73, 92, 0.2);
+            --md-on-error-container: #f5b7c2;
+
+            --md-bg: #0b1622;
+            --md-surface: #142030;
+            --md-surface-low: #101925;
+            --md-surface-container: #1b2a3e;
+            --md-surface-high: #20334d;
+
+            --md-on-surface: #e6eff8;
+            --md-on-surface-variant: #a0b1c5;
+            --md-outline: #3e526c;
+            --md-outline-variant: #253852;
+
+            --md-elev-1: 0 2px 6px rgba(4, 10, 18, 0.45);
+            --md-elev-2: 0 6px 18px rgba(4, 10, 18, 0.55);
+            --md-elev-3: 0 18px 46px rgba(2, 8, 15, 0.72);
+
+            --ui-font: 'Nunito', 'Anek Bangla', -apple-system, BlinkMacSystemFont, sans-serif;
+            --radius-sm: 6px;
+            --radius-md: 8px;
+            --radius-lg: 12px;
+            --radius-xl: 16px;
+            --radius-full: 9999px;
+        }
+
+        [data-theme="anikoto"] .material-symbols-outlined {
+            font-family: 'Material Symbols Outlined' !important;
+            font-feature-settings: 'liga';
+            -webkit-font-feature-settings: 'liga';
+        }
+
+        /* AniKoto Custom Scrollbar */
+        [data-theme="anikoto"] ::-webkit-scrollbar {
+            width: 9px;
+            height: 9px;
+        }
+        [data-theme="anikoto"] ::-webkit-scrollbar-track {
+            background: #142030;
+        }
+        [data-theme="anikoto"] ::-webkit-scrollbar-thumb {
+            background: #515f75;
+            border-radius: 999px;
+        }
+        [data-theme="anikoto"] ::-webkit-scrollbar-thumb:hover {
+            background: #8097b2;
+        }
+        [data-theme="anikoto"] * {
+            scrollbar-width: thin;
+            scrollbar-color: #515f75 #142030;
+        }
+
+        [data-theme="anikoto"] body {
+            background-color: #0b1622;
+            color: #d7e3f1;
+            font-family: var(--ui-font);
+        }
+
+        /* Top Bar — Sleek Slate Navy (#142030) */
+        [data-theme="anikoto"] .top-bar {
+            background: #142030;
+            border-bottom: 1px solid #24364f;
+            box-shadow: 0 4px 18px rgba(4, 10, 18, 0.45);
+        }
+        [data-theme="anikoto"] .brand-logo {
+            background: linear-gradient(135deg, #26a3d6 0%, #0084b9 100%);
+            border: 1px solid rgba(255, 255, 255, 0.22);
+            border-radius: 10px;
+            color: #ffffff;
+            box-shadow: 0 4px 14px rgba(38, 163, 214, 0.35);
+        }
+        [data-theme="anikoto"] .brand-title {
+            color: #ffffff;
+            font-weight: 800;
+            letter-spacing: -0.01em;
+        }
+        [data-theme="anikoto"] .brand-sub {
+            color: #8097b2;
+        }
+        [data-theme="anikoto"] .dev-fb-link:hover svg {
+            color: #26a3d6;
+        }
+        /* Signature skewed badge inspired by AniKoto .ep-status */
+        [data-theme="anikoto"] .v3-badge {
+            background: #b1495c;
+            color: #ffffff;
+            border-radius: 3px;
+            transform: skewX(-12deg);
+            padding: 1px 7px;
+            font-family: 'Nunito', sans-serif;
+            font-size: 0.66rem;
+            font-weight: 800;
+            letter-spacing: 0.03em;
+        }
+
+        /* Mode Switcher Rail */
+        [data-theme="anikoto"] .view-mode-switch {
+            background: #101925;
+            border: 1px solid #24364f;
+            border-radius: 8px;
+            height: 38px;
+            padding: 3px;
+        }
+        [data-theme="anikoto"] .vm-btn {
+            color: #a0b1c5;
+            border-radius: 6px;
+            height: 30px;
+            padding: 0 9px;
+            font-size: 0.78rem;
+            font-weight: 600;
+        }
+        [data-theme="anikoto"] .vm-btn:hover {
+            color: #ffffff;
+            background: #1f3149;
+        }
+        [data-theme="anikoto"] .vm-btn.active {
+            background: #26a3d6;
+            color: #ffffff;
+            font-weight: 700;
+            box-shadow: 0 2px 10px rgba(38, 163, 214, 0.35);
+        }
+        [data-theme="anikoto"] .top-controls {
+            gap: 6px;
+        }
+
+        /* Buttons */
+        [data-theme="anikoto"] .md-btn {
+            border-radius: 8px;
+            font-weight: 700;
+            transition: all 0.16s ease;
+        }
+        [data-theme="anikoto"] .md-btn-filled {
+            background: #26a3d6;
+            color: #ffffff;
+            border-color: #26a3d6;
+            box-shadow: 0 2px 10px rgba(38, 163, 214, 0.3);
+        }
+        [data-theme="anikoto"] .md-btn-filled:hover {
+            background: #3caedc;
+            border-color: #3caedc;
+            filter: none;
+        }
+        [data-theme="anikoto"] .md-btn-filled:active {
+            background: #42b0dd;
+        }
+        [data-theme="anikoto"] .md-btn-tonal {
+            background: rgba(0, 132, 185, 0.2);
+            color: #9be0fa;
+            border: 1px solid rgba(38, 163, 214, 0.35);
+        }
+        [data-theme="anikoto"] .md-btn-tonal:hover {
+            background: #0084b9;
+            color: #ffffff;
+            border-color: #26a3d6;
+            filter: none;
+        }
+        [data-theme="anikoto"] .md-btn-outlined {
+            background: #1b2a3e;
+            color: #d7e3f1;
+            border: 1px solid #324764;
+        }
+        [data-theme="anikoto"] .md-btn-outlined:hover {
+            background: #20334d;
+            border-color: #26a3d6;
+            color: #ffffff;
+        }
+        [data-theme="anikoto"] .md-btn-danger {
+            background: rgba(177, 73, 92, 0.22);
+            color: #f5b7c2;
+            border: 1px solid rgba(177, 73, 92, 0.5);
+        }
+        [data-theme="anikoto"] .md-btn-danger:hover {
+            background: #b1495c;
+            color: #ffffff;
+        }
+        [data-theme="anikoto"] .md-icon-btn {
+            background: #1f3149;
+            border: 1px solid #2c425f;
+            color: #a0b1c5;
+            border-radius: 8px;
+        }
+        [data-theme="anikoto"] .md-icon-btn:hover {
+            background: #26a3d6;
+            border-color: #26a3d6;
+            color: #ffffff;
+        }
+
+        /* Toggles & Zoom */
+        [data-theme="anikoto"] .toggle-pill,
+        [data-theme="anikoto"] .zoom-cluster {
+            background: #101925;
+            border: 1px solid #24364f;
+            border-radius: 8px;
+            color: #c6d4e5;
+        }
+        [data-theme="anikoto"] .md-switch {
+            background: #2a3f5c;
+        }
+        [data-theme="anikoto"] .toggle-pill input:checked + .md-switch {
+            background: #26a3d6;
+        }
+        [data-theme="anikoto"] .zoom-readout {
+            color: #7dd3f5;
+            font-family: 'Nunito', sans-serif;
+        }
+
+        /* Sidebar */
+        [data-theme="anikoto"] .sidebar {
+            background: #0e1a28;
+            border-right: 1px solid #20334d;
+        }
+        [data-theme="anikoto"] .nav-tabs {
+            background: #101925;
+            border-bottom: 1px solid #20334d;
+        }
+        [data-theme="anikoto"] .nav-tab {
+            color: #8097b2;
+            border-radius: 8px;
+        }
+        [data-theme="anikoto"] .nav-tab:hover {
+            background: #1b2a3e;
+            color: #ffffff;
+        }
+        [data-theme="anikoto"] .nav-tab.active {
+            background: #26a3d6;
+            color: #ffffff;
+            font-weight: 700;
+            box-shadow: 0 3px 12px rgba(38, 163, 214, 0.35);
+        }
+        [data-theme="anikoto"] .sidebar-search {
+            background: #101925;
+            border: 1px solid #2a3f5c;
+            border-radius: 8px;
+        }
+        [data-theme="anikoto"] .sidebar-search:focus-within {
+            border-color: #26a3d6;
+            box-shadow: 0 0 0 2px rgba(38, 163, 214, 0.22);
+        }
+        [data-theme="anikoto"] .sidebar-search input {
+            color: #e6eff8;
+        }
+        [data-theme="anikoto"] .sidebar-search .material-symbols-outlined {
+            color: #26a3d6;
+        }
+        [data-theme="anikoto"] .mode-shortcuts {
+            background: #0e1a28;
+            border-bottom: 1px solid #20334d;
+        }
+        [data-theme="anikoto"] .mode-sec-title {
+            color: #26a3d6;
+            font-weight: 800;
+            letter-spacing: 0.04em;
+        }
+
+        /* Cards */
+        [data-theme="anikoto"] .m-card {
+            background: #142030;
+            border: 1px solid #24364f;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(4, 10, 18, 0.35);
+        }
+        [data-theme="anikoto"] .m-card:hover {
+            border-color: #344d6e;
+        }
+        [data-theme="anikoto"] .m-card-head {
+            color: #e6eff8;
+        }
+        [data-theme="anikoto"] .m-card-head .head-title-ico > .material-symbols-outlined {
+            background: #20334d;
+            color: #3caedc;
+            border-radius: 7px;
+        }
+        /* Skewed badges matching AniKoto's signature .ep-status tags */
+        [data-theme="anikoto"] .mode-ctx-badge {
+            background: #0084b9;
+            color: #ffffff;
+            border-radius: 3px;
+            transform: skewX(-12deg);
+            padding: 2px 9px;
+        }
+        [data-theme="anikoto"] .badge-pill {
+            background: #2a3f5c;
+            color: #d7e3f1;
+            border-radius: 4px;
+            border: 1px solid #3e526c;
+        }
+        [data-theme="anikoto"] .stats-bar {
+            background: linear-gradient(90deg, rgba(38, 163, 214, 0.16) 0%, rgba(20, 32, 48, 0.95) 100%);
+            border: 1px solid rgba(38, 163, 214, 0.45);
+            color: #d7e3f1;
+            border-radius: 8px;
+        }
+        [data-theme="anikoto"] .global-max-bar {
+            background: #101925;
+            border-color: #24364f;
+            color: #a0b1c5;
+        }
+
+        /* Inputs, Selects, Sliders */
+        [data-theme="anikoto"] input[type="text"],
+        [data-theme="anikoto"] input[type="number"],
+        [data-theme="anikoto"] input[type="search"],
+        [data-theme="anikoto"] select,
+        [data-theme="anikoto"] textarea {
+            background: #101925;
+            color: #e6eff8;
+            border: 1px solid #2a3f5c;
+            border-radius: 6px;
+        }
+        [data-theme="anikoto"] input::placeholder,
+        [data-theme="anikoto"] textarea::placeholder {
+            color: #5e7491;
+        }
+        [data-theme="anikoto"] input:focus,
+        [data-theme="anikoto"] select:focus,
+        [data-theme="anikoto"] textarea:focus {
+            border-color: #26a3d6;
+            box-shadow: 0 0 0 2px rgba(38, 163, 214, 0.22);
+        }
+        [data-theme="anikoto"] input[type="range"],
+        [data-theme="anikoto"] .switch-line input[type="checkbox"] {
+            accent-color: #26a3d6;
+        }
+        [data-theme="anikoto"] .m-val-chip {
+            background: #20334d;
+            color: #7dd3f5;
+            border-radius: 4px;
+            font-family: 'Nunito', sans-serif;
+        }
+
+        /* Chips, Segments & Sub-cards */
+        [data-theme="anikoto"] .m-chip {
+            background: #1f3149;
+            border: 1px solid #2f4666;
+            color: #c6d4e5;
+            border-radius: 6px;
+        }
+        [data-theme="anikoto"] .m-chip:hover {
+            background: #264060;
+            color: #ffffff;
+        }
+        [data-theme="anikoto"] .m-chip.active {
+            background: #26a3d6;
+            border-color: #26a3d6;
+            color: #ffffff;
+            font-weight: 700;
+        }
+        [data-theme="anikoto"] .seg-group {
+            background: #101925;
+            border: 1px solid #24364f;
+            border-radius: 7px;
+        }
+        [data-theme="anikoto"] .seg-btn {
+            color: #8097b2;
+        }
+        [data-theme="anikoto"] .seg-btn.active {
+            background: #26a3d6;
+            color: #ffffff;
+        }
+        [data-theme="anikoto"] .col-card,
+        [data-theme="anikoto"] .custom-txt-card {
+            background: #101925;
+            border-color: #24364f;
+            border-left: 3px solid #26a3d6;
+        }
+        [data-theme="anikoto"] .pdf-part-chip {
+            background: rgba(0, 132, 185, 0.16);
+            border-color: #26a3d6;
+            color: #d7e3f1;
+            border-radius: 7px;
+        }
+        [data-theme="anikoto"] .pdf-part-chip .pp-state {
+            background: #0084b9;
+            color: #ffffff;
+        }
+        [data-theme="anikoto"] .pdf-part-chip.removed {
+            background: #101925;
+            border-color: #2a3f5c;
+            color: #8097b2;
+        }
+        [data-theme="anikoto"] .pdf-part-chip.removed .pp-state {
+            background: #b1495c;
+            color: #ffffff;
+        }
+        [data-theme="anikoto"] .pdf-mtab.active,
+        [data-theme="anikoto"] .align-btn.active,
+        [data-theme="anikoto"] .adv-row .seg button.active,
+        [data-theme="anikoto"] .tpl-filter button.active {
+            background: #26a3d6;
+            border-color: #26a3d6;
+            color: #ffffff;
+        }
+        [data-theme="anikoto"] .tpl-filter button,
+        [data-theme="anikoto"] .ui-theme-btn {
+            background: #1f3149;
+            border-color: #2f4666;
+            color: #c6d4e5;
+            border-radius: 6px;
+        }
+        [data-theme="anikoto"] .ui-theme-btn.active {
+            background: rgba(38, 163, 214, 0.22);
+            border-color: #26a3d6;
+            color: #ffffff;
+        }
+        [data-theme="anikoto"] .preset-card {
+            background: #101925;
+            border-color: #2a3f5c;
+        }
+        [data-theme="anikoto"] .preset-card.active {
+            background: rgba(38, 163, 214, 0.16);
+            border-color: #26a3d6;
+            color: #ffffff;
+        }
+        [data-theme="anikoto"] .mini-slider-item,
+        [data-theme="anikoto"] .pro-color-item,
+        [data-theme="anikoto"] .sum-edit-box,
+        [data-theme="anikoto"] .all-loc-row,
+        [data-theme="anikoto"] .proj-item,
+        [data-theme="anikoto"] .cs-item,
+        [data-theme="anikoto"] .upload-row {
+            background: #101925;
+            border-color: #24364f;
+        }
+        [data-theme="anikoto"] .seat-hint-strip {
+            background: rgba(38, 163, 214, 0.1);
+            border: 1px solid rgba(38, 163, 214, 0.35);
+            color: #9be0fa;
+        }
+        [data-theme="anikoto"] .sidebar-footer {
+            background: #0c1622;
+            border-top: 1px solid #20334d;
+            color: #8097b2;
+        }
+
+        /* Preview Stage — Deep Navy Canvas with Soft Cyan Spotlight */
+        [data-theme="anikoto"] .preview-stage {
+            background-color: #0b1622;
+            background-image:
+                radial-gradient(ellipse 65% 42% at 50% 8%, rgba(38, 163, 214, 0.14), transparent 70%),
+                radial-gradient(rgba(160, 177, 197, 0.12) 1px, transparent 1px);
+            background-size: 100% 100%, 22px 22px;
+        }
+        [data-theme="anikoto"] .paper-sheet {
+            box-shadow: 0 22px 58px rgba(3, 8, 15, 0.72), 0 0 0 1px rgba(38, 163, 214, 0.22);
+        }
+
+        /* Smart Tools Modal */
+        [data-theme="anikoto"] .st-modal-backdrop {
+            background: rgba(5, 11, 18, 0.78);
+            backdrop-filter: blur(6px);
+        }
+        [data-theme="anikoto"] .st-modal {
+            background: #142030;
+            border: 1px solid #2c425f;
+            color: #e6eff8;
+        }
+        [data-theme="anikoto"] .st-modal-head {
+            background: #101925;
+            border-bottom: 1px solid #24364f;
+        }
+        [data-theme="anikoto"] .st-head-icon {
+            background: rgba(38, 163, 214, 0.18);
+            color: #3caedc;
+        }
+        [data-theme="anikoto"] .st-modal-tabs {
+            background: #101925;
+            border-bottom: 1px solid #24364f;
+        }
+        [data-theme="anikoto"] .st-tab {
+            background: #1b2a3e;
+            border-color: #2f4666;
+            color: #a0b1c5;
+        }
+        [data-theme="anikoto"] .st-tab.active {
+            background: #26a3d6;
+            border-color: #26a3d6;
+            color: #ffffff;
+        }
+        [data-theme="anikoto"] .st-modal-body {
+            background: #142030;
+        }
+        [data-theme="anikoto"] .st-section-card,
+        [data-theme="anikoto"] .st-result-card,
+        [data-theme="anikoto"] .st-stat-tile,
+        [data-theme="anikoto"] .st-item-row,
+        [data-theme="anikoto"] .st-dropzone,
+        [data-theme="anikoto"] .st-empty-hint {
+            background: #101925;
+            border-color: #24364f;
+        }
+        [data-theme="anikoto"] .st-result-card {
+            border-left: 4px solid #26a3d6;
+        }
+        [data-theme="anikoto"] .st-result-roll {
+            color: #3caedc;
+        }
+        [data-theme="anikoto"] .st-item-row.active-shift {
+            background: rgba(38, 163, 214, 0.18);
+            border-color: #26a3d6;
+            color: #ffffff;
+        }
+        [data-theme="anikoto"] .st-auto-preview-bar {
+            background: rgba(0, 132, 185, 0.22);
+            border: 1px solid #26a3d6;
+            color: #9be0fa;
+        }
+        [data-theme="anikoto"] .st-ok-box {
+            background: rgba(40, 167, 69, 0.16);
+            border-color: rgba(40, 167, 69, 0.45);
+            color: #9be5ab;
+        }
+        [data-theme="anikoto"] .st-conflict-card,
+        [data-theme="anikoto"] .st-status-box.err {
+            background: rgba(177, 73, 92, 0.2);
+            border-color: rgba(177, 73, 92, 0.55);
+            border-left-color: #b1495c;
+            color: #f5b7c2;
+        }
+        [data-theme="anikoto"] .st-status-box.ok {
+            background: rgba(38, 163, 214, 0.16);
+            border-color: #26a3d6;
+            color: #9be0fa;
+        }
+        [data-theme="anikoto"] .att-roll-chip {
+            background: rgba(0, 132, 185, 0.22);
+            border-color: #0084b9;
+            color: #bce8f9;
+        }
+        [data-theme="anikoto"] .att-roll-chip.absent {
+            background: rgba(177, 73, 92, 0.22);
+            border-color: #b1495c;
+            color: #f5b7c2;
+        }
+        [data-theme="anikoto"] .st-copy-textarea {
+            background: #101925;
+            border-color: #2a3f5c;
+            color: #e6eff8;
+        }
+        [data-theme="anikoto"] .st-duty-table th {
+            background: #20334d;
+            color: #7dd3f5;
+        }
+
+        /* Floating Toolbar, Snackbar & Bottom Nav */
+        [data-theme="anikoto"] .inline-mini-toolbar {
+            background: #142030;
+            border: 1px solid #26a3d6;
+            box-shadow: 0 12px 30px rgba(3, 8, 15, 0.72);
+        }
+        [data-theme="anikoto"] .snackbar {
+            background: #142030;
+            color: #e6eff8;
+            border: 1px solid #26a3d6;
+            border-radius: 8px;
+        }
+        [data-theme="anikoto"] .bottom-nav {
+            background: #142030;
+            border-top: 1px solid #24364f;
+        }
+        [data-theme="anikoto"] .bnav-btn.active {
+            color: #3caedc;
+        }
+        [data-theme="anikoto"] .bnav-btn.active .bnav-pill {
+            background: rgba(38, 163, 214, 0.18);
+        }
+
+        @media print {
+            [data-theme="anikoto"] .paper-sheet {
+                box-shadow: none !important;
+            }
+            [data-theme="anikoto"] .preview-stage {
+                background: #ffffff !important;
+            }
+        }
+    </style>
+
 </head>
 <body>
 
@@ -6323,7 +6937,8 @@
 
 
         const UI_THEMES = [
-            { id: 'reanime', name: 'Re:ANIME (নিয়ন)', color: '#84cc16', icon: 'bolt' },
+            { id: 'reanime', name: 'Re:ABID (নিয়ন)', color: '#84cc16', icon: 'bolt' },
+            { id: 'anikoto', name: 'Re:ABID (ন্যাভি সায়ান)', color: '#26a3d6', icon: 'water_drop' },
             { id: 'light',   name: 'ক্ল্যাসিক লাইট',  color: '#1a56db', icon: 'dark_mode' },
             { id: 'dark',    name: 'ডার্ক মোড',      color: '#0f172a', icon: 'light_mode' },
             { id: 'emerald', name: 'এমেরাল্ড',        color: '#047857', icon: 'palette' },
@@ -6338,7 +6953,7 @@
             state.theme = found.id;
             document.documentElement.setAttribute('data-theme', found.id);
             const icon = document.getElementById('themeIcon');
-            if (icon) icon.textContent = found.id === 'reanime' ? 'bolt' : (found.id === 'dark' ? 'light_mode' : (found.id === 'light' ? 'dark_mode' : 'palette'));
+            if (icon) icon.textContent = found.id === 'anikoto' ? 'water_drop' : (found.id === 'reanime' ? 'bolt' : (found.id === 'dark' ? 'light_mode' : (found.id === 'light' ? 'dark_mode' : 'palette')));
             const mount = document.getElementById('uiThemeGridMount');
             if (mount) {
                 mount.querySelectorAll('.ui-theme-btn').forEach(btn => {
@@ -12642,6 +13257,216 @@
                 state.rooms.sort((a, b) => key(a).localeCompare(key(b), 'bn', { numeric: true }));
             }));
         });
+    </script>
+
+    <style id="reabidUpdateNoticeStyle">
+        .reabid-notice-backdrop {
+            position: fixed;
+            inset: 0;
+            z-index: 99999;
+            background: rgba(0, 0, 0, 0.72);
+            backdrop-filter: blur(6px);
+            -webkit-backdrop-filter: blur(6px);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+        }
+        .reabid-notice-backdrop.show {
+            display: flex;
+            animation: reabidFadeIn 0.2s ease-out;
+        }
+        @keyframes reabidFadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        .reabid-notice-card {
+            width: 100%;
+            max-width: 440px;
+            background: var(--md-surface, #0a0a0a);
+            color: var(--md-on-surface, #fafafa);
+            border: 1px solid var(--md-outline-variant, #27272a);
+            border-radius: 12px;
+            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6);
+            overflow: hidden;
+            font-family: inherit;
+        }
+        [data-theme="reanime"] .reabid-notice-card {
+            border-color: #27272a;
+            border-top: 2px solid #84cc16;
+            border-radius: 4px;
+            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.85), 0 0 0 1px rgba(132, 204, 22, 0.14);
+        }
+        [data-theme="anikoto"] .reabid-notice-card {
+            background: #142030;
+            border-color: #3e526c;
+            border-top: 2px solid #26a3d6;
+        }
+        .reabid-notice-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            padding: 16px 18px 12px;
+            border-bottom: 1px solid var(--md-outline-variant, #27272a);
+        }
+        .reabid-notice-title-wrap {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .reabid-notice-badge {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 2px 8px;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 0.04em;
+            border-radius: 4px;
+            background: var(--md-primary, #84cc16);
+            color: var(--md-on-primary, #000000);
+        }
+        [data-theme="anikoto"] .reabid-notice-badge {
+            background: #26a3d6;
+            color: #ffffff;
+            transform: skewX(-12deg);
+        }
+        .reabid-notice-title {
+            margin: 0;
+            font-size: 16px;
+            font-weight: 700;
+            line-height: 1.3;
+        }
+        .reabid-notice-close {
+            width: 30px;
+            height: 30px;
+            border-radius: 6px;
+            border: 1px solid transparent;
+            background: transparent;
+            color: var(--md-on-surface-variant, #a1a1aa);
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            line-height: 1;
+        }
+        .reabid-notice-close:hover {
+            background: rgba(255, 255, 255, 0.08);
+            color: var(--md-on-surface, #ffffff);
+        }
+        .reabid-notice-body {
+            padding: 14px 18px 16px;
+            font-size: 13.5px;
+            line-height: 1.6;
+            color: var(--md-on-surface-variant, #d4d4d8);
+        }
+        .reabid-notice-body p {
+            margin: 0 0 10px;
+        }
+        .reabid-notice-list {
+            margin: 0;
+            padding-left: 18px;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+        .reabid-notice-list strong {
+            color: var(--md-on-surface, #fafafa);
+        }
+        .reabid-notice-foot {
+            display: flex;
+            justify-content: flex-end;
+            padding: 12px 18px 16px;
+            border-top: 1px solid var(--md-outline-variant, #27272a);
+        }
+        .reabid-notice-ok {
+            padding: 8px 18px;
+            border: none;
+            border-radius: 6px;
+            font-size: 13px;
+            font-weight: 700;
+            cursor: pointer;
+            background: var(--md-primary, #84cc16);
+            color: var(--md-on-primary, #000000);
+            transition: opacity 0.15s ease;
+        }
+        [data-theme="reanime"] .reabid-notice-ok {
+            border-radius: 2px;
+        }
+        [data-theme="anikoto"] .reabid-notice-ok {
+            background: #26a3d6;
+            color: #ffffff;
+        }
+        .reabid-notice-ok:hover {
+            opacity: 0.9;
+        }
+        @media print {
+            .reabid-notice-backdrop {
+                display: none !important;
+            }
+        }
+    </style>
+    <div id="reabidUpdateNotice" class="reabid-notice-backdrop" role="dialog" aria-modal="true" aria-labelledby="reabidNoticeTitle">
+        <div class="reabid-notice-card">
+            <div class="reabid-notice-head">
+                <div class="reabid-notice-title-wrap">
+                    <span class="reabid-notice-badge">UPDATE</span>
+                    <h3 id="reabidNoticeTitle" class="reabid-notice-title">নতুন আপডেট নোটিশ</h3>
+                </div>
+                <button type="button" id="reabidNoticeCloseBtn" class="reabid-notice-close" aria-label="বন্ধ করুন">&times;</button>
+            </div>
+            <div class="reabid-notice-body">
+                <p>আসন বিন্যাস জেনারেটরে নতুন থিম ও আপডেট যুক্ত করা হয়েছে:</p>
+                <ul class="reabid-notice-list">
+                    <li><strong>Re:ABID (নিয়ন)</strong> এখন ডিফল্ট থিম হিসেবে চালু করা হয়েছে।</li>
+                    <li><strong>Re:ABID (ন্যাভি সায়ান)</strong> থিমসহ আগের সব থিম উপরের থিম বাটন থেকে পরিবর্তন করতে পারবেন।</li>
+                    <li>প্রিন্ট / PDF পেজ আগের মতোই সাদা ও পরিষ্কার থাকবে।</li>
+                </ul>
+            </div>
+            <div class="reabid-notice-foot">
+                <button type="button" id="reabidNoticeOkBtn" class="reabid-notice-ok">ঠিক আছে</button>
+            </div>
+        </div>
+    </div>
+    <script>
+        (function () {
+            const NOTICE_KEY = 'reabid_update_notice_v1';
+            function showOnceNotice() {
+                const modal = document.getElementById('reabidUpdateNotice');
+                if (!modal) return;
+                let seen = false;
+                try {
+                    seen = localStorage.getItem(NOTICE_KEY) === '1';
+                } catch (e) {}
+                if (seen) return;
+
+                modal.classList.add('show');
+                const dismiss = () => {
+                    modal.classList.remove('show');
+                    try {
+                        localStorage.setItem(NOTICE_KEY, '1');
+                    } catch (e) {}
+                };
+                document.getElementById('reabidNoticeCloseBtn')?.addEventListener('click', dismiss);
+                document.getElementById('reabidNoticeOkBtn')?.addEventListener('click', dismiss);
+                modal.addEventListener('click', (e) => {
+                    if (e.target === modal) dismiss();
+                });
+                document.addEventListener('keydown', function onEsc(e) {
+                    if (e.key === 'Escape' && modal.classList.contains('show')) {
+                        dismiss();
+                        document.removeEventListener('keydown', onEsc);
+                    }
+                });
+            }
+            if (document.readyState === 'loading') {
+                document.addEventListener('DOMContentLoaded', showOnceNotice);
+            } else {
+                showOnceNotice();
+            }
+        })();
     </script>
 </body>
 </html>
