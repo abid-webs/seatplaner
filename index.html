@@ -13468,5 +13468,464 @@
             }
         })();
     </script>
+
+    <!-- PREVIEW TO WEBSITE EDITOR CLICK-TO-JUMP & HIGHLIGHT -->
+    <style id="previewToSiteSyncStyle">
+        /* Subtle highlight pulse for the exact matching control in the sidebar */
+        .preview-sync-highlight {
+            position: relative !important;
+            border-radius: 10px !important;
+            box-shadow: 0 0 0 3px var(--md-primary, #84cc16), 0 0 20px rgba(132, 204, 22, 0.35) !important;
+            background-color: var(--md-primary-container, rgba(132, 204, 22, 0.16)) !important;
+            outline: 2px solid var(--md-primary, #84cc16) !important;
+            outline-offset: 2px !important;
+            animation: previewSyncPulse 0.75s ease-in-out 3;
+            transition: box-shadow 0.25s ease, background-color 0.25s ease, outline-color 0.25s ease;
+            z-index: 6;
+        }
+        [data-theme="anikoto"] .preview-sync-highlight {
+            box-shadow: 0 0 0 3px var(--md-primary, #26a3d6), 0 0 20px rgba(38, 163, 214, 0.42) !important;
+        }
+        [data-theme="light"] .preview-sync-highlight,
+        [data-theme="emerald"] .preview-sync-highlight,
+        [data-theme="teal"] .preview-sync-highlight,
+        [data-theme="indigo"] .preview-sync-highlight,
+        [data-theme="rose"] .preview-sync-highlight,
+        [data-theme="amber"] .preview-sync-highlight {
+            box-shadow: 0 0 0 3px var(--md-primary, #1a56db), 0 0 18px rgba(26, 86, 219, 0.28) !important;
+        }
+        .m-card.preview-sync-card {
+            border-color: var(--md-primary, #84cc16) !important;
+            box-shadow: 0 0 0 1.5px var(--md-primary, #84cc16), 0 8px 24px rgba(0, 0, 0, 0.22) !important;
+            transition: border-color 0.25s ease, box-shadow 0.25s ease;
+        }
+        @keyframes previewSyncPulse {
+            0%, 100% {
+                transform: scale(1);
+                outline-offset: 2px;
+            }
+            50% {
+                transform: scale(1.015);
+                outline-offset: 5px;
+            }
+        }
+        /* Subtle screen-only hover cue for clickable PDF preview sections */
+        @media screen {
+            #sheetsStack .paper-sheet .header-logo-box img,
+            #sheetsStack .paper-sheet .header-center-col > img,
+            #sheetsStack .paper-sheet .sig-img-preview,
+            #sheetsStack .paper-sheet .qr-mini-box,
+            #sheetsStack .paper-sheet .bullet-notes,
+            #sheetsStack .paper-sheet .rw-school-sum-box,
+            #sheetsStack .paper-sheet .rw-page-num,
+            #sheetsStack .paper-sheet .door-poster-arrow,
+            #sheetsStack .paper-sheet .door-invig-line {
+                cursor: pointer;
+                transition: outline-color 0.15s ease, background-color 0.15s ease;
+            }
+            #sheetsStack .paper-sheet .header-logo-box img:hover,
+            #sheetsStack .paper-sheet .header-center-col > img:hover,
+            #sheetsStack .paper-sheet .sig-img-preview:hover,
+            #sheetsStack .paper-sheet .qr-mini-box:hover,
+            #sheetsStack .paper-sheet .bullet-notes:hover,
+            #sheetsStack .paper-sheet .rw-school-sum-box:hover,
+            #sheetsStack .paper-sheet .rw-page-num:hover,
+            #sheetsStack .paper-sheet .door-poster-arrow:hover,
+            #sheetsStack .paper-sheet .door-invig-line:hover {
+                outline: 1.5px dashed rgba(26, 86, 219, 0.55);
+                outline-offset: 2px;
+            }
+        }
+        /* Floating small indicator badge on highlighted control */
+        .preview-sync-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            margin-left: 6px;
+            padding: 1px 7px;
+            border-radius: 999px;
+            background: var(--md-primary, #84cc16);
+            color: var(--md-on-primary, #050505);
+            font-size: 0.66rem;
+            font-weight: 800;
+            vertical-align: middle;
+            animation: previewSyncFadeIn 0.18s ease-out;
+        }
+        @keyframes previewSyncFadeIn {
+            from { opacity: 0; transform: translateY(-2px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @media print {
+            .preview-sync-highlight,
+            .preview-sync-card,
+            .preview-sync-tag {
+                display: none !important;
+                box-shadow: none !important;
+                outline: none !important;
+                animation: none !important;
+            }
+        }
+    </style>
+
+    <script id="previewToSiteSync">
+        (function () {
+            let clearTimer = null;
+            let currentEl = null;
+            let currentCard = null;
+            let currentTag = null;
+
+            function clearPrevHighlight() {
+                if (clearTimer) {
+                    clearTimeout(clearTimer);
+                    clearTimer = null;
+                }
+                if (currentEl) {
+                    currentEl.classList.remove('preview-sync-highlight');
+                    currentEl = null;
+                }
+                if (currentCard) {
+                    currentCard.classList.remove('preview-sync-card');
+                    currentCard = null;
+                }
+                if (currentTag && currentTag.parentNode) {
+                    currentTag.parentNode.removeChild(currentTag);
+                    currentTag = null;
+                }
+            }
+
+            function findOwnerColForCell(roomIdx, bIdx, rIdx, cIdx) {
+                try {
+                    const room = state.rooms[roomIdx];
+                    if (!room || !room.blocks || !room.blocks[bIdx]) return cIdx;
+                    const blk = room.blocks[bIdx];
+                    const seats = getBlockSeatCount(room, blk);
+                    if (room.pattern === 'zigzag' && seats > 1) {
+                        return (cIdx + rIdx) % seats;
+                    }
+                    return cIdx;
+                } catch (e) {
+                    return cIdx;
+                }
+            }
+
+            function resolveTarget(rawTarget) {
+                if (!rawTarget || !rawTarget.closest) return null;
+                const sheet = rawTarget.closest('.paper-sheet');
+                if (!sheet) return null;
+
+                const mode = state.viewMode || 'seat-plan';
+
+                // 1. Custom text items
+                const ct = rawTarget.closest('[data-ctidx]');
+                if (ct) {
+                    const idx = ct.dataset.ctidx;
+                    return {
+                        tab: 'tab-mode',
+                        selector: `[data-cttext="${idx}"]`,
+                        fallback: '#customTextsMount',
+                        label: 'কাস্টম লেখা'
+                    };
+                }
+
+                // 2. Institution & Exam header / signature / meta fields
+                const instEl = rawTarget.closest('[data-inst]');
+                if (instEl) {
+                    const key = instEl.dataset.inst;
+                    const map = {
+                        name: ['#instNameInp', 'প্রতিষ্ঠান / পরীক্ষার নাম'],
+                        addr: ['#instAddrInp', 'কেন্দ্র / ঠিকানা'],
+                        exam: ['#examTitleInp', 'উপ-শিরোনাম'],
+                        examDate: ['#examDateInp', 'পরীক্ষার তারিখ'],
+                        examTime: ['#examTimeInp', 'সময় / শিফট'],
+                        sigName: ['#sigNameInp', 'প্রধান শিক্ষক / কেন্দ্র সচিবের নাম'],
+                        sigDetails: ['#sigDetailsInp', 'পদবি ও প্রতিষ্ঠানের ঠিকানা'],
+                        centerCode: ['#centerCodeInp', 'কেন্দ্র কোড'],
+                        invigSigTitle: ['#invigSigTitleInp', 'কক্ষ পরিদর্শকের স্বাক্ষর']
+                    };
+                    if (map[key]) {
+                        return { tab: 'tab-mode', selector: map[key][0], label: map[key][1] };
+                    }
+                }
+
+                // 3. Logo & Watermark
+                if (rawTarget.closest('.header-logo-box img, .header-center-col > img, .watermark-img')) {
+                    return { tab: 'tab-mode', selector: '#logoFileInp', fallback: '#showLogoChk', label: 'বিদ্যালয়ের লোগো' };
+                }
+
+                // 4. Signature image / line
+                if (rawTarget.closest('.sig-img-preview')) {
+                    return { tab: 'tab-mode', selector: '#sigImgFileInp', label: 'স্বাক্ষরের ছবি' };
+                }
+                if (rawTarget.closest('.sig-line')) {
+                    return { tab: 'tab-mode', selector: '#showSigLineChk', label: 'স্বাক্ষরের উপরের দাগ' };
+                }
+
+                // 5. Room title
+                const roomTitleEl = rawTarget.closest('[data-roomtitle="1"]');
+                if (roomTitleEl) {
+                    const rIdx = parseInt(roomTitleEl.dataset.ridx, 10);
+                    return {
+                        tab: 'tab-rooms',
+                        roomIdx: !isNaN(rIdx) ? rIdx : null,
+                        selector: '#roomTitleInp',
+                        label: 'কক্ষ নম্বর'
+                    };
+                }
+
+                // 6. Room location
+                const roomLocEl = rawTarget.closest('[data-roomloc="1"]');
+                if (roomLocEl) {
+                    const rIdx = parseInt(roomLocEl.dataset.ridx, 10);
+                    if (mode === 'room-wise' && !isNaN(rIdx)) {
+                        return {
+                            tab: 'tab-rooms',
+                            roomIdx: rIdx,
+                            selector: `#allRoomsLocMount [data-locinp="${rIdx}"]`,
+                            fallback: '#roomLocationInp',
+                            label: 'কক্ষের অবস্থান'
+                        };
+                    }
+                    return {
+                        tab: 'tab-rooms',
+                        roomIdx: !isNaN(rIdx) ? rIdx : null,
+                        selector: '#roomLocationInp',
+                        label: 'কক্ষের অবস্থান'
+                    };
+                }
+
+                // 7. Table header (column head)
+                const headEl = rawTarget.closest('[data-head="1"]');
+                if (headEl) {
+                    const rIdx = parseInt(headEl.dataset.ridx, 10);
+                    const b = headEl.dataset.b;
+                    const c = headEl.dataset.c;
+                    return {
+                        tab: 'tab-rooms',
+                        roomIdx: !isNaN(rIdx) ? rIdx : null,
+                        selector: `[data-b="${b}"][data-c="${c}"][data-k="head"]`,
+                        fallback: `[data-b="${b}"][data-c="${c}"][data-k="label"]`,
+                        label: 'কলাম হেডার'
+                    };
+                }
+
+                // 8. Seat cell (roll number)
+                const cellEl = rawTarget.closest('[data-cell="1"]');
+                if (cellEl) {
+                    const rIdx = parseInt(cellEl.dataset.ridx, 10);
+                    const b = parseInt(cellEl.dataset.b, 10);
+                    const r = parseInt(cellEl.dataset.r, 10);
+                    const c = parseInt(cellEl.dataset.c, 10);
+                    const ownerCol = (!isNaN(rIdx) && !isNaN(b) && !isNaN(r) && !isNaN(c))
+                        ? findOwnerColForCell(rIdx, b, r, c)
+                        : c;
+                    return {
+                        tab: 'tab-rooms',
+                        roomIdx: !isNaN(rIdx) ? rIdx : null,
+                        selector: `[data-b="${b}"][data-c="${ownerCol}"][data-k="start"]`,
+                        fallback: `[data-b="${b}"][data-c="${c}"][data-k="start"]`,
+                        wrapColCard: true,
+                        label: 'রোল নম্বর / গ্রুপ'
+                    };
+                }
+
+                // 9. Room-wise subtitle / summary / total / page number
+                if (rawTarget.closest('[data-rwk="subtitle"]')) {
+                    return { tab: 'tab-mode', selector: '#rwSubtitleInp', label: 'তালিকার শিরোনাম' };
+                }
+                if (rawTarget.closest('.rw-school-sum-box')) {
+                    return { tab: 'tab-mode', selector: '#rwShowSchoolSumChk', label: 'প্রতিষ্ঠানভিত্তিক সারাংশ' };
+                }
+                if (rawTarget.closest('.rw-grand-row')) {
+                    return { tab: 'tab-mode', selector: '#rwShowGrandTotalChk', label: 'সর্বমোট সারি' };
+                }
+                if (rawTarget.closest('.rw-page-num')) {
+                    return { tab: 'tab-mode', selector: '#rwShowPageNumChk', label: 'পৃষ্ঠা নম্বর' };
+                }
+
+                // 10. Summary titles & summary section
+                const designEl = rawTarget.closest('[data-designk]');
+                if (designEl) {
+                    const dk = designEl.dataset.designk;
+                    if (dk === 'summaryTitle') return { tab: 'tab-mode', selector: '#summaryTitleInp', label: 'হিসাবের শিরোনাম' };
+                    if (dk === 'summaryTotalLabel') return { tab: 'tab-mode', selector: '#summaryTotalLabelInp', label: 'সর্বমোট লেবেল' };
+                }
+                const sumEl = rawTarget.closest('[data-sumk]');
+                if (sumEl) {
+                    const rIdx = parseInt(sumEl.dataset.ridx, 10);
+                    if (mode === 'room-wise' && !isNaN(rIdx)) {
+                        return {
+                            tab: 'tab-rooms',
+                            roomIdx: rIdx,
+                            selector: '#roomEditorMount [data-k="label"]',
+                            fallback: '#roomTitleInp',
+                            label: 'বিদ্যালয় / শ্রেণি লেবেল'
+                        };
+                    }
+                    return { tab: 'tab-mode', selector: '#summaryStyleSel', label: 'মোট হিসাবের ডিজাইন' };
+                }
+                if (rawTarget.closest('.sum-kpi-card, .sum-grid-table, .sum-colon-card, .sum-strip-wrap')) {
+                    return { tab: 'tab-mode', selector: '#summaryStyleSel', label: 'মোট হিসাবের অংশ' };
+                }
+
+                // 11. Notes & Notice banner
+                if (rawTarget.closest('.notice-banner')) {
+                    return { tab: 'tab-mode', selector: '#ntNoteInp', label: 'নোটিশ বার্তা' };
+                }
+                if (rawTarget.closest('.bullet-notes')) {
+                    return { tab: 'tab-mode', selector: '#bulletNotesInp', label: 'বুলেট নোট' };
+                }
+
+                // 12. Board banner, bench numbers, QR code
+                if (rawTarget.closest('.room-board-bar')) {
+                    return { tab: 'tab-mode', selector: '#showBoardBarChk', label: 'ব্ল্যাকবোর্ড ব্যানার' };
+                }
+                if (rawTarget.closest('.bench-num-td, .bench-num-th')) {
+                    return { tab: 'tab-mode', selector: '#showBenchNumsChk', label: 'বেঞ্চ নম্বর' };
+                }
+                if (rawTarget.closest('.qr-mini-box, .seat-sheet-qr')) {
+                    const qrSel = mode === 'notice' ? '#ntShowQrChk' : (mode === 'door-sign' ? '#dsShowQrChk' : '#showSheetQrChk');
+                    return { tab: 'tab-mode', selector: qrSel, label: 'QR কোড' };
+                }
+
+                // 13. Door sign extras
+                if (rawTarget.closest('.door-poster-arrow')) {
+                    return { tab: 'tab-mode', selector: '#dsRoomArrowSel', label: 'দিকনির্দেশনা (Arrow)' };
+                }
+                if (rawTarget.closest('.door-invig-line')) {
+                    return { tab: 'tab-mode', selector: '#dsShowInvigChk', label: 'পরিদর্শকের নাম' };
+                }
+
+                // 14. Mode-specific containers
+                if (rawTarget.closest('.sticker-card, .sticker-grid')) {
+                    return { tab: 'tab-mode', selector: '#stColsSel', label: 'স্টিকার সেটিংস' };
+                }
+                if (rawTarget.closest('.att-table')) {
+                    return { tab: 'tab-mode', selector: '#attShowSchoolChk', label: 'হাজিরা শিট সেটিংস' };
+                }
+                if (rawTarget.closest('.notice-card, .notice-grid')) {
+                    return { tab: 'tab-mode', selector: '#ntColsSel', label: 'নোটিশ বোর্ড সেটিংস' };
+                }
+                if (rawTarget.closest('.bundle-card, .bundle-grid')) {
+                    return { tab: 'tab-mode', selector: '#pdfPartsManagerCard', label: 'বান্ডিল লেবেল' };
+                }
+                if (rawTarget.closest('.rw-table')) {
+                    return { tab: 'tab-mode', selector: '#rwPerPageSel', label: 'কক্ষ ভিত্তিক তালিকা সেটিংস' };
+                }
+                if (rawTarget.closest('.seat-table')) {
+                    return { tab: 'tab-mode', selector: '#tableBorderSel', label: 'টেবিল বর্ডার ও স্টাইল' };
+                }
+
+                // 15. Page frame / sheet background fallback
+                if (rawTarget === sheet || rawTarget.classList.contains('sheet-inner')) {
+                    return { tab: 'tab-mode', selector: '#pageFrameSel', label: 'পেজ ফ্রেম' };
+                }
+
+                return null;
+            }
+
+            function revealAndHighlight(spec) {
+                if (!spec) return;
+
+                // Clear active sidebar search so hidden cards become visible
+                const searchInp = document.getElementById('settingsSearch');
+                if (searchInp && searchInp.value.trim()) {
+                    searchInp.value = '';
+                    if (typeof filterSettings === 'function') filterSettings('');
+                }
+
+                // If target belongs to a specific room, switch activeRoom in sidebar (without wiping focused preview DOM)
+                if (typeof spec.roomIdx === 'number' && spec.roomIdx >= 0 && spec.roomIdx < state.rooms.length && state.activeRoom !== spec.roomIdx) {
+                    state.activeRoom = spec.roomIdx;
+                    if (typeof renderSidebar === 'function') renderSidebar();
+                }
+
+                // Switch to the target sidebar tab
+                const tabBtn = document.querySelector(`.nav-tab[data-tab="${spec.tab}"]`);
+                if (tabBtn && !tabBtn.classList.contains('active')) {
+                    tabBtn.click();
+                }
+
+                // On mobile / single-pane view, switch from Preview to Editor so the user sees the highlight
+                const root = document.getElementById('workspaceRoot');
+                if (root && root.classList.contains('view-preview')) {
+                    root.classList.remove('view-preview');
+                    root.classList.add('view-editor');
+                    document.querySelectorAll('.bnav-btn').forEach(b => {
+                        b.classList.toggle('active', b.dataset.view === 'view-editor');
+                    });
+                }
+
+                // Find the target element inside the sidebar
+                requestAnimationFrame(() => {
+                    let target = document.querySelector(`.sidebar ${spec.selector}`);
+                    if (!target && spec.fallback) {
+                        target = document.querySelector(`.sidebar ${spec.fallback}`);
+                    }
+                    if (!target) return;
+
+                    // Expand parent card if collapsed
+                    const card = target.closest('.m-card');
+                    if (card && card.classList.contains('collapsed')) {
+                        card.classList.remove('collapsed');
+                    }
+
+                    // Choose the cleanest visual wrapper to highlight
+                    let highlightBox = target;
+                    if (spec.wrapColCard && target.closest('.col-card')) {
+                        highlightBox = target.closest('.col-card');
+                    } else if (['INPUT', 'SELECT', 'TEXTAREA'].includes(target.tagName)) {
+                        highlightBox = target.closest('.m-field, .switch-line, .upload-row') || target;
+                    }
+
+                    clearPrevHighlight();
+
+                    // Make sure it is scrolled smoothly into the center of the sidebar
+                    highlightBox.scrollIntoView({ behavior: 'smooth', block: 'center', inline: 'nearest' });
+
+                    // Force reflow so pulse animation restarts cleanly on repeated clicks
+                    void highlightBox.offsetWidth;
+                    highlightBox.classList.add('preview-sync-highlight');
+                    currentEl = highlightBox;
+
+                    if (card) {
+                        card.classList.add('preview-sync-card');
+                        currentCard = card;
+                        const headTitle = card.querySelector('.head-title-ico');
+                        if (headTitle) {
+                            const tag = document.createElement('span');
+                            tag.className = 'preview-sync-tag';
+                            tag.textContent = 'প্রিভিউ থেকে';
+                            headTitle.appendChild(tag);
+                            currentTag = tag;
+                        }
+                    }
+
+                    if (typeof toast === 'function' && spec.label) {
+                        toast(`এডিটরে খোলা হয়েছে: ${spec.label}`);
+                    }
+
+                    clearTimer = setTimeout(clearPrevHighlight, 2800);
+                });
+            }
+
+            function bindPreviewToSiteSync() {
+                const stack = document.getElementById('sheetsStack');
+                if (!stack || stack.dataset.syncBound === '1') return;
+                stack.dataset.syncBound = '1';
+
+                stack.addEventListener('click', (e) => {
+                    const spec = resolveTarget(e.target);
+                    if (spec) revealAndHighlight(spec);
+                });
+            }
+
+            if (document.readyState === 'loading') {
+                document.addEventListener('DOMContentLoaded', bindPreviewToSiteSync);
+            } else {
+                bindPreviewToSiteSync();
+            }
+        })();
+    </script>
+
 </body>
 </html>
