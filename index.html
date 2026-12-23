@@ -4046,9 +4046,10 @@
                 width: var(--sheet-w) !important;
                 box-shadow: none !important;
                 margin: 0 !important;
-                padding: 8mm 9mm !important;
+                padding: var(--sheet-pad, 10mm) !important;
             }
-            .paper-sheet.one-room-page {
+            .paper-sheet.one-room-page,
+            .paper-sheet.multi-room-sheet {
                 height: var(--sheet-h) !important;
                 min-height: var(--sheet-h) !important;
                 max-height: var(--sheet-h) !important;
@@ -4056,7 +4057,8 @@
                 break-after: page !important;
                 overflow: hidden !important;
             }
-            .paper-sheet.one-room-page:last-child {
+            .sheet-scale-shell:last-child .paper-sheet.one-room-page,
+            .sheet-scale-shell:last-child .paper-sheet.multi-room-sheet {
                 page-break-after: auto !important;
                 break-after: auto !important;
             }
@@ -4067,6 +4069,115 @@
             }
         }
     </style>
+    <style id="uiV2">
+        /* ===== Refreshed app chrome ===== */
+        .top-bar { box-shadow: 0 1px 0 var(--md-outline-variant), 0 6px 18px rgba(15,23,42,.06); }
+        .nav-tabs { grid-template-columns: repeat(6, 1fr); gap: 3px; padding: 8px; }
+        .nav-tab { font-size: .7rem; min-width: 0; min-height: 52px; padding: 5px 1px; line-height: 1.2; }
+        .nav-tab { overflow: hidden; white-space: nowrap; }
+        .nav-tab .material-symbols-outlined { max-width: 100%; overflow: hidden; }
+        .nav-tab.active { background: var(--md-primary); color: #fff; box-shadow: 0 4px 12px rgba(15,23,42,.18); }
+        [data-theme="dark"] .nav-tab.active { color: #0b1020; }
+        .sidebar-search { display: flex; align-items: center; gap: 7px; margin: 9px 12px 0; padding: 0 10px; border: 1px solid var(--md-outline-variant); border-radius: 999px; background: var(--md-surface); flex-shrink: 0; }
+        .sidebar-search input { border: 0 !important; background: transparent !important; min-height: 36px; padding: 4px 0; flex: 1; min-width: 0; box-shadow: none !important; }
+        .sidebar-search .material-symbols-outlined { font-size: 18px; color: var(--md-on-surface-variant); }
+        .sidebar-scroll.searching .tab-pane { display: block; }
+        .sidebar-scroll .m-card.search-miss { display: none !important; }
+        .m-card { background: var(--md-surface); border-radius: 14px; box-shadow: 0 1px 3px rgba(15,23,42,.06); padding: 13px; }
+        .m-card-head { cursor: pointer; user-select: none; }
+        .m-card-head .head-title-ico > .material-symbols-outlined { background: var(--md-primary-container); color: var(--md-on-primary-container); border-radius: 8px; padding: 4px; font-size: 17px; }
+        .m-card-head::after { content: '▾'; margin-left: 2px; opacity: .55; transition: transform .15s; }
+        .m-card-head .head-title-ico { margin-right: auto; }
+        .m-card.collapsed > .m-card-head { margin-bottom: 0; }
+        .m-card.collapsed > .m-card-head::after { transform: rotate(-90deg); }
+        .m-card.collapsed > :not(.m-card-head) { display: none !important; }
+        .preview-stage { background-image: radial-gradient(var(--md-outline-variant) 1px, transparent 1px); background-size: 18px 18px; }
+        button:focus-visible, input:focus-visible, select:focus-visible { outline: 2px solid var(--md-primary); outline-offset: 1px; }
+        .tool-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }
+        .tool-grid > button { min-height: 40px; justify-content: center; }
+        .check-list { margin-top: 9px; font-size: .8rem; display: grid; gap: 5px; }
+        .check-list div { padding: 7px 9px; border-radius: 8px; border-left: 4px solid #d97706; background: var(--md-surface-container); }
+        .check-list div.ok { border-left-color: #16a34a; }
+
+        /* ===== Template gallery ===== */
+        .tpl-filter { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 9px; }
+        .tpl-filter button { border: 1px solid var(--md-outline-variant); background: var(--md-surface); color: var(--md-on-surface); border-radius: 999px; padding: 4px 11px; font: 600 .74rem var(--ui-font); cursor: pointer; }
+        .tpl-filter button.active { background: var(--md-primary); border-color: var(--md-primary); color: #fff; }
+        [data-theme="dark"] .tpl-filter button.active { color: #0b1020; }
+        #presetGridMount { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
+        #presetGridMount .preset-card { flex-direction: column; align-items: stretch; gap: 6px; padding: 7px; position: relative; text-align: center; }
+        #presetGridMount .preset-card svg { width: 100%; height: auto; border-radius: 6px; border: 1px solid #cbd5e1; background: #fff; }
+        #presetGridMount .preset-meta strong { font-size: .76rem; display: block; line-height: 1.3; }
+        .tpl-wrap { position: relative; display: grid; }
+        .tpl-fav { position: absolute; top: 11px; right: 11px; border: 0; background: rgba(255,255,255,.92); color: #94a3b8; border-radius: 50%; width: 25px; height: 25px; cursor: pointer; font-size: 15px; line-height: 1; }
+        .tpl-fav.on { color: #d97706; }
+        .tpl-empty { grid-column: 1 / -1; font-size: .8rem; color: var(--md-on-surface-variant); }
+
+        /* ===== Alignment controls ===== */
+        .adv-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 7px; font-size: .79rem; font-weight: 600; }
+        .adv-row .seg { display: inline-flex; border: 1px solid var(--md-outline-variant); border-radius: 9px; overflow: hidden; flex-shrink: 0; }
+        .adv-row .seg button { border: 0; background: var(--md-surface); color: var(--md-on-surface); min-width: 38px; min-height: 29px; padding: 0 7px; cursor: pointer; font: 600 .72rem var(--ui-font); }
+        .adv-row .seg button + button { border-left: 1px solid var(--md-outline-variant); }
+        .adv-row .seg button.active { background: var(--md-primary); color: #fff; }
+        [data-theme="dark"] .adv-row .seg button.active { color: #0b1020; }
+        .adv-sub { font-size: .73rem; font-weight: 700; color: var(--md-on-surface-variant); margin: 11px 0 7px; border-top: 1px dashed var(--md-outline-variant); padding-top: 9px; }
+        .nudge { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 8px; }
+        .nudge label { font-size: .72rem; font-weight: 600; }
+        .nudge input { width: 100%; }
+        @media screen {
+            body.show-guides #sheetsStack .paper-sheet::before { content: ''; position: absolute; inset: var(--sheet-pad, 10mm); border: 1px dashed #ec4899; pointer-events: none; z-index: 30; }
+            body.show-guides #sheetsStack .paper-sheet::after { content: ''; position: absolute; top: 0; bottom: 0; left: 50%; border-left: 1px dashed #06b6d4; pointer-events: none; z-index: 30; }
+            body.show-guides #sheetsStack .paper-sheet { position: relative; }
+        }
+
+        /* ===== New header styles ===== */
+        #sheetsStack .sheet-header.head-band { background: var(--accent-ink); border-radius: 8px; padding: 10px 12px; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+        #sheetsStack .sheet-header.head-band, #sheetsStack .sheet-header.head-band * { color: #fff !important; }
+        #sheetsStack .sheet-header.head-band .h-room { border-color: #fff !important; background: transparent !important; }
+        #sheetsStack .sheet-header.head-boxed { border: 1.5px solid var(--accent-ink); border-radius: 12px; background: var(--accent-soft); padding: 9px 12px; }
+        #sheetsStack .sheet-header.head-underline { border: 0; border-bottom: 4px solid var(--accent-ink); padding-bottom: 7px; }
+        #sheetsStack .sheet-header.head-rules { border: 0; border-top: 3px double var(--accent-ink); border-bottom: 3px double var(--accent-ink); padding: 7px 0; }
+        #sheetsStack .sheet-header.head-sidebar { border: 0; border-left: 7px solid var(--accent-ink); border-right: 7px solid var(--accent-ink); background: var(--accent-grid); padding: 8px 12px; }
+
+        /* ===== New table styles (Pro PDF controls still take priority) ===== */
+        #sheetsStack .paper-sheet:not(.pro-active) .seat-table.b-bold td, #sheetsStack .paper-sheet:not(.pro-active) .seat-table.b-bold th { border: 2.5px solid var(--accent-ink); font-weight: 800; }
+        #sheetsStack .paper-sheet:not(.pro-active) .seat-table.b-bold th { background: var(--accent-ink); color: #fff; }
+        #sheetsStack .paper-sheet:not(.pro-active) .seat-table.b-lines td, #sheetsStack .paper-sheet:not(.pro-active) .seat-table.b-lines th { border: 0; border-bottom: 1px solid var(--accent-ink); }
+        #sheetsStack .paper-sheet:not(.pro-active) .seat-table.b-lines th { border-bottom-width: 2.5px; background: transparent; }
+        #sheetsStack .paper-sheet:not(.pro-active) .seat-table.b-tiles { border-collapse: separate; border-spacing: 3px; border: 0; }
+        #sheetsStack .paper-sheet:not(.pro-active) .seat-table.b-tiles td, #sheetsStack .paper-sheet:not(.pro-active) .seat-table.b-tiles th { border: 1.5px solid var(--accent-border); border-radius: 7px; }
+        #sheetsStack .paper-sheet:not(.pro-active) .seat-table.b-tiles th { background: var(--accent-soft); }
+        #sheetsStack .paper-sheet:not(.pro-active) .seat-table.b-dotted td, #sheetsStack .paper-sheet:not(.pro-active) .seat-table.b-dotted th { border: 1.5px dotted var(--accent-ink); }
+        #sheetsStack .paper-sheet:not(.pro-active) .seat-table.b-framed { border: 3px double var(--accent-ink); }
+        #sheetsStack .paper-sheet:not(.pro-active) .seat-table.b-framed td, #sheetsStack .paper-sheet:not(.pro-active) .seat-table.b-framed th { border: 1px solid var(--accent-border); }
+        #sheetsStack .paper-sheet:not(.pro-active) .seat-table.b-framed th { background: var(--accent-soft); border-bottom: 2px solid var(--accent-ink); }
+
+        /* ===== New page frames ===== */
+        #sheetsStack .paper-sheet.frame-thick .sheet-inner { border: 5px solid var(--accent-ink); padding: 13px 15px; }
+        #sheetsStack .paper-sheet.frame-topbottom .sheet-inner { border-top: 7px solid var(--accent-ink); border-bottom: 7px solid var(--accent-ink); padding: 13px 4px; }
+        #sheetsStack .paper-sheet.frame-leftbar .sheet-inner { border-left: 10px solid var(--accent-ink); padding: 6px 4px 6px 16px; }
+        #sheetsStack .paper-sheet.frame-inset .sheet-inner { border: 1px solid var(--accent-ink); outline: 2.5px solid var(--accent-ink); outline-offset: 4px; margin: 6px; padding: 13px 15px; }
+        #sheetsStack .paper-sheet.frame-rounded .sheet-inner { border: 2px solid var(--accent-ink); border-radius: 22px; padding: 16px 18px; }
+    
+/* ===== v3: view-specific editor ===== */
+.v3-badge { display: inline-block; vertical-align: middle; margin-left: 4px; padding: 1px 7px; border-radius: 999px; background: var(--md-primary); color: #fff; font-size: .68rem; font-weight: 800; line-height: 1.5; }
+[data-theme="dark"] .v3-badge { color: #0b1020; }
+.nav-tabs .nav-tab-mode { flex-direction: row; justify-content: center; gap: 8px; font-size: .84rem; white-space: normal; font-weight: 800; }
+.nav-tabs .nav-tab-mode:not(.active) { border: 1px solid var(--md-outline-variant); }
+.mode-shortcuts { display: flex; gap: 6px; margin-bottom: 10px; }
+.mode-shortcuts > button { flex: 1; min-width: 0; justify-content: center; }
+#tab-mode .pdf-mode-tabs { display: none; }
+.nav-tabs { grid-template-columns: minmax(0, 1fr) 62px 62px; }
+.mode-shortcuts { position: sticky; top: -13px; z-index: 3; background: var(--md-surface); margin: -13px -13px 0; padding: 9px 13px; }
+.mode-sec { display: flex; flex-direction: column; gap: 10px; margin-top: 14px; scroll-margin-top: 44px; }
+.mode-sec-title { font-size: .85rem; font-weight: 800; margin: 0; }
+.top-actions { display: contents; }
+@media screen and (max-width: 900px) {
+.top-actions { display: flex; flex-wrap: nowrap; align-items: center; gap: 8px; width: 100%; min-width: 0; overflow-x: auto; padding: 6px 2px 2px; scrollbar-width: none; }
+.top-actions > * { flex: 0 0 auto; }
+.top-actions #printBtn { order: -1; }
+}
+</style>
 </head>
 <body>
 
@@ -4084,7 +4195,7 @@
                 </svg>
             </div>
             <div class="brand-text">
-                <span class="brand-title">আসন বিন্যাস জেনারেটর</span>
+                <span class="brand-title">আসন বিন্যাস জেনারেটর <span class="v3-badge">v3</span></span>
                 <span class="brand-sub"><a class="dev-fb-link" href="https://fb.com/abidaljamee" target="_blank" rel="noopener noreferrer" title="Facebook এ যান">ডেভেলপার <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M22 12c0-5.52-4.48-10-10-10S2 6.48 2 12c0 4.99 3.66 9.12 8.44 9.88v-6.99H7.9v-2.89h2.54V9.8c0-2.5 1.49-3.89 3.77-3.89 1.09 0 2.24.2 2.24.2v2.46h-1.26c-1.24 0-1.63.77-1.63 1.56v1.87h2.78l-.44 2.89h-2.34v6.99C18.34 21.12 22 16.99 22 12z"/></svg><span>আবিদ আল জামী</span></a></span>
             </div>
         </div>
@@ -4121,7 +4232,8 @@
                 </button>
             </div>
 
-            <label class="toggle-pill" data-mode-only="seat-plan" title="প্রতি পেজে ১টি রুম অন/অফ করুন">
+            <div class="top-actions">
+<label class="toggle-pill" data-mode-only="seat-plan" title="প্রতি পেজে ১টি রুম অন/অফ করুন">
                 <span>প্রতি পেজে ১টি রুম</span>
                 <input type="checkbox" id="topOneRoomToggle" checked>
                 <span class="md-switch"></span>
@@ -4152,6 +4264,7 @@
             <button type="button" class="md-icon-btn" id="undoBtn" title="পূর্বাবস্থায় ফিরুন (Ctrl+Z)" disabled style="opacity:0.5;">
                 <span class="material-symbols-outlined">undo</span>
             </button>
+<button type="button" class="md-icon-btn" id="redoBtn" title="আবার করুন (Ctrl+Y)" disabled style="opacity:0.45;"><span class="material-symbols-outlined">redo</span></button>
 
             <button type="button" class="md-btn md-btn-tonal md-btn-sm" id="topSaveWorkBtn" title="কাজ সংরক্ষণ করুন (Ctrl+S)" style="min-height:38px;">
                 <span class="material-symbols-outlined" style="font-size:18px;">save</span>
@@ -4167,6 +4280,7 @@
                 PDF / প্রিন্ট
             </button>
         </div>
+</div>
     </header>
 
     <!-- MAIN WORKSPACE -->
@@ -4175,67 +4289,310 @@
         <!-- EDITOR SIDEBAR -->
         <aside class="sidebar">
             <nav class="nav-tabs">
-                <button type="button" class="nav-tab active" data-tab="tab-rooms">
-                    <span class="material-symbols-outlined">chair_alt</span>
-                    কক্ষ ও রোল
-                </button>
-                <button type="button" class="nav-tab" data-tab="tab-inst">
-                    <span class="material-symbols-outlined">school</span>
-                    প্রতিষ্ঠান ও লেখা
-                </button>
-                <button type="button" class="nav-tab" data-tab="tab-design">
-                    <span class="material-symbols-outlined">palette</span>
-                    ডিজাইন টেমপ্লেট
-                </button>
-                <button type="button" class="nav-tab" data-tab="tab-page">
-                    <span class="material-symbols-outlined">tune</span>
-                    পেজ ও ফন্ট
-                </button>
-            </nav>
+<button type="button" class="nav-tab nav-tab-mode active" data-tab="tab-mode"><span class="material-symbols-outlined" id="modeTabIcon">grid_view</span><span id="modeTabLabel">আসন বিন্যাস এডিটর</span></button>
+<button type="button" class="nav-tab" data-tab="tab-rooms"><span class="material-symbols-outlined">chair_alt</span>কক্ষ</button>
+<button type="button" class="nav-tab" data-tab="tab-files"><span class="material-symbols-outlined">folder</span>ফাইল</button>
+</nav>
+<div class="sidebar-search"><span class="material-symbols-outlined">search</span><input type="search" id="settingsSearch" placeholder="সেটিং খুঁজুন…" aria-label="সেটিং খুঁজুন"></div>
 
             <div class="sidebar-scroll">
                 <!-- TAB 1: ROOMS & ROLLS -->
-                <div class="tab-pane active" id="tab-rooms">
-                    <div class="stats-bar" id="globalStatsBar"></div>
-                    <div class="global-max-bar">
-                        <span>মোট সর্বোচ্চ শিক্ষার্থীর সংখ্যা (সকল কক্ষ):</span>
-                        <input type="number" id="globalMaxStudentsInp" min="0" max="99999" placeholder="সীমাহীন">
-                    </div>
-
-                    <div class="m-card">
+                <div class="tab-pane active" id="tab-mode">
+<div class="mode-shortcuts">
+<button type="button" class="md-btn md-btn-outlined md-btn-sm" data-sec="sec-info">তথ্য</button>
+<button type="button" class="md-btn md-btn-outlined md-btn-sm" data-sec="sec-design">ডিজাইন</button>
+<button type="button" class="md-btn md-btn-outlined md-btn-sm" data-sec="sec-page">পেজ</button>
+<button type="button" class="md-btn md-btn-outlined md-btn-sm" data-sec="sec-align">অ্যালাইন</button>
+</div>
+<div class="m-card" data-mode-only="seat-plan">
                         <div class="m-card-head">
-                            <span class="head-title-ico"><span class="material-symbols-outlined">meeting_room</span>কক্ষ নির্বাচন</span>
-                            <div style="display:flex; gap:6px;">
-                                <button type="button" class="md-btn md-btn-outlined md-btn-sm" id="copyRoomBtn"><span class="material-symbols-outlined" style="font-size:16px;">content_copy</span>কপি</button>
-                                <button type="button" class="md-btn md-btn-tonal md-btn-sm" id="addRoomBtn"><span class="material-symbols-outlined" style="font-size:16px;">add_circle</span>নতুন কক্ষ</button>
+                            <span class="head-title-ico"><span class="material-symbols-outlined">grid_view</span>আসন বিন্যাস সেটিংস</span>
+                            <span class="mode-ctx-badge">আসন বিন্যাস</span>
+                        </div>
+                        <label class="switch-line" style="min-height:30px; font-size:0.82rem;">
+                            <span>প্রতি পেজে ১টি রুম</span>
+                            <input type="checkbox" id="panelOneRoomToggle">
+                        </label>
+                        <label class="switch-line" style="min-height:30px; font-size:0.82rem;">
+                            <span>কলাম হেডার দেখান</span>
+                            <input type="checkbox" id="showColHeadChk">
+                        </label>
+                        <label class="switch-line" style="min-height:30px; font-size:0.82rem;">
+                            <span>Zigzag বিকল্প সেলে ধূসর শেড</span>
+                            <input type="checkbox" id="zigzagShadeChk">
+                        </label>
+                        <label class="switch-line" style="min-height:30px; font-size:0.82rem;">
+                            <span>জোড়-বিজোড় সারিতে হালকা শেড</span>
+                            <input type="checkbox" id="zebraTintChk">
+                        </label>
+                        <label class="switch-line" style="min-height:30px; font-size:0.82rem;">
+                            <span>বাংলা সংখ্যায় রোল (১২৩)</span>
+                            <input type="checkbox" id="bnDigitsChk">
+                        </label>
+                        <label class="switch-line" style="min-height:30px; font-size:0.82rem;">
+                            <span>আসন শিটে QR কোড দেখান</span>
+                            <input type="checkbox" id="showSheetQrChk">
+                        </label>
+                        <label class="switch-line" style="min-height:30px; font-size:0.82rem;">
+                            <span>ব্ল্যাকবোর্ড / শিক্ষকের টেবিল ব্যানার</span>
+                            <input type="checkbox" id="showBoardBarChk">
+                        </label>
+                        <label class="switch-line" style="min-height:30px; font-size:0.82rem;">
+                            <span>বেঞ্চ নম্বর (বেঞ্চ ১, ২...)</span>
+                            <input type="checkbox" id="showBenchNumsChk">
+                        </label>
+                        <div class="row-2 m-field" style="margin-top:6px;">
+                            <div>
+                                <label class="m-label">টেবিল আনুভূমিক (Horizontal)</label>
+                                <select id="tablesHAlignSel">
+                                    <option value="space-between">সমান দূরত্ব</option>
+                                    <option value="center">মাঝে (Center)</option>
+                                    <option value="flex-start">বামে (Left)</option>
+                                    <option value="flex-end">ডানে (Right)</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="m-label">টেবিল উল্লম্ব (Vertical)</label>
+                                <select id="tablesVAlignSel">
+                                    <option value="flex-start">উপরে (Top)</option>
+                                    <option value="center">মাঝে (Middle)</option>
+                                    <option value="flex-end">নিচে (Bottom)</option>
+                                </select>
                             </div>
                         </div>
-                        <div class="chips-row" id="roomChipsMount"></div>
-                        <div class="room-range-bar">
-                            <span class="rr-lbl">কক্ষ রেঞ্জ:</span>
-                            <input type="number" id="roomRangeStartInp" min="1" max="9999" value="101" placeholder="শুরু">
-                            <span class="rr-lbl">থেকে</span>
-                            <input type="number" id="roomRangeEndInp" min="1" max="9999" value="105" placeholder="শেষ">
-                            <button type="button" class="md-btn md-btn-tonal md-btn-sm" id="genRoomRangeBtn" style="min-height:30px; padding:0 10px; font-size:0.75rem;">
-                                <span class="material-symbols-outlined" style="font-size:15px;">bolt</span>তৈরি করুন
+                        <div class="seat-hint-strip">
+                            <span class="material-symbols-outlined" style="font-size:16px;">drag_indicator</span>
+                            <span>ড্র্যাগ করে আসন বদলান • রাইট-ক্লিক করে সংরক্ষিত/ফাঁকা করুন</span>
+                        </div>
+                        <div class="row-2 m-field" style="margin-top:8px; padding-top:8px; border-top:1px dashed var(--md-outline-variant);">
+                            <div>
+                                <label class="m-label"><span>ঘরের উচ্চতা</span><span class="m-val-chip"><span id="cellHeightVal">34</span>px</span></label>
+                                <input type="range" id="cellHeightRng" min="22" max="54" value="34">
+                            </div>
+                            <div>
+                                <label class="m-label"><span>টেবিলের ফাঁকা জায়গা</span><span class="m-val-chip"><span id="tableGapVal">12</span>px</span></label>
+                                <input type="range" id="tableGapRng" min="4" max="26" value="12">
+                            </div>
+                        </div>
+                    </div>
+<div class="m-card" data-mode-only="room-wise">
+                        <div class="m-card-head">
+                            <span class="head-title-ico"><span class="material-symbols-outlined">table_rows</span>কক্ষ ভিত্তিক তালিকা সেটিংস</span>
+                            <button type="button" class="md-btn md-btn-tonal md-btn-sm" id="exportRwCsvBtn" title="Excel/CSV হিসেবে ডাউনলোড করুন" style="min-height:28px; padding:0 9px; font-size:0.74rem;"><span class="material-symbols-outlined" style="font-size:15px;">download</span>Excel / CSV</button>
+                        </div>
+                        <div class="m-field">
+                            <label class="m-label">তালিকার শিরোনাম (সাব-হেডার)</label>
+                            <input type="text" id="rwSubtitleInp" placeholder="কক্ষ ভিত্তিক আসন বিন্যাস:">
+                        </div>
+                        <div class="row-2 m-field">
+                            <div>
+                                <label class="m-label">প্রতি পেজে কক্ষ</label>
+                                <select id="rwPerPageSel">
+                                    <option value="0">সবগুলো ১ পেজে</option>
+                                    <option value="4">৪টি কক্ষ</option>
+                                    <option value="5">৫টি কক্ষ</option>
+                                    <option value="6">৬টি কক্ষ</option>
+                                    <option value="7">৭টি কক্ষ</option>
+                                    <option value="8">৮টি কক্ষ</option>
+                                    <option value="10">১০টি কক্ষ</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="m-label">সংখ্যা ফরম্যাট</label>
+                                <select id="rwRollPadSel">
+                                    <option value="2">২ অঙ্ক (০১, ০৭)</option>
+                                    <option value="0">সাধারণ (১, ৭)</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="m-field">
+                            <label class="m-label">টেবিলের শেড স্টাইল</label>
+                            <select id="rwShadeModeSel">
+                                <option value="alt-row">বিকল্প সারিতে ধূসর শেড</option>
+                                <option value="alt-room">প্রতি কক্ষ পরপর হালকা শেড</option>
+                                <option value="accent-tint">থিম রঙের হালকা শেড</option>
+                                <option value="clean-white">সাদাকালো ক্লিন (শেড ছাড়া)</option>
+                            </select>
+                        </div>
+                        <div class="row-2">
+                            <label class="switch-line" style="min-height:28px; font-size:0.78rem;">
+                                <span>অবস্থান কলাম</span>
+                                <input type="checkbox" id="rwShowLocColChk">
+                            </label>
+                            <label class="switch-line" style="min-height:28px; font-size:0.78rem;">
+                                <span>মোট সংখ্যা কলাম</span>
+                                <input type="checkbox" id="rwShowTotalColChk">
+                            </label>
+                        </div>
+                        <div class="row-2">
+                            <label class="switch-line" style="min-height:28px; font-size:0.78rem;">
+                                <span>মন্তব্য / স্বাক্ষর কলাম</span>
+                                <input type="checkbox" id="rwShowRemarkColChk">
+                            </label>
+                            <label class="switch-line" style="min-height:28px; font-size:0.78rem;">
+                                <span>ভবন অনুযায়ী সাজান</span>
+                                <input type="checkbox" id="rwGroupByLocChk">
+                            </label>
+                        </div>
+                        <label class="switch-line" style="min-height:30px; font-size:0.8rem;">
+                            <span>প্রতিষ্ঠানভিত্তিক মোট পরীক্ষার্থী সারাংশ</span>
+                            <input type="checkbox" id="rwShowSchoolSumChk">
+                        </label>
+                        <div class="row-2">
+                            <label class="switch-line" style="min-height:28px; font-size:0.78rem;">
+                                <span>পৃষ্ঠা নম্বর (১/২)</span>
+                                <input type="checkbox" id="rwShowPageNumChk">
+                            </label>
+                            <label class="switch-line" style="min-height:28px; font-size:0.78rem;">
+                                <span>সর্বমোট সারি</span>
+                                <input type="checkbox" id="rwShowGrandTotalChk">
+                            </label>
+                        </div>
+                        <label class="switch-line" style="min-height:28px; font-size:0.78rem;">
+                            <span>কক্ষ শুধু সংখ্যা (১০১)</span>
+                            <input type="checkbox" id="rwShortRoomNoChk">
+                        </label>
+                    </div>
+<div class="m-card" data-mode-only="stickers">
+                        <div class="m-card-head">
+                            <span class="head-title-ico"><span class="material-symbols-outlined">confirmation_number</span>বেঞ্চ স্টিকার সেটিংস</span>
+                            <span class="mode-ctx-badge">স্টিকার</span>
+                        </div>
+                        <div class="row-2 m-field">
+                            <div>
+                                <label class="m-label">প্রতি সারিতে স্টিকার</label>
+                                <select id="stColsSel">
+                                    <option value="3">৩টি কলাম (বড়)</option>
+                                    <option value="4">৪টি কলাম (মিডিয়াম)</option>
+                                    <option value="5">৫টি কলাম (কম্প্যাক্ট)</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="m-label">কোন কক্ষ দেখাবেন</label>
+                                <select id="stScopeSel">
+                                    <option value="all">সকল কক্ষ</option>
+                                    <option value="active">শুধু নির্বাচিত কক্ষ</option>
+                                </select>
+                            </div>
+                        </div>
+                        <label class="switch-line" style="min-height:28px; font-size:0.8rem;">
+                            <span>বিদ্যালয়ের নাম দেখান</span>
+                            <input type="checkbox" id="stShowSchoolChk">
+                        </label>
+                        <label class="switch-line" style="min-height:28px; font-size:0.8rem;">
+                            <span>আসন অবস্থান (টেবিল/বেঞ্চ) দেখান</span>
+                            <input type="checkbox" id="stShowSeatPosChk">
+                        </label>
+                    </div>
+<div class="m-card" data-mode-only="attendance">
+                        <div class="m-card-head">
+                            <span class="head-title-ico"><span class="material-symbols-outlined">fact_check</span>হাজিরা শিট সেটিংস</span>
+                            <span class="mode-ctx-badge">হাজিরা শিট</span>
+                        </div>
+                        <div class="m-field">
+                            <label class="m-label">কোন কক্ষ প্রিন্ট করবেন</label>
+                            <select id="attScopeSel">
+                                <option value="all">সকল কক্ষ (প্রতি কক্ষ ১ পেজ)</option>
+                                <option value="active">শুধু নির্বাচিত কক্ষ</option>
+                            </select>
+                        </div>
+                        <label class="switch-line" style="min-height:28px; font-size:0.8rem;">
+                            <span>বিদ্যালয়ের নাম কলাম</span>
+                            <input type="checkbox" id="attShowSchoolChk">
+                        </label>
+                        <label class="switch-line" style="min-height:28px; font-size:0.8rem;">
+                            <span>খাতা নম্বর ও স্বাক্ষর কলাম</span>
+                            <input type="checkbox" id="attShowSignChk">
+                        </label>
+                    </div>
+<div class="m-card" data-mode-only="notice">
+                        <div class="m-card-head">
+                            <span class="head-title-ico"><span class="material-symbols-outlined">campaign</span>নোটিশ বোর্ড সেটিংস</span>
+                            <span class="mode-ctx-badge">নোটিশ বোর্ড</span>
+                        </div>
+                        <div class="m-field">
+                            <label class="m-label">কলাম সংখ্যা</label>
+                            <select id="ntColsSel">
+                                <option value="2">২টি কলাম (বড় ফন্ট)</option>
+                                <option value="3">৩টি কলাম (কম্প্যাক্ট)</option>
+                            </select>
+                        </div>
+                        <div class="m-field">
+                            <label class="m-label">নিচের নির্দেশনা বার্তা</label>
+                            <input type="text" id="ntNoteInp" placeholder="যেমন: পরীক্ষা শুরুর ৩০ মিনিট পূর্বে কক্ষে প্রবেশ করুন।">
+                        </div>
+                        <label class="switch-line" style="min-height:28px; font-size:0.8rem;">
+                            <span>নোটিশ বোর্ডে QR কোড দেখান</span>
+                            <input type="checkbox" id="ntShowQrChk">
+                        </label>
+                    </div>
+<div class="m-card" data-mode-only="door-sign">
+                        <div class="m-card-head">
+                            <span class="head-title-ico"><span class="material-symbols-outlined">door_front</span>দরজার পোস্টার সেটিংস</span>
+                            <span class="mode-ctx-badge">পোস্টার</span>
+                        </div>
+                        <div class="m-field">
+                            <label class="m-label">কোন কক্ষ প্রিন্ট করবেন</label>
+                            <select id="dsScopeSel">
+                                <option value="all">সকল কক্ষ (প্রতি কক্ষ ১ পেজ)</option>
+                                <option value="active">শুধু নির্বাচিত কক্ষ</option>
+                            </select>
+                        </div>
+                        <div class="m-field">
+                            <label class="m-label">নির্বাচিত কক্ষের দিকনির্দেশনা (Arrow)</label>
+                            <select id="dsRoomArrowSel">
+                                <option value="">কোনটি নয়</option>
+                                <option value="⬅ বামে">⬅ বামে</option>
+                                <option value="➡ ডানে">➡ ডানে</option>
+                                <option value="⬆ সোজা">⬆ সোজা</option>
+                                <option value="↗ ২য় তলা">↗ ২য় তলা</option>
+                                <option value="↘ নিচতলা">↘ নিচতলা</option>
+                            </select>
+                        </div>
+                        <label class="switch-line" style="min-height:28px; font-size:0.8rem;">
+                            <span>পোস্টারে QR কোড দেখান</span>
+                            <input type="checkbox" id="dsShowQrChk">
+                        </label>
+                        <label class="switch-line" style="min-height:28px; font-size:0.8rem;">
+                            <span>দায়িত্বপ্রাপ্ত পরিদর্শকের নাম</span>
+                            <input type="checkbox" id="dsShowInvigChk">
+                        </label>
+                    </div>
+<div class="m-card" id="pdfPartsManagerCard">
+                        <div class="m-card-head">
+                            <span class="head-title-ico"><span class="material-symbols-outlined">tune</span>PDF অংশ নিয়ন্ত্রণ (Active / Remove)</span>
+                            <span class="mode-ctx-badge" id="pdfMgrActiveCount">সব চালু</span>
+                        </div>
+                        <div class="pdf-mode-tabs" id="pdfModeTabsMount"></div>
+                        <div class="pdf-parts-grid" id="pdfPartsGridMount"></div>
+                        <div class="pdf-parts-actions">
+                            <button type="button" class="md-btn md-btn-tonal md-btn-sm" id="pdfPartsEnableAllBtn" style="flex:1; min-height:30px;">
+                                <span class="material-symbols-outlined" style="font-size:15px;">check_circle</span>সব Active করুন
+                            </button>
+                            <button type="button" class="md-btn md-btn-outlined md-btn-sm" id="pdfPartsMinimalBtn" style="flex:1; min-height:30px;">
+                                <span class="material-symbols-outlined" style="font-size:15px;">filter_alt</span>ন্যূনতম প্রিন্ট
                             </button>
                         </div>
                     </div>
+<div class="mode-sec" id="sec-info">
+<h3 class="mode-sec-title">তথ্য</h3>
+                    
 
-                    <div class="m-card" id="allRoomsLocCard" data-mode-only="room-wise">
-                        <div class="m-card-head">
-                            <span class="head-title-ico"><span class="material-symbols-outlined">location_on</span>কক্ষের অবস্থান (সকল কক্ষ)</span>
-                            <span style="font-size:0.74rem; color:var(--md-on-surface-variant); font-weight:600;">ভবন / তলা</span>
-                        </div>
-                        <div id="allRoomsLocMount"></div>
-                    </div>
+                    <!-- NEW: FREEDOM TO ADD CUSTOM TEXTS -->
+                    
 
-                    <div id="roomEditorMount"></div>
-                </div>
+                    
 
-                <!-- TAB 2: INSTITUTION, LOGO & CUSTOM TEXT -->
-                <div class="tab-pane" id="tab-inst">
-                    <div class="m-card">
+                    
+
+                    
+
+                    
+
+                    
+
+                    
+                <div class="m-card">
                         <div class="m-card-head"><span class="head-title-ico"><span class="material-symbols-outlined">apartment</span>প্রতিষ্ঠান ও পরীক্ষার তথ্য</span></div>
                         <div class="m-field">
                             <label class="m-label">প্রতিষ্ঠান / পরীক্ষার নাম</label>
@@ -4325,143 +4682,7 @@
                             <input type="text" id="invigSigTitleInp" placeholder="কক্ষ পরিদর্শকের স্বাক্ষর">
                         </div>
                     </div>
-
-                    <!-- NEW: FREEDOM TO ADD CUSTOM TEXTS -->
-                    <div class="m-card" data-mode-only="stickers">
-                        <div class="m-card-head">
-                            <span class="head-title-ico"><span class="material-symbols-outlined">confirmation_number</span>বেঞ্চ স্টিকার সেটিংস</span>
-                            <span class="mode-ctx-badge">স্টিকার</span>
-                        </div>
-                        <div class="row-2 m-field">
-                            <div>
-                                <label class="m-label">প্রতি সারিতে স্টিকার</label>
-                                <select id="stColsSel">
-                                    <option value="3">৩টি কলাম (বড়)</option>
-                                    <option value="4">৪টি কলাম (মিডিয়াম)</option>
-                                    <option value="5">৫টি কলাম (কম্প্যাক্ট)</option>
-                                </select>
-                            </div>
-                            <div>
-                                <label class="m-label">কোন কক্ষ দেখাবেন</label>
-                                <select id="stScopeSel">
-                                    <option value="all">সকল কক্ষ</option>
-                                    <option value="active">শুধু নির্বাচিত কক্ষ</option>
-                                </select>
-                            </div>
-                        </div>
-                        <label class="switch-line" style="min-height:28px; font-size:0.8rem;">
-                            <span>বিদ্যালয়ের নাম দেখান</span>
-                            <input type="checkbox" id="stShowSchoolChk">
-                        </label>
-                        <label class="switch-line" style="min-height:28px; font-size:0.8rem;">
-                            <span>আসন অবস্থান (টেবিল/বেঞ্চ) দেখান</span>
-                            <input type="checkbox" id="stShowSeatPosChk">
-                        </label>
-                    </div>
-
-                    <div class="m-card" data-mode-only="attendance">
-                        <div class="m-card-head">
-                            <span class="head-title-ico"><span class="material-symbols-outlined">fact_check</span>হাজিরা শিট সেটিংস</span>
-                            <span class="mode-ctx-badge">হাজিরা শিট</span>
-                        </div>
-                        <div class="m-field">
-                            <label class="m-label">কোন কক্ষ প্রিন্ট করবেন</label>
-                            <select id="attScopeSel">
-                                <option value="all">সকল কক্ষ (প্রতি কক্ষ ১ পেজ)</option>
-                                <option value="active">শুধু নির্বাচিত কক্ষ</option>
-                            </select>
-                        </div>
-                        <label class="switch-line" style="min-height:28px; font-size:0.8rem;">
-                            <span>বিদ্যালয়ের নাম কলাম</span>
-                            <input type="checkbox" id="attShowSchoolChk">
-                        </label>
-                        <label class="switch-line" style="min-height:28px; font-size:0.8rem;">
-                            <span>খাতা নম্বর ও স্বাক্ষর কলাম</span>
-                            <input type="checkbox" id="attShowSignChk">
-                        </label>
-                    </div>
-
-                    <div class="m-card" data-mode-only="notice">
-                        <div class="m-card-head">
-                            <span class="head-title-ico"><span class="material-symbols-outlined">campaign</span>নোটিশ বোর্ড সেটিংস</span>
-                            <span class="mode-ctx-badge">নোটিশ বোর্ড</span>
-                        </div>
-                        <div class="m-field">
-                            <label class="m-label">কলাম সংখ্যা</label>
-                            <select id="ntColsSel">
-                                <option value="2">২টি কলাম (বড় ফন্ট)</option>
-                                <option value="3">৩টি কলাম (কম্প্যাক্ট)</option>
-                            </select>
-                        </div>
-                        <div class="m-field">
-                            <label class="m-label">নিচের নির্দেশনা বার্তা</label>
-                            <input type="text" id="ntNoteInp" placeholder="যেমন: পরীক্ষা শুরুর ৩০ মিনিট পূর্বে কক্ষে প্রবেশ করুন।">
-                        </div>
-                        <label class="switch-line" style="min-height:28px; font-size:0.8rem;">
-                            <span>নোটিশ বোর্ডে QR কোড দেখান</span>
-                            <input type="checkbox" id="ntShowQrChk">
-                        </label>
-                    </div>
-
-                    <div class="m-card" data-mode-only="door-sign">
-                        <div class="m-card-head">
-                            <span class="head-title-ico"><span class="material-symbols-outlined">door_front</span>দরজার পোস্টার সেটিংস</span>
-                            <span class="mode-ctx-badge">পোস্টার</span>
-                        </div>
-                        <div class="m-field">
-                            <label class="m-label">কোন কক্ষ প্রিন্ট করবেন</label>
-                            <select id="dsScopeSel">
-                                <option value="all">সকল কক্ষ (প্রতি কক্ষ ১ পেজ)</option>
-                                <option value="active">শুধু নির্বাচিত কক্ষ</option>
-                            </select>
-                        </div>
-                        <div class="m-field">
-                            <label class="m-label">নির্বাচিত কক্ষের দিকনির্দেশনা (Arrow)</label>
-                            <select id="dsRoomArrowSel">
-                                <option value="">কোনটি নয়</option>
-                                <option value="⬅ বামে">⬅ বামে</option>
-                                <option value="➡ ডানে">➡ ডানে</option>
-                                <option value="⬆ সোজা">⬆ সোজা</option>
-                                <option value="↗ ২য় তলা">↗ ২য় তলা</option>
-                                <option value="↘ নিচতলা">↘ নিচতলা</option>
-                            </select>
-                        </div>
-                        <label class="switch-line" style="min-height:28px; font-size:0.8rem;">
-                            <span>পোস্টারে QR কোড দেখান</span>
-                            <input type="checkbox" id="dsShowQrChk">
-                        </label>
-                        <label class="switch-line" style="min-height:28px; font-size:0.8rem;">
-                            <span>দায়িত্বপ্রাপ্ত পরিদর্শকের নাম</span>
-                            <input type="checkbox" id="dsShowInvigChk">
-                        </label>
-                    </div>
-
-                    <div class="m-card" id="pdfPartsManagerCard">
-                        <div class="m-card-head">
-                            <span class="head-title-ico"><span class="material-symbols-outlined">tune</span>PDF অংশ নিয়ন্ত্রণ (Active / Remove)</span>
-                            <span class="mode-ctx-badge" id="pdfMgrActiveCount">সব চালু</span>
-                        </div>
-                        <div class="pdf-mode-tabs" id="pdfModeTabsMount"></div>
-                        <div class="pdf-parts-grid" id="pdfPartsGridMount"></div>
-                        <div class="pdf-parts-actions">
-                            <button type="button" class="md-btn md-btn-tonal md-btn-sm" id="pdfPartsEnableAllBtn" style="flex:1; min-height:30px;">
-                                <span class="material-symbols-outlined" style="font-size:15px;">check_circle</span>সব Active করুন
-                            </button>
-                            <button type="button" class="md-btn md-btn-outlined md-btn-sm" id="pdfPartsMinimalBtn" style="flex:1; min-height:30px;">
-                                <span class="material-symbols-outlined" style="font-size:15px;">filter_alt</span>ন্যূনতম প্রিন্ট
-                            </button>
-                        </div>
-                    </div>
-
-                    <div class="m-card" data-mode-only="seat-plan">
-                        <div class="m-card-head">
-                            <span class="head-title-ico"><span class="material-symbols-outlined">post_add</span>কাস্টম লেখা যোগ করুন</span>
-                            <button type="button" class="md-btn md-btn-tonal md-btn-sm" id="addCustomTxtBtn"><span class="material-symbols-outlined" style="font-size:16px;">add</span>লেখা যোগ করুন</button>
-                        </div>
-                        <div id="customTextsMount"></div>
-                    </div>
-
-                    <div class="m-card">
+<div class="m-card">
                         <div class="m-card-head"><span class="head-title-ico"><span class="material-symbols-outlined">image</span>বিদ্যালয়ের লোগো</span></div>
                         <div class="m-field">
                             <div class="upload-row">
@@ -4496,11 +4717,192 @@
                             <input type="range" id="wmOpacityRng" min="4" max="35" value="12">
                         </div>
                     </div>
-                </div>
+<div class="m-card" data-mode-only="seat-plan">
+                        <div class="m-card-head">
+                            <span class="head-title-ico"><span class="material-symbols-outlined">post_add</span>কাস্টম লেখা যোগ করুন</span>
+                            <button type="button" class="md-btn md-btn-tonal md-btn-sm" id="addCustomTxtBtn"><span class="material-symbols-outlined" style="font-size:16px;">add</span>লেখা যোগ করুন</button>
+                        </div>
+                        <div id="customTextsMount"></div>
+                    </div>
+</div>
+<div class="mode-sec" id="sec-design">
+<h3 class="mode-sec-title">ডিজাইন</h3>
+                    
 
-                <!-- TAB 3: DESIGN TEMPLATES -->
-                <div class="tab-pane" id="tab-design">
-                    <div class="m-card">
+                    
+
+                    
+
+                    
+
+                    
+                <div class="m-card">
+                        <div class="m-card-head">
+                            <span class="head-title-ico"><span class="material-symbols-outlined">auto_awesome_mosaic</span>ডিজাইন টেমপ্লেট (<span id="tplCount"></span>টি)</span>
+                        </div>
+                        <div class="tpl-filter" id="tplFilterMount"></div>
+                        <div class="preset-grid" id="presetGridMount"></div>
+                    </div>
+<div class="m-card">
+                        <div class="m-card-head"><span class="head-title-ico"><span class="material-symbols-outlined">tune</span>হিসাব, বর্ডার ও রঙ কাস্টমাইজেশন</span></div>
+
+                        <div class="m-field" data-mode-only="seat-plan">
+                            <label class="m-label">মোট হিসাবের ডিজাইন</label>
+                            <select id="summaryStyleSel">
+                                <option value="kpi-cards">আধুনিক কার্ড + রোল পরিসর ব্যাজ</option>
+                                <option value="table-grid">সুসংগঠিত ৪-কলাম ছক (টেবিল)</option>
+                                <option value="colon-split">পাশাপাশি হিসাব ও স্বাক্ষর কার্ড</option>
+                                <option value="compact-strip">মিনিমাল ডটেড-লিডার স্ট্রিপ</option>
+                            </select>
+                        </div>
+                        <div class="sum-edit-box m-field" data-mode-only="seat-plan">
+                            <label class="switch-line" style="min-height:30px;">
+                                <span>মোট হিসাবের অংশ দেখান</span>
+                                <input type="checkbox" id="showSummaryChk">
+                            </label>
+                            <div class="m-field" style="margin-top:4px;">
+                                <label class="m-label">কলাম লেবেল (বিদ্যালয় / শ্রেণি)</label>
+                                <div class="seg-group" id="entityLabelSegGroup2">
+                                    <button type="button" class="seg-btn active" data-elmode="auto">স্বয়ংক্রিয়</button>
+                                    <button type="button" class="seg-btn" data-elmode="school">বিদ্যালয়ের নাম</button>
+                                    <button type="button" class="seg-btn" data-elmode="class">শ্রেণি</button>
+                                </div>
+                            </div>
+                            <div class="row-2 m-field" style="margin-top:6px;">
+                                <div>
+                                    <label class="m-label">হিসাবের শিরোনাম</label>
+                                    <input type="text" id="summaryTitleInp" placeholder="ছাত্রছাত্রীদের মোট হিসাব">
+                                </div>
+                                <div>
+                                    <label class="m-label">সর্বমোট লেবেল</label>
+                                    <input type="text" id="summaryTotalLabelInp" placeholder="সর্বমোট পরীক্ষার্থী">
+                                </div>
+                            </div>
+                            <div class="row-2">
+                                <label class="switch-line" style="min-height:28px; font-size:0.78rem;">
+                                    <span>রোল পরিসর দেখান</span>
+                                    <input type="checkbox" id="showSumRangeChk">
+                                </label>
+                                <label class="switch-line" style="min-height:28px; font-size:0.78rem;">
+                                    <span>গ্রুপ ও বেঞ্চ তথ্য</span>
+                                    <input type="checkbox" id="showSumMetaChk">
+                                </label>
+                            </div>
+                            <div id="resetSumOvWrap" style="margin-top:6px; display:none;">
+                                <button type="button" class="md-btn md-btn-outlined md-btn-sm" id="resetSumOvBtn" style="width:100%; min-height:30px;">মোট হিসাবের ম্যানুয়াল এডিট রিসেট</button>
+                            </div>
+                        </div>
+
+                        <div class="m-field">
+                            <label class="m-label">হেডার স্টাইল</label>
+                            <select id="headerStyleSel">
+                                <option value="classic">ক্লাসিক সেন্টার</option>
+                                <option value="banner">ব্যানার বক্স</option>
+                                <option value="head-ribbon">রয়্যাল রিবন ব্যানার</option>
+                                <option value="head-crest">ঐতিহ্যবাহী ডাবল রুল</option>
+                                <option value="head-split">মডার্ন স্প্লিট ব্যাজ</option>
+                                <option value="head-blueprint">ব্লুপ্রিন্ট গ্রিড হেডার</option>
+                                <option value="head-stripe">লেফট স্ট্রাইপ এলিগ্যান্ট</option>
+                                <option value="head-band">সলিড ব্যান্ড</option>
+    <option value="head-boxed">রাউন্ডেড বক্স</option>
+    <option value="head-underline">মোটা আন্ডারলাইন</option>
+    <option value="head-rules">উপর-নিচ ডাবল লাইন</option>
+    <option value="head-sidebar">দুই পাশে বার</option>
+</select>
+                        </div>
+
+                        <div class="row-2 m-field">
+                            <div data-mode-only="seat-plan">
+                                <label class="m-label">টেবিল বর্ডার</label>
+                                <select id="tableBorderSel">
+                                    <option value="b-double">ডাবল বর্ডার</option>
+                                    <option value="b-single">সিঙ্গেল বর্ডার</option>
+                                    <option value="b-modern">আধুনিক হেডার</option>
+                                    <option value="b-minimal">মিনিমাল লেজার</option>
+                                    <option value="b-ribbon">রয়্যাল রাউন্ডেড</option>
+                                    <option value="b-heritage">হেরিটেজ সনদ</option>
+                                    <option value="b-soft">সফট পিল কার্ড</option>
+                                    <option value="b-blueprint">ব্লুপ্রিন্ট ড্যাশড</option>
+                                    <option value="b-stripe">এমেরাল্ড স্ট্রাইপ</option>
+                                    <option value="b-bold">বোল্ড বর্ডার</option>
+    <option value="b-lines">শুধু আনুভূমিক লাইন</option>
+    <option value="b-tiles">আলাদা টাইলস</option>
+    <option value="b-dotted">ডটেড</option>
+    <option value="b-framed">ফ্রেমযুক্ত ছক</option>
+</select>
+                            </div>
+                            <div>
+                                <label class="m-label">পেজ ফ্রেম</label>
+                                <select id="pageFrameSel">
+                                    <option value="frame-single">সিঙ্গেল ফ্রেম</option>
+                                    <option value="frame-double">ডাবল ফ্রেম</option>
+                                    <option value="frame-corner">কর্নার ব্র্যাকেট</option>
+                                    <option value="frame-ornate">অরনেট সনদ</option>
+                                    <option value="frame-accent-top">টপ অ্যাকসেন্ট বার</option>
+                                    <option value="frame-dashed">ড্যাশড ব্লুপ্রিন্ট</option>
+                                    <option value="frame-none">ফ্রেম ছাড়া</option>
+                                    <option value="frame-thick">মোটা ফ্রেম</option>
+    <option value="frame-topbottom">উপর-নিচ বার</option>
+    <option value="frame-leftbar">বাম পাশে বার</option>
+    <option value="frame-inset">ইনসেট ডাবল</option>
+    <option value="frame-rounded">গোল কোনা</option>
+</select>
+                            </div>
+                        </div>
+
+                        <div class="m-field">
+                            <label class="m-label">
+                                <span>থিম রঙ (Accent Color)</span>
+                                <label class="color-picker-wrap" title="যেকোনো কাস্টম রঙ বেছে নিন">
+                                    <input type="color" id="customAccentPicker" value="#0f172a">
+                                    <span id="customAccentHex">#0f172a</span>
+                                </label>
+                            </label>
+                            <div class="swatch-row" id="swatchRowMount"></div>
+                        </div>
+
+
+                    </div>
+<div class="m-card">
+                        <div class="m-card-head"><span class="head-title-ico"><span class="material-symbols-outlined">font_download</span>ফন্ট ও পেজ মার্জিন</span></div>
+                        <div class="m-field">
+                            <label class="m-label">ডকুমেন্টের ফন্ট</label>
+                            <select id="fontFamilySel">
+                                <option value="'Anek Bangla', sans-serif">Anek Bangla</option>
+                                <option value="'Tiro Bangla', serif">Tiro Bangla</option>
+                                <option value="'Hind Siliguri', sans-serif">Hind Siliguri</option>
+                                <option value="'Noto Serif Bengali', serif">Noto Serif Bengali</option>
+                                <option value="system-custom">সিস্টেম ফন্ট (Kalpurush / Nikosh)</option>
+                                <option value="custom-uploaded" id="customFontOpt" disabled>আপলোডকৃত কাস্টম ফন্ট</option>
+                            </select>
+                        </div>
+                        <div class="m-field" id="sysFontWrap" style="display:none;">
+                            <label class="m-label">সিস্টেম ফন্টের নাম লিখুন</label>
+                            <input type="text" id="sysFontInp" placeholder="Kalpurush, Nikosh, SolaimanLipi">
+                        </div>
+                        <div class="m-field">
+                            <label class="m-label">কাস্টম ফন্ট আপলোড (.ttf, .otf, .woff, .woff2)</label>
+                            <input type="file" id="fontFileInp" accept=".ttf,.otf,.woff,.woff2" style="font-size:0.82rem; padding:6px;">
+                        </div>
+                        <div class="row-2 m-field">
+                            <div>
+                                <label class="m-label"><span>গ্লোবাল স্কেল</span><span class="m-val-chip"><span id="fontScaleVal">100</span>%</span></label>
+                                <input type="range" id="fontScaleRng" min="70" max="130" value="100">
+                            </div>
+                            <div>
+                                <label class="m-label"><span>পেজ মার্জিন</span><span class="m-val-chip"><span id="sheetPadVal">10</span>mm</span></label>
+                                <input type="range" id="sheetPadRng" min="5" max="20" value="10">
+                            </div>
+                        </div>
+                    </div>
+<div class="m-card">
+                        <div class="m-card-head">
+                            <span class="head-title-ico"><span class="material-symbols-outlined">format_size</span>বিস্তারিত ফন্ট সাইজ (PDF প্রিভিউ)</span>
+                            <button type="button" class="md-btn md-btn-outlined md-btn-sm" id="resetFontSizesBtn"><span class="material-symbols-outlined" style="font-size:15px;">restart_alt</span>রিসেট</button>
+                        </div>
+                        <div class="mini-slider-grid" id="fontSlidersMount"></div>
+                    </div>
+<div class="m-card">
                         <div class="m-card-head">
                             <span class="head-title-ico"><span class="material-symbols-outlined">bookmark</span>আমার কাস্টম স্টাইল (সংরক্ষিত)</span>
                             <div style="display:flex; gap:4px;">
@@ -4515,15 +4917,52 @@
                         </div>
                         <div class="custom-style-list" id="customStylesListMount"></div>
                     </div>
+</div>
+<div class="mode-sec" id="sec-page">
+<h3 class="mode-sec-title">পেজ</h3>
+                    
+                    
 
-                    <div class="m-card">
-                        <div class="m-card-head">
-                            <span class="head-title-ico"><span class="material-symbols-outlined">auto_awesome_mosaic</span>ডিজাইন টেমপ্লেট (২০টি স্টাইল)</span>
+                    
+
+                    
+
+                    
+
+                    <!-- NEW: INDIVIDUAL FONT SIZE CONTROLS FOR EVERY PDF PREVIEW ELEMENT -->
+                    
+
+                    
+                
+
+
+
+
+<div class="m-card">
+                        <div class="m-card-head"><span class="head-title-ico"><span class="material-symbols-outlined">description</span>পেজ সেটআপ</span></div>
+
+                        <div class="row-2 m-field">
+                            <div>
+                                <label class="m-label">পেজ সাইজ</label>
+                                <select id="pageSizeSel">
+                                    <option value="A4">A4 (২১০×২৯৭ মিমি)</option>
+                                    <option value="Legal">Legal (২১৬×৩৫৬ মিমি)</option>
+                                    <option value="Letter">Letter (২১৬×২৭৯ মিমি)</option>
+                                    <option value="A5">A5 (১৪৮×২১০ মিমি)</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="m-label">অরিয়েন্টেশন</label>
+                                <select id="pageOrientSel">
+                                    <option value="portrait">Portrait (লম্বালম্বি)</option>
+                                    <option value="landscape">Landscape (আড়াআড়ি)</option>
+                                </select>
+                            </div>
                         </div>
-                        <div class="preset-grid" id="presetGridMount"></div>
                     </div>
 
-                    <div class="m-card" id="proPdfControlCard">
+
+<div class="m-card" id="proPdfControlCard">
                         <div class="m-card-head">
                             <span class="head-title-ico"><span class="material-symbols-outlined">build_circle</span>ফুল PDF কন্ট্রোল (সব থিম)</span>
                             <div style="display:flex; align-items:center; gap:6px;">
@@ -4606,345 +5045,82 @@
                             </div>
                         </div>
                     </div>
-
-                    <div class="m-card" id="alignmentCard">
+</div>
+<div class="mode-sec" id="sec-align">
+<h3 class="mode-sec-title">অ্যালাইন</h3>
+<div class="m-card" id="alignmentCard">
                         <div class="m-card-head">
                             <span class="head-title-ico"><span class="material-symbols-outlined">format_align_center</span>টেক্সট অ্যালাইনমেন্ট (সব থিম)</span>
                             <button type="button" class="md-btn md-btn-outlined md-btn-sm" id="resetAlignBtn" style="min-height:26px; padding:0 8px; font-size:0.72rem;">রিসেট</button>
                         </div>
                         <div id="alignControlsMount"></div>
                     </div>
+<div class="m-card">
+<div class="m-card-head"><span class="head-title-ico"><span class="material-symbols-outlined">control_camera</span>সূক্ষ্ম অ্যালাইনমেন্ট</span></div>
+<div id="advAlignMount"></div>
+</div>
+</div>
+</div>
+
+<div class="tab-pane" id="tab-rooms">
+                    <div class="stats-bar" id="globalStatsBar"></div>
+                    <div class="global-max-bar">
+                        <span>মোট সর্বোচ্চ শিক্ষার্থীর সংখ্যা (সকল কক্ষ):</span>
+                        <input type="number" id="globalMaxStudentsInp" min="0" max="99999" placeholder="সীমাহীন">
+                    </div>
 
                     <div class="m-card">
-                        <div class="m-card-head"><span class="head-title-ico"><span class="material-symbols-outlined">tune</span>হিসাব, বর্ডার ও রঙ কাস্টমাইজেশন</span></div>
-
-                        <div class="m-field" data-mode-only="seat-plan">
-                            <label class="m-label">মোট হিসাবের ডিজাইন</label>
-                            <select id="summaryStyleSel">
-                                <option value="kpi-cards">আধুনিক কার্ড + রোল পরিসর ব্যাজ</option>
-                                <option value="table-grid">সুসংগঠিত ৪-কলাম ছক (টেবিল)</option>
-                                <option value="colon-split">পাশাপাশি হিসাব ও স্বাক্ষর কার্ড</option>
-                                <option value="compact-strip">মিনিমাল ডটেড-লিডার স্ট্রিপ</option>
-                            </select>
-                        </div>
-                        <div class="sum-edit-box m-field" data-mode-only="seat-plan">
-                            <label class="switch-line" style="min-height:30px;">
-                                <span>মোট হিসাবের অংশ দেখান</span>
-                                <input type="checkbox" id="showSummaryChk">
-                            </label>
-                            <div class="m-field" style="margin-top:4px;">
-                                <label class="m-label">কলাম লেবেল (বিদ্যালয় / শ্রেণি)</label>
-                                <div class="seg-group" id="entityLabelSegGroup2">
-                                    <button type="button" class="seg-btn active" data-elmode="auto">স্বয়ংক্রিয়</button>
-                                    <button type="button" class="seg-btn" data-elmode="school">বিদ্যালয়ের নাম</button>
-                                    <button type="button" class="seg-btn" data-elmode="class">শ্রেণি</button>
-                                </div>
-                            </div>
-                            <div class="row-2 m-field" style="margin-top:6px;">
-                                <div>
-                                    <label class="m-label">হিসাবের শিরোনাম</label>
-                                    <input type="text" id="summaryTitleInp" placeholder="ছাত্রছাত্রীদের মোট হিসাব">
-                                </div>
-                                <div>
-                                    <label class="m-label">সর্বমোট লেবেল</label>
-                                    <input type="text" id="summaryTotalLabelInp" placeholder="সর্বমোট পরীক্ষার্থী">
-                                </div>
-                            </div>
-                            <div class="row-2">
-                                <label class="switch-line" style="min-height:28px; font-size:0.78rem;">
-                                    <span>রোল পরিসর দেখান</span>
-                                    <input type="checkbox" id="showSumRangeChk">
-                                </label>
-                                <label class="switch-line" style="min-height:28px; font-size:0.78rem;">
-                                    <span>গ্রুপ ও বেঞ্চ তথ্য</span>
-                                    <input type="checkbox" id="showSumMetaChk">
-                                </label>
-                            </div>
-                            <div id="resetSumOvWrap" style="margin-top:6px; display:none;">
-                                <button type="button" class="md-btn md-btn-outlined md-btn-sm" id="resetSumOvBtn" style="width:100%; min-height:30px;">মোট হিসাবের ম্যানুয়াল এডিট রিসেট</button>
+                        <div class="m-card-head">
+                            <span class="head-title-ico"><span class="material-symbols-outlined">meeting_room</span>কক্ষ নির্বাচন</span>
+                            <div style="display:flex; gap:6px;">
+                                <button type="button" class="md-btn md-btn-outlined md-btn-sm" id="copyRoomBtn"><span class="material-symbols-outlined" style="font-size:16px;">content_copy</span>কপি</button>
+                                <button type="button" class="md-btn md-btn-tonal md-btn-sm" id="addRoomBtn"><span class="material-symbols-outlined" style="font-size:16px;">add_circle</span>নতুন কক্ষ</button>
                             </div>
                         </div>
-
-                        <div class="m-field">
-                            <label class="m-label">হেডার স্টাইল</label>
-                            <select id="headerStyleSel">
-                                <option value="classic">ক্লাসিক সেন্টার</option>
-                                <option value="banner">ব্যানার বক্স</option>
-                                <option value="head-ribbon">রয়্যাল রিবন ব্যানার</option>
-                                <option value="head-crest">ঐতিহ্যবাহী ডাবল রুল</option>
-                                <option value="head-split">মডার্ন স্প্লিট ব্যাজ</option>
-                                <option value="head-blueprint">ব্লুপ্রিন্ট গ্রিড হেডার</option>
-                                <option value="head-stripe">লেফট স্ট্রাইপ এলিগ্যান্ট</option>
-                            </select>
+                        <div class="chips-row" id="roomChipsMount"></div>
+<div style="display:flex; gap:6px; margin-top:8px;">
+<button type="button" class="md-btn md-btn-outlined md-btn-sm" id="roomUpBtn" style="flex:1;">◀ আগে নিন</button>
+<button type="button" class="md-btn md-btn-outlined md-btn-sm" id="roomDownBtn" style="flex:1;">পরে নিন ▶</button>
+<button type="button" class="md-btn md-btn-outlined md-btn-sm" id="roomSortBtn" style="flex:1;">নম্বর অনুযায়ী সাজান</button>
+</div>
+                        <div class="room-range-bar">
+                            <span class="rr-lbl">কক্ষ রেঞ্জ:</span>
+                            <input type="number" id="roomRangeStartInp" min="1" max="9999" value="101" placeholder="শুরু">
+                            <span class="rr-lbl">থেকে</span>
+                            <input type="number" id="roomRangeEndInp" min="1" max="9999" value="105" placeholder="শেষ">
+                            <button type="button" class="md-btn md-btn-tonal md-btn-sm" id="genRoomRangeBtn" style="min-height:30px; padding:0 10px; font-size:0.75rem;">
+                                <span class="material-symbols-outlined" style="font-size:15px;">bolt</span>তৈরি করুন
+                            </button>
                         </div>
-
-                        <div class="row-2 m-field">
-                            <div data-mode-only="seat-plan">
-                                <label class="m-label">টেবিল বর্ডার</label>
-                                <select id="tableBorderSel">
-                                    <option value="b-double">ডাবল বর্ডার</option>
-                                    <option value="b-single">সিঙ্গেল বর্ডার</option>
-                                    <option value="b-modern">আধুনিক হেডার</option>
-                                    <option value="b-minimal">মিনিমাল লেজার</option>
-                                    <option value="b-ribbon">রয়্যাল রাউন্ডেড</option>
-                                    <option value="b-heritage">হেরিটেজ সনদ</option>
-                                    <option value="b-soft">সফট পিল কার্ড</option>
-                                    <option value="b-blueprint">ব্লুপ্রিন্ট ড্যাশড</option>
-                                    <option value="b-stripe">এমেরাল্ড স্ট্রাইপ</option>
-                                </select>
-                            </div>
-                            <div>
-                                <label class="m-label">পেজ ফ্রেম</label>
-                                <select id="pageFrameSel">
-                                    <option value="frame-single">সিঙ্গেল ফ্রেম</option>
-                                    <option value="frame-double">ডাবল ফ্রেম</option>
-                                    <option value="frame-corner">কর্নার ব্র্যাকেট</option>
-                                    <option value="frame-ornate">অরনেট সনদ</option>
-                                    <option value="frame-accent-top">টপ অ্যাকসেন্ট বার</option>
-                                    <option value="frame-dashed">ড্যাশড ব্লুপ্রিন্ট</option>
-                                    <option value="frame-none">ফ্রেম ছাড়া</option>
-                                </select>
-                            </div>
-                        </div>
-
-                        <div class="m-field">
-                            <label class="m-label">
-                                <span>থিম রঙ (Accent Color)</span>
-                                <label class="color-picker-wrap" title="যেকোনো কাস্টম রঙ বেছে নিন">
-                                    <input type="color" id="customAccentPicker" value="#0f172a">
-                                    <span id="customAccentHex">#0f172a</span>
-                                </label>
-                            </label>
-                            <div class="swatch-row" id="swatchRowMount"></div>
-                        </div>
-
-
                     </div>
+
+                    <div class="m-card" id="allRoomsLocCard" data-mode-only="room-wise">
+                        <div class="m-card-head">
+                            <span class="head-title-ico"><span class="material-symbols-outlined">location_on</span>কক্ষের অবস্থান (সকল কক্ষ)</span>
+                            <span style="font-size:0.74rem; color:var(--md-on-surface-variant); font-weight:600;">ভবন / তলা</span>
+                        </div>
+                        <div id="allRoomsLocMount"></div>
+                    </div>
+
+                    <div id="roomEditorMount"></div>
                 </div>
 
+                <!-- TAB 2: INSTITUTION, LOGO & CUSTOM TEXT -->
+                
+
+                <!-- TAB 3: DESIGN TEMPLATES -->
+                
+
                 <!-- TAB 4: PAGE, FONT & BACKUP -->
-                <div class="tab-pane" id="tab-page">
-                    <div class="m-card">
-                        <div class="m-card-head"><span class="head-title-ico"><span class="material-symbols-outlined">palette</span>ওয়েবসাইটের থিম</span></div>
-                        <div class="ui-theme-grid" id="uiThemeGridMount"></div>
-                    </div>
-                    <div class="m-card">
-                        <div class="m-card-head"><span class="head-title-ico"><span class="material-symbols-outlined">description</span>পেজ সেটআপ</span></div>
+                
 
-                        <div class="row-2 m-field">
-                            <div>
-                                <label class="m-label">পেজ সাইজ</label>
-                                <select id="pageSizeSel">
-                                    <option value="A4">A4 (২১০×২৯৭ মিমি)</option>
-                                    <option value="Legal">Legal (২১৬×৩৫৬ মিমি)</option>
-                                    <option value="Letter">Letter (২১৬×২৭৯ মিমি)</option>
-                                    <option value="A5">A5 (১৪৮×২১০ মিমি)</option>
-                                </select>
-                            </div>
-                            <div>
-                                <label class="m-label">অরিয়েন্টেশন</label>
-                                <select id="pageOrientSel">
-                                    <option value="portrait">Portrait (লম্বালম্বি)</option>
-                                    <option value="landscape">Landscape (আড়াআড়ি)</option>
-                                </select>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="m-card" data-mode-only="seat-plan">
-                        <div class="m-card-head">
-                            <span class="head-title-ico"><span class="material-symbols-outlined">grid_view</span>আসন বিন্যাস সেটিংস</span>
-                            <span class="mode-ctx-badge">আসন বিন্যাস</span>
-                        </div>
-                        <label class="switch-line" style="min-height:30px; font-size:0.82rem;">
-                            <span>প্রতি পেজে ১টি রুম</span>
-                            <input type="checkbox" id="panelOneRoomToggle">
-                        </label>
-                        <label class="switch-line" style="min-height:30px; font-size:0.82rem;">
-                            <span>কলাম হেডার দেখান</span>
-                            <input type="checkbox" id="showColHeadChk">
-                        </label>
-                        <label class="switch-line" style="min-height:30px; font-size:0.82rem;">
-                            <span>Zigzag বিকল্প সেলে ধূসর শেড</span>
-                            <input type="checkbox" id="zigzagShadeChk">
-                        </label>
-                        <label class="switch-line" style="min-height:30px; font-size:0.82rem;">
-                            <span>জোড়-বিজোড় সারিতে হালকা শেড</span>
-                            <input type="checkbox" id="zebraTintChk">
-                        </label>
-                        <label class="switch-line" style="min-height:30px; font-size:0.82rem;">
-                            <span>বাংলা সংখ্যায় রোল (১২৩)</span>
-                            <input type="checkbox" id="bnDigitsChk">
-                        </label>
-                        <label class="switch-line" style="min-height:30px; font-size:0.82rem;">
-                            <span>আসন শিটে QR কোড দেখান</span>
-                            <input type="checkbox" id="showSheetQrChk">
-                        </label>
-                        <label class="switch-line" style="min-height:30px; font-size:0.82rem;">
-                            <span>ব্ল্যাকবোর্ড / শিক্ষকের টেবিল ব্যানার</span>
-                            <input type="checkbox" id="showBoardBarChk">
-                        </label>
-                        <label class="switch-line" style="min-height:30px; font-size:0.82rem;">
-                            <span>বেঞ্চ নম্বর (বেঞ্চ ১, ২...)</span>
-                            <input type="checkbox" id="showBenchNumsChk">
-                        </label>
-                        <div class="row-2 m-field" style="margin-top:6px;">
-                            <div>
-                                <label class="m-label">টেবিল আনুভূমিক (Horizontal)</label>
-                                <select id="tablesHAlignSel">
-                                    <option value="space-between">সমান দূরত্ব</option>
-                                    <option value="center">মাঝে (Center)</option>
-                                    <option value="flex-start">বামে (Left)</option>
-                                    <option value="flex-end">ডানে (Right)</option>
-                                </select>
-                            </div>
-                            <div>
-                                <label class="m-label">টেবিল উল্লম্ব (Vertical)</label>
-                                <select id="tablesVAlignSel">
-                                    <option value="flex-start">উপরে (Top)</option>
-                                    <option value="center">মাঝে (Middle)</option>
-                                    <option value="flex-end">নিচে (Bottom)</option>
-                                </select>
-                            </div>
-                        </div>
-                        <div class="seat-hint-strip">
-                            <span class="material-symbols-outlined" style="font-size:16px;">drag_indicator</span>
-                            <span>ড্র্যাগ করে আসন বদলান • রাইট-ক্লিক করে সংরক্ষিত/ফাঁকা করুন</span>
-                        </div>
-                        <div class="row-2 m-field" style="margin-top:8px; padding-top:8px; border-top:1px dashed var(--md-outline-variant);">
-                            <div>
-                                <label class="m-label"><span>ঘরের উচ্চতা</span><span class="m-val-chip"><span id="cellHeightVal">34</span>px</span></label>
-                                <input type="range" id="cellHeightRng" min="22" max="54" value="34">
-                            </div>
-                            <div>
-                                <label class="m-label"><span>টেবিলের ফাঁকা জায়গা</span><span class="m-val-chip"><span id="tableGapVal">12</span>px</span></label>
-                                <input type="range" id="tableGapRng" min="4" max="26" value="12">
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="m-card" data-mode-only="room-wise">
-                        <div class="m-card-head">
-                            <span class="head-title-ico"><span class="material-symbols-outlined">table_rows</span>কক্ষ ভিত্তিক তালিকা সেটিংস</span>
-                            <button type="button" class="md-btn md-btn-tonal md-btn-sm" id="exportRwCsvBtn" title="Excel/CSV হিসেবে ডাউনলোড করুন" style="min-height:28px; padding:0 9px; font-size:0.74rem;"><span class="material-symbols-outlined" style="font-size:15px;">download</span>Excel / CSV</button>
-                        </div>
-                        <div class="m-field">
-                            <label class="m-label">তালিকার শিরোনাম (সাব-হেডার)</label>
-                            <input type="text" id="rwSubtitleInp" placeholder="কক্ষ ভিত্তিক আসন বিন্যাস:">
-                        </div>
-                        <div class="row-2 m-field">
-                            <div>
-                                <label class="m-label">প্রতি পেজে কক্ষ</label>
-                                <select id="rwPerPageSel">
-                                    <option value="0">সবগুলো ১ পেজে</option>
-                                    <option value="4">৪টি কক্ষ</option>
-                                    <option value="5">৫টি কক্ষ</option>
-                                    <option value="6">৬টি কক্ষ</option>
-                                    <option value="7">৭টি কক্ষ</option>
-                                    <option value="8">৮টি কক্ষ</option>
-                                    <option value="10">১০টি কক্ষ</option>
-                                </select>
-                            </div>
-                            <div>
-                                <label class="m-label">সংখ্যা ফরম্যাট</label>
-                                <select id="rwRollPadSel">
-                                    <option value="2">২ অঙ্ক (০১, ০৭)</option>
-                                    <option value="0">সাধারণ (১, ৭)</option>
-                                </select>
-                            </div>
-                        </div>
-                        <div class="m-field">
-                            <label class="m-label">টেবিলের শেড স্টাইল</label>
-                            <select id="rwShadeModeSel">
-                                <option value="alt-row">বিকল্প সারিতে ধূসর শেড</option>
-                                <option value="alt-room">প্রতি কক্ষ পরপর হালকা শেড</option>
-                                <option value="accent-tint">থিম রঙের হালকা শেড</option>
-                                <option value="clean-white">সাদাকালো ক্লিন (শেড ছাড়া)</option>
-                            </select>
-                        </div>
-                        <div class="row-2">
-                            <label class="switch-line" style="min-height:28px; font-size:0.78rem;">
-                                <span>অবস্থান কলাম</span>
-                                <input type="checkbox" id="rwShowLocColChk">
-                            </label>
-                            <label class="switch-line" style="min-height:28px; font-size:0.78rem;">
-                                <span>মোট সংখ্যা কলাম</span>
-                                <input type="checkbox" id="rwShowTotalColChk">
-                            </label>
-                        </div>
-                        <div class="row-2">
-                            <label class="switch-line" style="min-height:28px; font-size:0.78rem;">
-                                <span>মন্তব্য / স্বাক্ষর কলাম</span>
-                                <input type="checkbox" id="rwShowRemarkColChk">
-                            </label>
-                            <label class="switch-line" style="min-height:28px; font-size:0.78rem;">
-                                <span>ভবন অনুযায়ী সাজান</span>
-                                <input type="checkbox" id="rwGroupByLocChk">
-                            </label>
-                        </div>
-                        <label class="switch-line" style="min-height:30px; font-size:0.8rem;">
-                            <span>প্রতিষ্ঠানভিত্তিক মোট পরীক্ষার্থী সারাংশ</span>
-                            <input type="checkbox" id="rwShowSchoolSumChk">
-                        </label>
-                        <div class="row-2">
-                            <label class="switch-line" style="min-height:28px; font-size:0.78rem;">
-                                <span>পৃষ্ঠা নম্বর (১/২)</span>
-                                <input type="checkbox" id="rwShowPageNumChk">
-                            </label>
-                            <label class="switch-line" style="min-height:28px; font-size:0.78rem;">
-                                <span>সর্বমোট সারি</span>
-                                <input type="checkbox" id="rwShowGrandTotalChk">
-                            </label>
-                        </div>
-                        <label class="switch-line" style="min-height:28px; font-size:0.78rem;">
-                            <span>কক্ষ শুধু সংখ্যা (১০১)</span>
-                            <input type="checkbox" id="rwShortRoomNoChk">
-                        </label>
-                    </div>
-
-                    <div class="m-card">
-                        <div class="m-card-head"><span class="head-title-ico"><span class="material-symbols-outlined">font_download</span>ফন্ট ও পেজ মার্জিন</span></div>
-                        <div class="m-field">
-                            <label class="m-label">ডকুমেন্টের ফন্ট</label>
-                            <select id="fontFamilySel">
-                                <option value="'Anek Bangla', sans-serif">Anek Bangla</option>
-                                <option value="'Tiro Bangla', serif">Tiro Bangla</option>
-                                <option value="'Hind Siliguri', sans-serif">Hind Siliguri</option>
-                                <option value="'Noto Serif Bengali', serif">Noto Serif Bengali</option>
-                                <option value="system-custom">সিস্টেম ফন্ট (Kalpurush / Nikosh)</option>
-                                <option value="custom-uploaded" id="customFontOpt" disabled>আপলোডকৃত কাস্টম ফন্ট</option>
-                            </select>
-                        </div>
-                        <div class="m-field" id="sysFontWrap" style="display:none;">
-                            <label class="m-label">সিস্টেম ফন্টের নাম লিখুন</label>
-                            <input type="text" id="sysFontInp" placeholder="Kalpurush, Nikosh, SolaimanLipi">
-                        </div>
-                        <div class="m-field">
-                            <label class="m-label">কাস্টম ফন্ট আপলোড (.ttf, .otf, .woff, .woff2)</label>
-                            <input type="file" id="fontFileInp" accept=".ttf,.otf,.woff,.woff2" style="font-size:0.82rem; padding:6px;">
-                        </div>
-                        <div class="row-2 m-field">
-                            <div>
-                                <label class="m-label"><span>গ্লোবাল স্কেল</span><span class="m-val-chip"><span id="fontScaleVal">100</span>%</span></label>
-                                <input type="range" id="fontScaleRng" min="70" max="130" value="100">
-                            </div>
-                            <div>
-                                <label class="m-label"><span>পেজ মার্জিন</span><span class="m-val-chip"><span id="sheetPadVal">10</span>mm</span></label>
-                                <input type="range" id="sheetPadRng" min="5" max="20" value="10">
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- NEW: INDIVIDUAL FONT SIZE CONTROLS FOR EVERY PDF PREVIEW ELEMENT -->
-                    <div class="m-card">
-                        <div class="m-card-head">
-                            <span class="head-title-ico"><span class="material-symbols-outlined">format_size</span>বিস্তারিত ফন্ট সাইজ (PDF প্রিভিউ)</span>
-                            <button type="button" class="md-btn md-btn-outlined md-btn-sm" id="resetFontSizesBtn"><span class="material-symbols-outlined" style="font-size:15px;">restart_alt</span>রিসেট</button>
-                        </div>
-                        <div class="mini-slider-grid" id="fontSlidersMount"></div>
-                    </div>
-
-                    <div class="m-card">
+<div class="tab-pane" id="tab-files">
+<div class="m-card">
+<div class="m-card-head"><span class="head-title-ico"><span class="material-symbols-outlined">build</span>প্রিন্ট টুল</span></div>
+<div class="tool-grid"><button type="button" class="md-btn md-btn-tonal md-btn-sm" id="preCheckBtn"><span class="material-symbols-outlined" style="font-size:16px;">rule</span>প্রিন্ট-পূর্ব যাচাই</button><button type="button" class="md-btn md-btn-tonal md-btn-sm" id="printRoomBtn"><span class="material-symbols-outlined" style="font-size:16px;">print</span>শুধু এই কক্ষ</button><button type="button" class="md-btn md-btn-tonal md-btn-sm" id="seatListCsvBtn"><span class="material-symbols-outlined" style="font-size:16px;">download</span>আসন তালিকা CSV</button></div>
+<div class="check-list" id="preCheckOut"></div>
+</div>
+<div class="m-card">
                         <div class="m-card-head">
                             <span class="head-title-ico"><span class="material-symbols-outlined">cloud_done</span>কাজ সংরক্ষণ ও ডিফল্ট</span>
                             <span class="badge-pill" id="defaultBadge" style="display:none;">ডিফল্ট সেট আছে</span>
@@ -4981,7 +5157,11 @@
                         </div>
                         <input type="file" id="importJsonFile" accept=".json" style="display:none;">
                     </div>
-                </div>
+<div class="m-card">
+                        <div class="m-card-head"><span class="head-title-ico"><span class="material-symbols-outlined">palette</span>ওয়েবসাইটের থিম</span></div>
+                        <div class="ui-theme-grid" id="uiThemeGridMount"></div>
+                    </div>
+</div>
             </div>
 
             <div class="sidebar-footer">
@@ -5002,7 +5182,7 @@
             <span class="bnav-pill">
                 <span class="material-symbols-outlined">edit_note</span>
             </span>
-            <span>এডিটর</span>
+            <span id="bnavEditorLabel">আসন বিন্যাস এডিটর</span>
         </button>
         <button type="button" class="bnav-btn" id="bnavPreview" data-view="view-preview">
             <span class="bnav-pill">
@@ -5395,7 +5575,7 @@
         }
 
         function esc(str) {
-            return String(str || '')
+            return String(str ?? '')
                 .replace(/&/g, '&amp;')
                 .replace(/</g, '&lt;')
                 .replace(/>/g, '&gt;')
@@ -5581,6 +5761,7 @@
                     s.design.zebraTint = false;
                     s.design.showColHead = false;
                     s.design.summaryStyle = 'kpi-cards';
+                    s.design.fontFamily = "'Hind Siliguri', sans-serif";
                     s.design.accentColor = '#0f172a';
                     s.rooms.forEach(r => r.pattern = 'zigzag');
                 }
@@ -5601,6 +5782,7 @@
                     s.design.zebraTint = false;
                     s.design.showColHead = true;
                     s.design.summaryStyle = 'colon-split';
+                    s.design.fontFamily = "'Hind Siliguri', sans-serif";
                     s.design.accentColor = '#0f172a';
                 }
             },
@@ -5620,6 +5802,7 @@
                     s.design.zebraTint = true;
                     s.design.showColHead = true;
                     s.design.summaryStyle = 'kpi-cards';
+                    s.design.fontFamily = "'Hind Siliguri', sans-serif";
                     s.design.accentColor = '#1a56db';
                 }
             },
@@ -5659,6 +5842,7 @@
                     s.design.zebraTint = false;
                     s.design.showColHead = true;
                     s.design.summaryStyle = 'compact-strip';
+                    s.design.fontFamily = "'Hind Siliguri', sans-serif";
                     s.design.accentColor = '#000000';
                 }
             },
@@ -6062,6 +6246,10 @@
 
         function migrateState(parsed) {
             const def = getDefaultState();
+            parsed.page = { ...def.page, ...(parsed.page || {}) };
+            if (!(parsed.zoom > 0)) parsed.zoom = 1;
+            if (!Array.isArray(parsed.rooms) || !parsed.rooms.length) parsed.rooms = def.rooms;
+            if (!Number.isInteger(parsed.activeRoom) || parsed.activeRoom < 0 || parsed.activeRoom >= parsed.rooms.length) parsed.activeRoom = 0;
             parsed.inst = { ...def.inst, ...(parsed.inst || {}) };
             const validModes = ['seat-plan', 'room-wise', 'stickers', 'attendance', 'notice', 'door-sign', 'bundle-label'];
             parsed.viewMode = validModes.includes(parsed.viewMode) ? parsed.viewMode : 'seat-plan';
@@ -6165,6 +6353,7 @@
                 cellHeight: d.cellHeight,
                 sheetPad: d.sheetPad || 10,
                 tableGap: d.tableGap || 12,
+                adv: { ...(d.adv || {}) },
                 align: { ...(d.align || { header: 'center', body: 'center', summary: 'left', footer: 'right' }) },
                 fontSizes: { ...getDefaultFontSizes(), ...(d.fontSizes || {}) }
             };
@@ -6185,6 +6374,7 @@
         const SAVED_PROJECTS_KEY = 'seat_plan_saved_projects_v1';
         const LAST_SAVED_KEY = 'seat_plan_last_saved_v1';
         const undoStack = [];
+        const redoStack = [];
         let isUndoing = false;
 
         function pushUndoSnapshot() {
@@ -6193,6 +6383,7 @@
                 const snap = JSON.stringify(state);
                 if (undoStack.length && undoStack[undoStack.length - 1] === snap) return;
                 undoStack.push(snap);
+                redoStack.length = 0;
                 if (undoStack.length > 20) undoStack.shift();
                 updateUndoButton();
             } catch (e) {}
@@ -6204,12 +6395,17 @@
             const has = undoStack.length > 1;
             btn.disabled = !has;
             btn.style.opacity = has ? '1' : '0.45';
+            const redo = document.getElementById('redoBtn');
+            if (redo) {
+                redo.disabled = !redoStack.length;
+                redo.style.opacity = redoStack.length ? '1' : '0.45';
+            }
         }
 
         function performUndo() {
             if (undoStack.length <= 1) return;
             isUndoing = true;
-            undoStack.pop();
+            redoStack.push(undoStack.pop());
             const prev = JSON.parse(undoStack[undoStack.length - 1]);
             state = migrateState(prev);
             saveState(true);
@@ -6218,6 +6414,20 @@
             isUndoing = false;
             updateUndoButton();
             toast('পূর্বাবস্থায় ফিরে যাওয়া হয়েছে');
+        }
+
+        function performRedo() {
+            if (!redoStack.length) return;
+            isUndoing = true;
+            const next = redoStack.pop();
+            undoStack.push(next);
+            state = migrateState(JSON.parse(next));
+            saveState(true);
+            renderSidebar();
+            renderSheets();
+            isUndoing = false;
+            updateUndoButton();
+            toast('আবার করা হয়েছে');
         }
 
         function loadSavedProjects() {
@@ -6541,7 +6751,11 @@
             }
             function renderMatrix(text) {
                 let bytes = utf8Bytes(String(text || ''));
-                if (bytes.length > 134) bytes = bytes.slice(0, 134);
+                if (bytes.length > 134) {
+                    let cut = 134;
+                    while (cut > 0 && (bytes[cut] & 0xC0) === 0x80) cut--;
+                    bytes = bytes.slice(0, cut);
+                }
                 const ver = pickVersion(bytes.length) || 6;
                 const cfg = EC_TABLE[ver];
                 const bits = [];
@@ -6607,13 +6821,14 @@
                     up = !up;
                 }
                 const fmt = computeFormatBits(0);
-                for (let i = 0; i < 6; i++) m[8][i] = (fmt >> i) & 1;
-                m[8][7] = (fmt >> 6) & 1;
-                m[8][8] = (fmt >> 7) & 1;
-                m[7][8] = (fmt >> 8) & 1;
-                for (let i = 9; i < 15; i++) m[14 - i][8] = (fmt >> i) & 1;
-                for (let i = 0; i < 7; i++) m[size - 1 - i][8] = (fmt >> i) & 1;
-                for (let i = 7; i < 15; i++) m[8][size - 15 + i] = (fmt >> i) & 1;
+                const bit = i => (fmt >> i) & 1;
+                for (let i = 0; i < 6; i++) m[i][8] = bit(i);
+                m[7][8] = bit(6);
+                m[8][8] = bit(7);
+                m[8][7] = bit(8);
+                for (let i = 9; i < 15; i++) m[8][14 - i] = bit(i);
+                for (let i = 0; i < 8; i++) m[8][size - 1 - i] = bit(i);
+                for (let i = 8; i < 15; i++) m[size - 15 + i][8] = bit(i);
                 return m;
             }
             function toSvg(text, px = 72) {
@@ -6649,23 +6864,23 @@
         function buildRoomQrText(room, rIdx) {
             const rw = getRoomWiseRows(room);
             const parts = [`${room.title || 'Room ' + (rIdx + 1)}`];
+            parts.push(`Total: ${rw.totalNum}`);
             if (state.inst.examDate) parts.push(state.inst.examDate);
             rw.rows.slice(0, 3).forEach(it => {
                 parts.push(`${it.label.slice(0, 14)}: ${it.rollText.replace(/\s*=\s*$/, '')} (${it.countNum})`);
             });
-            parts.push(`Total: ${rw.totalNum}`);
-            return parts.join(' | ');
+            return formatNum(parts.join(' | '), false);
         }
         function buildNoticeQrText() {
             let total = 0;
             const lines = [state.inst.name || 'Seat Plan'];
-            state.rooms.slice(0, 4).forEach(r => {
+            state.rooms.forEach(r => {
                 const s = getRoomSummary(r);
                 total += s.totalNum;
                 lines.push(`${r.title}: ${s.totalNum}`);
             });
-            lines.push(`Total: ${total}`);
-            return lines.join(' | ');
+            lines.splice(1, 0, `Total: ${total}`);
+            return formatNum(lines.join(' | '), false);
         }
         function renderQrBox(text, label, size = 72) {
             try {
@@ -6698,7 +6913,7 @@
             }
         }
 
-        function getRollList(col) {
+        function getRollList(col, limit = 600) {
             const s = parseIntSmart(col.start);
             const e = parseIntSmart(col.end);
             if (isNaN(s) || isNaN(e)) return [];
@@ -6712,16 +6927,21 @@
             }
 
             const out = [];
-            if (s <= e) {
-                for (let r = s; r <= e; r++) if (!skipped.has(r)) out.push(r);
-            } else {
-                for (let r = s; r >= e; r--) if (!skipped.has(r)) out.push(r);
+            // limit: a half-typed number (e.g. end = 1) must not build a huge list
+            const step = s <= e ? 1 : -1;
+            for (let r = s, i = 0; i <= Math.abs(e - s) && out.length < limit; r += step, i++) {
+                if (!skipped.has(r)) out.push(r);
             }
             const maxCap = parseIntSmart(col.maxStudents);
             if (!isNaN(maxCap) && maxCap >= 0 && out.length > maxCap) {
                 return out.slice(0, maxCap);
             }
             return out;
+        }
+
+        function isReservedSeat(cell) {
+            const t = (cell.text || '').trim();
+            return t === 'সংরক্ষিত' || t === 'ফাঁকা';
         }
 
         function buildMatrix(room, block, bIdx) {
@@ -6794,6 +7014,14 @@
                         const parsed = parseIntSmart(ov[k]);
                         grid[r][c].num = !isNaN(parsed) ? parsed : null;
                     }
+                }
+            }
+
+            const labelOv = room.labelOverrides || {};
+            for (let r = 0; r < maxR; r++) {
+                for (let c = 0; c < seats; c++) {
+                    const k = `${bIdx}-${r}-${c}`;
+                    if (Object.prototype.hasOwnProperty.call(labelOv, k)) grid[r][c].label = labelOv[k];
                 }
             }
 
@@ -7278,11 +7506,13 @@
 
             const rows = [];
             let total = 0;
+            const sov = room.summaryOverrides || {};
             map.forEach((nums, label) => {
                 if (!nums.length) return;
                 total += nums.length;
+                const key = `label-${rows.length}`;
                 rows.push({
-                    label,
+                    label: Object.prototype.hasOwnProperty.call(sov, key) ? sov[key] : label,
                     rollText: formatRollsCompact(nums, useBn),
                     countNum: nums.length,
                     countStr: padCountNum(nums.length, pad, useBn)
@@ -7704,7 +7934,7 @@
                     grid.forEach((row, rowIdx) => {
                         row.forEach((cell, cIdx) => {
                             const raw = (cell.text || '').trim();
-                            if (!raw) return;
+                            if (!raw || isReservedSeat(cell)) return;
                             totalSeated++;
                             const key = cell.num !== null ? String(cell.num) : formatNum(raw, false).trim();
                             if (!key) return;
@@ -7799,7 +8029,7 @@
                     const { cols, grid } = buildMatrix(room, blk, bIdx);
                     grid.forEach((row, rowIdx) => {
                         row.forEach((cell, cIdx) => {
-                            if (!cell.text || !cell.text.trim()) return;
+                            if (!cell.text || !cell.text.trim() || isReservedSeat(cell)) return;
                             items.push({
                                 roomTitle: room.title || `কক্ষ ${formatNum(rIdx + 1, true)}`,
                                 roll: cell.text.trim(),
@@ -7855,7 +8085,7 @@
                     const { cols, grid } = buildMatrix(room, blk, bIdx);
                     grid.forEach(row => {
                         row.forEach((cell, cIdx) => {
-                            if (!cell.text || !cell.text.trim()) return;
+                            if (!cell.text || !cell.text.trim() || isReservedSeat(cell)) return;
                             rows.push({
                                 roll: cell.text.trim(),
                                 school: cell.label || (cols[cIdx] && (cols[cIdx].label || cols[cIdx].head)) || ''
@@ -8084,6 +8314,57 @@
             `).join('');
         }
 
+        /* Long lists continue on new pages; other sheets shrink until they fit one page. */
+        function fitSheets() {
+            const stack = document.getElementById('sheetsStack');
+            const probe = document.createElement('div');
+            probe.style.cssText = 'position:absolute; visibility:hidden; height:var(--sheet-h);';
+            document.body.appendChild(probe);
+            const limit = probe.offsetHeight + 1;
+            probe.remove();
+
+            const tooTall = shell => shell.querySelector('.paper-sheet').offsetHeight > limit;
+            const listOf = shell => shell.querySelector('.att-table tbody, .notice-grid');
+
+            Array.from(stack.querySelectorAll('.sheet-scale-shell')).forEach(first => {
+                if (!first.querySelector('.paper-sheet').offsetHeight) return; // preview hidden
+                let shell = first;
+                while (shell) {
+                    const list = listOf(shell);
+                    const rest = [];
+                    while (list && list.children.length > 1 && tooTall(shell)) {
+                        rest.unshift(list.removeChild(list.lastElementChild));
+                    }
+                    const inner = shell.querySelector('.sheet-inner, .door-poster');
+                    let k = 1;
+                    while (inner && k > 0.35 && tooTall(shell)) {
+                        k -= 0.03;
+                        inner.style.zoom = k;
+                        if (inner.classList.contains('door-poster')) inner.style.height = `${100 / k}%`;
+                    }
+                    if (!rest.length) break;
+                    const next = shell.cloneNode(true);
+                    listOf(next).replaceChildren(...rest);
+                    const nextInner = next.querySelector('.sheet-inner');
+                    if (nextInner) {
+                        nextInner.style.zoom = '';
+                        nextInner.style.justifyContent = 'flex-start';
+                    }
+                    shell.after(next);
+                    shell = next;
+                }
+            });
+        }
+
+        function ensurePreviewVisible() {
+            const root = document.getElementById('workspaceRoot');
+            const stage = document.getElementById('previewStage');
+            if (stage.offsetParent !== null) return;
+            root.classList.remove('view-editor');
+            root.classList.add('view-preview');
+            document.querySelectorAll('.bnav-btn').forEach(b => b.classList.toggle('active', b.dataset.view === 'view-preview'));
+        }
+
         function renderSheets() {
             applyPageCSS();
             updateGlobalStatsUI();
@@ -8244,12 +8525,23 @@
             });
         }
 
+        function onSheetEdit(el, handler) {
+            let before = null;
+            el.addEventListener('focus', () => { before = el.innerText.trim(); });
+            el.addEventListener('blur', (e) => {
+                if (before !== null && el.innerText.trim() === before) return;
+                before = null;
+                handler(e);
+            });
+        }
+
         function bindSheetEditEvents() {
+            fitSheets();
             const stack = document.getElementById('sheetsStack');
 
             let dragSrcCell = null;
             stack.querySelectorAll('[data-cell="1"]').forEach(td => {
-                td.addEventListener('blur', (e) => {
+                onSheetEdit(td, (e) => {
                     const rIdx = +e.target.dataset.ridx;
                     const key = `${e.target.dataset.b}-${e.target.dataset.r}-${e.target.dataset.c}`;
                     if (!state.rooms[rIdx].overrides) state.rooms[rIdx].overrides = {};
@@ -8301,6 +8593,13 @@
                     const dRoom = state.rooms[dst.rIdx];
                     if (!sRoom.overrides) sRoom.overrides = {};
                     if (!dRoom.overrides) dRoom.overrides = {};
+                    const labelAt = (room, p) => buildMatrix(room, room.blocks[p.b], p.b).grid[p.r][p.c].label;
+                    const srcLabel = labelAt(sRoom, dragSrcCell);
+                    const dstLabel = labelAt(dRoom, dst);
+                    if (!sRoom.labelOverrides) sRoom.labelOverrides = {};
+                    if (!dRoom.labelOverrides) dRoom.labelOverrides = {};
+                    sRoom.labelOverrides[`${dragSrcCell.b}-${dragSrcCell.r}-${dragSrcCell.c}`] = dstLabel;
+                    dRoom.labelOverrides[`${dst.b}-${dst.r}-${dst.c}`] = srcLabel;
                     sRoom.overrides[`${dragSrcCell.b}-${dragSrcCell.r}-${dragSrcCell.c}`] = dst.text;
                     dRoom.overrides[`${dst.b}-${dst.r}-${dst.c}`] = dragSrcCell.text;
                     dragSrcCell = null;
@@ -8330,7 +8629,7 @@
             });
 
             stack.querySelectorAll('[data-head="1"]').forEach(th => {
-                th.addEventListener('blur', (e) => {
+                onSheetEdit(th, (e) => {
                     const rIdx = +e.target.dataset.ridx;
                     state.rooms[rIdx].blocks[+e.target.dataset.b].cols[+e.target.dataset.c].head = e.target.innerText.trim();
                     saveState();
@@ -8339,16 +8638,25 @@
             });
 
             stack.querySelectorAll('[data-roomtitle="1"]').forEach(el => {
-                el.addEventListener('blur', (e) => {
+                onSheetEdit(el, (e) => {
                     const rIdx = +e.target.dataset.ridx;
-                    state.rooms[rIdx].title = e.target.innerText.trim();
+                    const room = state.rooms[rIdx];
+                    let val = e.target.innerText.trim();
+                    // The room-wise list shows only the number: keep the "কক্ষ নং –" prefix
+                    if (state.viewMode === 'room-wise' && state.roomWise.shortRoomNo) {
+                        const short = formatRoomNoForList(room.title, true);
+                        if (val && short !== room.title && room.title.endsWith(short)) {
+                            val = room.title.slice(0, -short.length) + formatRoomNoForList(val, true);
+                        }
+                    }
+                    room.title = val;
                     saveState();
                     renderSidebar();
                 });
             });
 
             stack.querySelectorAll('[data-inst]').forEach(el => {
-                el.addEventListener('blur', (e) => {
+                onSheetEdit(el, (e) => {
                     const key = e.target.dataset.inst;
                     let val = e.target.innerText.trim();
                     if (key === 'examDate') val = val.replace(/^তারিখ\s*[:：]\s*/u, '');
@@ -8360,7 +8668,7 @@
             });
 
             stack.querySelectorAll('[data-sumk]').forEach(el => {
-                el.addEventListener('blur', (e) => {
+                onSheetEdit(el, (e) => {
                     const rIdx = +e.target.dataset.ridx;
                     const key = e.target.dataset.sumk;
                     let val = e.target.innerText.trim();
@@ -8375,16 +8683,20 @@
             });
 
             stack.querySelectorAll('[data-roomloc="1"]').forEach(el => {
-                el.addEventListener('blur', (e) => {
+                onSheetEdit(el, (e) => {
                     const rIdx = +e.target.dataset.ridx;
-                    state.rooms[rIdx].location = e.target.innerText.trim();
+                    const val = e.target.innerText.trim();
+                    state.rooms[rIdx].location = val.normalize('NFC') === 'নির্ধারিত নয়'.normalize('NFC') ? '' : val;
+                    state.rooms[rIdx].sameLocAsPrev = false;
+                    cascadeRoomLocations();
                     saveState();
                     renderSidebar();
+                    renderSheets();
                 });
             });
 
             stack.querySelectorAll('[data-rwk]').forEach(el => {
-                el.addEventListener('blur', (e) => {
+                onSheetEdit(el, (e) => {
                     state.roomWise[e.target.dataset.rwk] = e.target.innerText.trim();
                     saveState();
                     renderSidebar();
@@ -8392,10 +8704,11 @@
             });
 
             stack.querySelectorAll('[data-hlabel]').forEach(el => {
-                el.addEventListener('blur', (e) => {
+                onSheetEdit(el, (e) => {
                     const k = e.target.dataset.hlabel;
                     let val = e.target.innerText.trim();
                     if (k === 'stHeadSub') val = val.replace(/\s*\([^)]*\)\s*—.*$/u, '').trim();
+                    if (k === 'blSub') val = val.replace(/\s*—\s*পৃষ্ঠা.*$/u, '').trim();
                     if (k === 'ntSub') val = val.replace(/\s*\(মোট:[^)]*\)\s*$/u, '').trim();
                     if (!state.design.headerLabels) state.design.headerLabels = {};
                     if (val) state.design.headerLabels[k] = val;
@@ -8406,9 +8719,11 @@
             });
 
             stack.querySelectorAll('[data-designk]').forEach(el => {
-                el.addEventListener('blur', (e) => {
+                onSheetEdit(el, (e) => {
                     const k = e.target.dataset.designk;
-                    state.design[k] = e.target.innerText.trim();
+                    let val = e.target.innerText.trim();
+                    if (k === 'summaryTitle') val = val.replace(/\s*\([^()]*টি গ্রুপ\)\s*$/u, '').trim();
+                    state.design[k] = val;
                     saveState();
                     renderSidebar();
                     renderSheets();
@@ -8416,7 +8731,7 @@
             });
 
             stack.querySelectorAll('[data-ctidx]').forEach(el => {
-                el.addEventListener('blur', (e) => {
+                onSheetEdit(el, (e) => {
                     const idx = +e.target.dataset.ctidx;
                     if (state.inst.customTexts && state.inst.customTexts[idx]) {
                         state.inst.customTexts[idx].text = e.target.innerText.trim();
@@ -8679,6 +8994,41 @@
             });
         }
 
+        const MODE_ICONS = { 'seat-plan': 'grid_view', 'room-wise': 'table_rows', 'stickers': 'confirmation_number', 'attendance': 'fact_check', 'notice': 'campaign', 'door-sign': 'door_front', 'bundle-label': 'inventory_2' };
+
+        // Hide a shared setting in the views whose PDF it does not change
+        function scopeFieldsToViews() {
+            const seatRoom = 'seat-plan room-wise';
+            const noStickerBundle = 'seat-plan room-wise attendance notice door-sign';
+            const scope = {
+                instAddrInp: noStickerBundle, examTitleInp: 'seat-plan',
+                sigNameInp: 'seat-plan room-wise attendance notice', sigDetailsInp: seatRoom,
+                centerCodeInp: 'seat-plan room-wise attendance notice',
+                examDateInp: noStickerBundle + ' bundle-label', examTimeInp: noStickerBundle + ' bundle-label',
+                showInvigSigChk: seatRoom, showLogoChk: seatRoom, logoPosSel: seatRoom, logoSizeRng: seatRoom, wmOpacityRng: seatRoom,
+                headerStyleSel: 'seat-plan room-wise stickers attendance notice bundle-label',
+                tableBorderSel: 'seat-plan'
+            };
+            Object.entries(scope).forEach(([id, views]) => {
+                const el = document.getElementById(id);
+                const box = el && (el.closest('.m-field, .switch-line, label') || el.parentElement);
+                if (box && !box.classList.contains('m-card')) box.setAttribute('data-mode-only', views);
+            });
+        }
+
+        function updateModeEditor(mode) {
+            const def = PDF_MODE_DEFS.find(d => d.id === mode) || PDF_MODE_DEFS[0];
+            const label = `${def.label} এডিটর`;
+            document.getElementById('modeTabLabel').textContent = label;
+            document.getElementById('modeTabIcon').textContent = MODE_ICONS[def.id];
+            document.getElementById('bnavEditorLabel').textContent = label;
+        }
+
+        function openSidebarTab(tabId) {
+            document.querySelector(`.nav-tab[data-tab="${tabId}"]`).click();
+            document.querySelector('.sidebar-scroll').scrollTop = 0;
+        }
+
         function renderSidebar() {
             const { inst, design, page } = state;
 
@@ -8688,6 +9038,8 @@
             // Design tab stays accessible across all PDF modes
             document.querySelectorAll('.vm-btn').forEach(b => b.classList.toggle('active', b.dataset.mode === activeMode));
 
+            pdfMgrTabMode = activeMode;
+            updateModeEditor(activeMode);
             renderPdfPartsManager();
 
             document.getElementById('stColsSel').value = String((state.stickers && state.stickers.cols) || 4);
@@ -8991,6 +9343,17 @@
                         }
                         ensureBlockCols(blk, cur);
                         blk.cols.splice(cIdx, 1);
+                        // Manual seat edits are stored by position: shift them with the columns
+                        ['overrides', 'labelOverrides'].forEach(name => {
+                            const next = {};
+                            Object.entries(room[name] || {}).forEach(([k, v]) => {
+                                const [kb, kr, kc] = k.split('-').map(Number);
+                                if (kb !== bIdx || kc < cIdx) next[k] = v;
+                                else if (kc > cIdx) next[`${kb}-${kr}-${kc - 1}`] = v;
+                            });
+                            room[name] = next;
+                        });
+                        room.summaryOverrides = {};
                         blk.seatsCount = cur - 1;
                         saveState();
                         renderSidebar();
@@ -9034,6 +9397,7 @@
                 if (clearOvBtn) {
                     clearOvBtn.addEventListener('click', () => {
                         room.overrides = {};
+                        room.labelOverrides = {};
                         saveState();
                         renderSidebar();
                         renderSheets();
@@ -9119,41 +9483,7 @@
             document.getElementById('logoThumbBox').innerHTML = inst.logo ? `<img src="${inst.logo}" alt="">` : '';
             renderCustomTextsUI();
 
-            // Tab 3: 10 Clean Design Templates (No 'নতুন' labels/tags)
-            const renderPresetBtn = (p) => `
-                <button type="button" class="preset-card ${design.presetId === p.id ? 'active' : ''}" data-pid="${p.id}" style="--swatch-c:${p.color};">
-                    <div class="preset-icon"><span class="material-symbols-outlined">${p.icon}</span></div>
-                    <div class="preset-meta">
-                        <strong>${esc(p.name)}</strong>
-                        <span>${esc(p.desc)}</span>
-                    </div>
-                    <span class="preset-dot" style="background-color:${p.color};"></span>
-                </button>
-            `;
-
-            const creativePresets = PRESETS.filter(p => p.group === 'creative');
-            const classicPresets = PRESETS.filter(p => p.group === 'classic');
-
-            const presetMount = document.getElementById('presetGridMount');
-            presetMount.innerHTML = `
-                <div class="preset-group-label">সৃজনশীল ডিজাইন (১০টি)</div>
-                ${creativePresets.map(renderPresetBtn).join('')}
-                <div class="preset-group-label" style="margin-top:6px;">প্রচলিত ক্ল্যাসিক ডিজাইন (১০টি)</div>
-                ${classicPresets.map(renderPresetBtn).join('')}
-            `;
-
-            presetMount.querySelectorAll('.preset-card').forEach(btn => {
-                btn.addEventListener('click', () => {
-                    const found = PRESETS.find(x => x.id === btn.dataset.pid);
-                    if (found) {
-                        found.apply(state);
-                        saveState();
-                        renderSidebar();
-                        renderSheets();
-                        toast(`"${found.name}" প্রয়োগ হয়েছে`);
-                    }
-                });
-            });
+            renderPresetGallery();
 
             const swatchMount = document.getElementById('swatchRowMount');
             swatchMount.innerHTML = ACCENT_COLORS.map(c => `
@@ -9254,6 +9584,9 @@
                 });
             });
 
+            scopeFieldsToViews();
+            document.querySelectorAll('[data-sec]').forEach(btn => btn.addEventListener('click', () => document.getElementById(btn.dataset.sec).scrollIntoView({ block: 'start' })));
+
             // Android-Style Bottom Navigation Bar
             const root = document.getElementById('workspaceRoot');
             document.querySelectorAll('.bnav-btn').forEach(btn => {
@@ -9263,7 +9596,7 @@
                     root.classList.remove('view-editor', 'view-preview');
                     root.classList.add(btn.dataset.view);
                     if (btn.dataset.view === 'view-preview') {
-                        requestAnimationFrame(() => updateScaleLayout());
+                        requestAnimationFrame(() => renderSheets());
                     }
                 });
             });
@@ -9287,6 +9620,7 @@
                     // Keep active tab open across all modes
                     saveState();
                     renderSidebar();
+                    openSidebarTab('tab-mode');
                     renderSheets();
                     const modeMsgs = {
                         'seat-plan': 'আসন বিন্যাস শিট চালু হয়েছে',
@@ -9408,7 +9742,8 @@
 
             // Print / PDF
             document.getElementById('printBtn').addEventListener('click', () => {
-                applyPageCSS();
+                ensurePreviewVisible();
+                renderSheets();
                 window.print();
             });
 
@@ -9416,8 +9751,15 @@
             document.getElementById('addRoomBtn').addEventListener('click', () => {
                 const clone = JSON.parse(JSON.stringify(state.rooms[state.activeRoom] || state.rooms[0]));
                 clone.id = 'r-' + Date.now();
-                clone.title = `কক্ষ নং – ${formatNum(101 + state.rooms.length, true)}`;
+                const usedNos = state.rooms.map(r => {
+                    const m = formatNum(r.title, false).match(/(\d+)\D*$/);
+                    return m ? +m[1] : 0;
+                });
+                clone.title = `কক্ষ নং – ${formatNum(Math.max(100, ...usedNos) + 1, true)}`;
                 clone.overrides = {};
+                clone.labelOverrides = {};
+                clone.summaryOverrides = {};
+                clone.invigilator = '';
                 state.rooms.push(clone);
                 state.activeRoom = state.rooms.length - 1;
                 saveState();
@@ -9489,6 +9831,7 @@
                     renderSheets();
                 };
                 r.readAsDataURL(f);
+                e.target.value = '';
             });
 
             document.getElementById('showLogoChk').addEventListener('change', (e) => {
@@ -9629,6 +9972,7 @@
                     toast('স্বাক্ষরের ছবি যুক্ত হয়েছে');
                 };
                 r.readAsDataURL(f);
+                e.target.value = '';
             });
             document.getElementById('showSigImgChk').addEventListener('change', (e) => {
                 state.inst.showSigImg = e.target.checked;
@@ -9702,6 +10046,7 @@
             document.getElementById('fontFileInp').addEventListener('change', async (e) => {
                 const file = e.target.files[0];
                 if (!file) return;
+                e.target.value = '';
                 try {
                     const buf = await file.arrayBuffer();
                     const fam = 'UploadedBnFont_' + Date.now();
@@ -9879,6 +10224,7 @@
                     }
                 };
                 r.readAsText(f);
+                e.target.value = '';
             });
 
             // Sheet Margin & Table Gap Sliders
@@ -9918,18 +10264,23 @@
                 r.onload = (ev) => {
                     try {
                         const data = JSON.parse(ev.target.result);
-                        if (data && data.rooms && data.inst) {
+                        const validRooms = data && Array.isArray(data.rooms) && data.rooms.length
+                            && data.rooms.every(rm => rm && Array.isArray(rm.blocks));
+                        if (validRooms && data.inst) {
                             state = migrateState(data);
                             saveState();
                             renderSidebar();
                             renderSheets();
                             toast('ব্যাকআপ লোড হয়েছে');
+                        } else {
+                            toast('এটি সঠিক ব্যাকআপ ফাইল নয়');
                         }
                     } catch (err) {
                         toast('ভুল ফাইল ফরম্যাট');
                     }
                 };
                 r.readAsText(f);
+                e.target.value = '';
             });
 
             document.getElementById('undoBtn').addEventListener('click', () => performUndo());
@@ -9987,7 +10338,10 @@
                     saveMyWorkExplicit();
                 } else if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z' && !['INPUT', 'TEXTAREA'].includes(document.activeElement.tagName) && !document.activeElement.isContentEditable) {
                     e.preventDefault();
-                    performUndo();
+                    e.shiftKey ? performRedo() : performUndo();
+                } else if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'y' && !['INPUT', 'TEXTAREA'].includes(document.activeElement.tagName) && !document.activeElement.isContentEditable) {
+                    e.preventDefault();
+                    performRedo();
                 }
             });
 
@@ -10005,6 +10359,12 @@
             pushUndoSnapshot();
             renderSidebar();
             renderSheets();
+            // Web fonts change text height: fit again once they arrive
+            if (document.fonts) {
+                document.fonts.addEventListener('loadingdone', () => {
+                    if (!(document.activeElement && document.activeElement.isContentEditable)) renderSheets();
+                });
+            }
         });
 
         document.getElementById('pdfPartsEnableAllBtn').addEventListener('click', () => {
@@ -10102,7 +10462,7 @@
             const queues = stDistRows
                 .map(r => {
                     const skipSet = parseSkipSet(r.skip);
-                    const rolls = getRollList({ start: r.start, end: r.end, skip: r.skip });
+                    const rolls = getRollList({ start: r.start, end: r.end, skip: r.skip }, 6000);
                     return { name: r.name.trim(), rolls, skipSet, tag: (r.tag || '').trim() };
                 })
                 .filter(q => q.name && q.rolls.length > 0);
@@ -10233,7 +10593,7 @@
                         parseSkipSet(col.skip).forEach(s => entry.skips.add(s));
                     });
                     grid.forEach(row => row.forEach(cell => {
-                        if (cell.text && cell.text.trim()) {
+                        if (cell.text && cell.text.trim() && !isReservedSeat(cell)) {
                             rTotal++;
                             if (cell.num !== null) {
                                 const name = (cell.label || '').trim();
@@ -10332,6 +10692,17 @@
             });
         }
 
+        function splitImportedTables(room) {
+            const cols = room.blocks[0].cols;
+            room.blocks = [];
+            for (let i = 0; i < cols.length; i += 12) {
+                const group = cols.slice(i, i + 12);
+                const rows = Math.max(1, ...group.map(c => getRollList(c).length));
+                room.blocks.push({ rows, cols: group, seatsCount: group.length });
+            }
+            room.seatsPerBench = Math.min(12, cols.length);
+        }
+
         function setCsvStatus(msg, isError = false) {
             const box = document.getElementById('stCsvStatus');
             if (!box) return;
@@ -10402,6 +10773,8 @@
                 rm.id = 'r-rng-' + Date.now() + '-' + num;
                 rm.title = `কক্ষ নং – ${formatNum(num, true)}`;
                 rm.overrides = {};
+                rm.labelOverrides = {};
+                rm.invigilator = '';
                 rm.summaryOverrides = {};
                 created.push(rm);
             }
@@ -10511,8 +10884,8 @@
             if (!imported.length) { setCsvStatus('কোনো বৈধ সারি পাওয়া যায়নি। কলাম ক্রম যাচাই করুন।', true); return; }
             imported.forEach(r => {
                 const cols = r.blocks[0].cols;
-                r.seatsPerBench = Math.max(1, Math.min(12, cols.length));
-                r.blocks[0].rows = Math.max(1, ...cols.map(c => { const n = getRollList(c).length; studentCount += n; return n; }));
+                cols.forEach(c => { studentCount += getRollList(c).length; });
+                splitImportedTables(r);
             });
             pushUndoSnapshot();
             if (mode === 'append') {
@@ -10551,9 +10924,12 @@
             state.viewMode = prevMode;
             stack.innerHTML = parts.join('');
             document.getElementById('smartToolsModal').classList.remove('open');
+            ensurePreviewVisible();
             applyPageCSS();
+            fitSheets();
+            // Restore the normal view only after printing: print() does not block on mobile
+            window.addEventListener('afterprint', () => renderSheets(), { once: true });
             window.print();
-            setTimeout(() => renderSheets(), 400);
         });
 
         const imtEl = document.getElementById('inlineMiniToolbar');
@@ -10621,7 +10997,11 @@
                 `).join('');
                 listMount.querySelectorAll('[data-delinvig]').forEach(btn => {
                     btn.addEventListener('click', () => {
-                        state.invigilators.splice(+btn.dataset.delinvig, 1);
+                        const [gone] = state.invigilators.splice(+btn.dataset.delinvig, 1);
+                        if (gone && !state.invigilators.some(t => t.name === gone.name)) {
+                            state.rooms.forEach(r => { if (r.invigilator === gone.name) r.invigilator = ''; });
+                            renderSheets();
+                        }
                         saveState();
                         renderInvigilatorsUI();
                     });
@@ -10895,12 +11275,12 @@
             const reader = new FileReader();
             reader.onload = () => {
                 const lines = String(reader.result || '').replace(/^\uFEFF/, '').split(/\r?\n/).map(l => l.trim()).filter(Boolean);
-                if (lines.length < 2) {
+                if (!lines.length) {
                     setCsvStatus('CSV ফাইলে পর্যাপ্ত তথ্য পাওয়া যায়নি।', true);
                     return;
                 }
                 const byRoom = new Map();
-                for (let i = 1; i < lines.length; i++) {
+                for (let i = 0; i < lines.length; i++) {
                     const parts = parseCsvLine(lines[i]);
                     if (parts.length < 5) continue;
                     const [roomTitle, loc, school, startRaw, endRaw, skipRaw = ''] = parts;
@@ -10931,12 +11311,8 @@
                 let totalImportedStudents = 0;
                 imported.forEach(r => {
                     const cols = r.blocks[0].cols;
-                    r.seatsPerBench = Math.max(1, Math.min(12, cols.length));
-                    r.blocks[0].rows = Math.max(1, ...cols.map(c => {
-                        const cnt = getRollList(c).length;
-                        totalImportedStudents += cnt;
-                        return cnt;
-                    }));
+                    cols.forEach(c => { totalImportedStudents += getRollList(c).length; });
+                    splitImportedTables(r);
                 });
                 pushUndoSnapshot();
                 if (mode === 'append') {
@@ -10959,5 +11335,345 @@
 
     </script>
 
+    <script id="extV2">
+        /* ===== Alignment (fine control) ===== */
+        const ADV_DEFAULT = { inst: '', addr: '', exam: '', room: '', date: '', cellV: '', sigPos: '', pageV: '', headX: 0, headY: 0, logoX: 0, logoY: 0, sigX: 0, sigY: 0, headGap: 0, guides: false };
+        function getAdv() {
+            state.design.adv = { ...ADV_DEFAULT, ...(state.design.adv || {}) };
+            return state.design.adv;
+        }
+
+        function applyAdvAlign() {
+            const a = getAdv();
+            let style = document.getElementById('advAlignStyle');
+            if (!style) {
+                style = document.createElement('style');
+                style.id = 'advAlignStyle';
+                document.head.appendChild(style);
+            }
+            const S = '#sheetsStack .paper-sheet';
+            const oneOf = (v, list) => list.includes(v) ? v : '';
+            const num = v => Math.max(-30, Math.min(30, Number(v) || 0));
+            const css = [];
+            const text = (sel, v) => {
+                v = oneOf(v, ['left', 'center', 'right']);
+                if (!v) return;
+                const self = v === 'left' ? 'flex-start' : v === 'right' ? 'flex-end' : 'center';
+                css.push(`${sel.split(',').map(s => `${S} ${s}`).join(',')}{text-align:${v}!important;align-self:${self}!important;}`);
+            };
+            text('.h-inst', a.inst);
+            text('.h-addr', a.addr);
+            text('.h-exam,.rw-subtitle', a.exam);
+            text('.sheet-header .h-room', a.room);
+            const date = oneOf(a.date, ['left', 'center', 'right']);
+            if (date) css.push(`${S} .exam-meta-strip{justify-content:${date === 'left' ? 'flex-start' : date === 'right' ? 'flex-end' : 'center'}!important;}${S} .h-datetime{text-align:${date}!important;}`);
+            const cellV = oneOf(a.cellV, ['top', 'middle', 'bottom']);
+            if (cellV) css.push(`${S} .seat-table td,${S} .rw-table td,${S} .att-table td{vertical-align:${cellV}!important;}`);
+            const sig = oneOf(a.sigPos, ['flex-start', 'center', 'flex-end']);
+            if (sig) css.push(`${S} .sig-row{display:flex!important;justify-content:${sig}!important;gap:40px;}`);
+            const pageV = oneOf(a.pageV, ['flex-start', 'center', 'space-between']);
+            if (pageV) css.push(`${S} .sheet-inner{justify-content:${pageV}!important;}${S} .sheet-inner>.sheet-footer{margin-top:${pageV === 'space-between' ? 'auto' : '0'}!important;}`);
+            const move = (sel, x, y) => {
+                if (num(x) || num(y)) css.push(`${sel}{translate:${num(x)}mm ${num(y)}mm;}`);
+            };
+            move(`${S} .header-center-col`, a.headX, a.headY);
+            move(`${S} .header-logo-box img,${S} .header-center-col>img`, a.logoX, a.logoY);
+            move(`${S} .sig-block`, a.sigX, a.sigY);
+            if (num(a.headGap)) css.push(`${S} .sheet-header{margin-bottom:${Math.max(0, 8 + num(a.headGap) * 3.78)}px!important;}`);
+            style.textContent = css.join('\n');
+            document.body.classList.toggle('show-guides', !!a.guides);
+        }
+
+        function renderAdvAlignUI() {
+            const mount = document.getElementById('advAlignMount');
+            if (!mount) return;
+            const a = getAdv();
+            const LCR = [['', 'অটো'], ['left', '⇤'], ['center', '↔'], ['right', '⇥']];
+            const row = (key, label, opts) => `<div class="adv-row"><span>${label}</span><span class="seg">${opts.map(([v, t]) =>
+                `<button type="button" data-adv="${key}" data-v="${v}" class="${a[key] === v ? 'active' : ''}">${t}</button>`).join('')}</span></div>`;
+            const nudge = (key, label) => `<label>${label}: <b id="advv_${key}">${formatNum(a[key])}</b> মিমি<input type="range" min="-30" max="30" step="1" value="${a[key]}" data-nudge="${key}"></label>`;
+            mount.innerHTML = `
+                <div class="adv-row"><span>দ্রুত বিন্যাস</span><span class="seg">
+                    <button type="button" data-quick="center">সব মাঝে</button><button type="button" data-quick="left">সব বামে</button><button type="button" data-quick="official">অফিসিয়াল</button></span></div>
+                <div class="adv-sub">হেডারের প্রতিটি লাইন আলাদা</div>
+                ${row('inst', 'প্রতিষ্ঠানের নাম', LCR)}${row('addr', 'কেন্দ্র / ঠিকানা', LCR)}${row('exam', 'উপ-শিরোনাম', LCR)}${row('room', 'কক্ষ নম্বর', LCR)}${row('date', 'তারিখ ও সময়', LCR)}
+                <div class="adv-sub">পেজ, টেবিল ও স্বাক্ষর</div>
+                ${row('cellV', 'ঘরের লেখা (উল্লম্ব)', [['', 'অটো'], ['top', 'উপরে'], ['middle', 'মাঝে'], ['bottom', 'নিচে']])}
+                ${row('pageV', 'পেজে কনটেন্ট', [['', 'অটো'], ['flex-start', 'উপরে'], ['center', 'মাঝে'], ['space-between', 'ছড়ানো']])}
+                ${row('sigPos', 'স্বাক্ষরের অবস্থান', [['', 'অটো'], ['flex-start', 'বামে'], ['center', 'মাঝে'], ['flex-end', 'ডানে']])}
+                <div class="adv-sub">মিলিমিটারে সরান (← → / ↑ ↓)</div>
+                <div class="nudge">${nudge('headX', 'শিরোনাম ডানে-বামে')}${nudge('headY', 'শিরোনাম উপরে-নিচে')}${nudge('logoX', 'লোগো ডানে-বামে')}${nudge('logoY', 'লোগো উপরে-নিচে')}${nudge('sigX', 'স্বাক্ষর ডানে-বামে')}${nudge('sigY', 'স্বাক্ষর উপরে-নিচে')}${nudge('headGap', 'হেডারের নিচে ফাঁকা')}</div>
+                <label class="adv-row"><span>গাইড লাইন দেখান (প্রিন্টে আসবে না)</span><input type="checkbox" id="advGuidesChk" ${a.guides ? 'checked' : ''}></label>`;
+            const commit = () => { saveState(); renderSheets(); };
+            mount.querySelectorAll('[data-adv]').forEach(b => b.addEventListener('click', () => {
+                getAdv()[b.dataset.adv] = b.dataset.v;
+                commit(); renderAdvAlignUI();
+            }));
+            mount.querySelectorAll('[data-nudge]').forEach(r => r.addEventListener('input', () => {
+                getAdv()[r.dataset.nudge] = +r.value;
+                document.getElementById('advv_' + r.dataset.nudge).textContent = formatNum(r.value);
+                commit();
+            }));
+            mount.querySelectorAll('[data-quick]').forEach(b => b.addEventListener('click', () => {
+                const q = b.dataset.quick;
+                state.design.align = q === 'left' ? { header: 'left', body: 'left', summary: 'left', footer: 'left' }
+                    : { header: 'center', body: 'center', summary: q === 'center' ? 'center' : 'left', footer: q === 'center' ? 'center' : 'right' };
+                state.design.adv = { ...ADV_DEFAULT, guides: getAdv().guides };
+                saveAlignPrefs(state.design.align);
+                commit(); renderAlignControlsUI(); renderAdvAlignUI();
+            }));
+            document.getElementById('advGuidesChk').addEventListener('change', e => { getAdv().guides = e.target.checked; commit(); });
+        }
+
+        /* ===== Extra design templates ===== */
+        [
+            ['navy-band', 'modern', 'নেভি ব্যান্ড', 'head-band', 'b-framed', 'frame-none', '#1e3a8a', 'kpi-cards', 'Anek Bangla'],
+            ['teal-tiles', 'modern', 'টিল টাইলস', 'head-boxed', 'b-tiles', 'frame-none', '#0f766e', 'kpi-cards', 'Hind Siliguri'],
+            ['maroon-rules', 'classic', 'মেরুন ডাবল লাইন', 'head-rules', 'b-framed', 'frame-inset', '#881337', 'table-grid', 'Noto Serif Bengali'],
+            ['bold-board', 'modern', 'বড় অক্ষর (দূর থেকে পাঠযোগ্য)', 'head-band', 'b-bold', 'frame-thick', '#0f172a', 'compact-strip', 'Anek Bangla'],
+            ['clean-lines', 'inksave', 'পরিচ্ছন্ন লাইন', 'head-underline', 'b-lines', 'frame-none', '#0f172a', 'compact-strip', 'Hind Siliguri'],
+            ['dotted-eco', 'inksave', 'ডটেড ইকো', 'classic', 'b-dotted', 'frame-none', '#0f172a', 'colon-split', 'Anek Bangla'],
+            ['emerald-rounded', 'creative', 'পান্না রাউন্ডেড', 'head-boxed', 'b-tiles', 'frame-rounded', '#047857', 'kpi-cards', 'Hind Siliguri'],
+            ['bronze-side', 'creative', 'ব্রোঞ্জ সাইডবার', 'head-sidebar', 'b-lines', 'frame-leftbar', '#7c2d12', 'table-grid', 'Tiro Bangla'],
+            ['blue-topbottom', 'modern', 'নীল টপ-বটম', 'head-underline', 'b-framed', 'frame-topbottom', '#1a56db', 'kpi-cards', 'Anek Bangla'],
+            ['govt-formal', 'classic', 'সরকারি ফরমাল', 'head-rules', 'b-single', 'frame-double', '#0f172a', 'table-grid', 'Noto Serif Bengali'],
+            ['school-memo', 'classic', 'বিদ্যালয় স্মারক', 'classic', 'b-framed', 'frame-inset', '#1e3a8a', 'colon-split', 'Tiro Bangla'],
+            ['mono-grid', 'inksave', 'সাদা-কালো গ্রিড', 'head-rules', 'b-single', 'frame-single', '#0f172a', 'compact-strip', 'Anek Bangla'],
+            ['maroon-band', 'creative', 'মেরুন ব্যানার', 'head-band', 'b-lines', 'frame-rounded', '#881337', 'kpi-cards', 'Noto Serif Bengali'],
+            ['teal-side', 'modern', 'টিল সাইড অ্যাকসেন্ট', 'head-sidebar', 'b-tiles', 'frame-topbottom', '#0f766e', 'compact-strip', 'Hind Siliguri'],
+            ['ledger-thick', 'classic', 'লেজার বোল্ড', 'head-underline', 'b-bold', 'frame-single', '#0f172a', 'table-grid', 'Anek Bangla'],
+            ['crest-royal', 'classic', 'রাজকীয় ক্রেস্ট', 'head-crest', 'b-heritage', 'frame-ornate', '#713f12', 'table-grid', 'Noto Serif Bengali'],
+            ['corner-heritage', 'classic', 'ঐতিহ্য কর্নার', 'head-rules', 'b-double', 'frame-corner', '#14532d', 'colon-split', 'Tiro Bangla'],
+            ['stripe-indigo', 'modern', 'ইন্ডিগো স্ট্রাইপ', 'head-stripe', 'b-modern', 'frame-accent-top', '#3730a3', 'kpi-cards', 'Anek Bangla'],
+            ['soft-sky', 'modern', 'আকাশি কোমল', 'head-boxed', 'b-soft', 'frame-accent-top', '#0369a1', 'compact-strip', 'Hind Siliguri'],
+            ['blueprint-lab', 'creative', 'ব্লুপ্রিন্ট ল্যাব', 'head-blueprint', 'b-blueprint', 'frame-dashed', '#1d4ed8', 'table-grid', 'Anek Bangla'],
+            ['plum-ribbon', 'creative', 'বেগুনি রিবন', 'head-ribbon', 'b-soft', 'frame-rounded', '#6b21a8', 'kpi-cards', 'Hind Siliguri'],
+            ['rose-crest', 'creative', 'গোলাপি অভিজাত', 'head-crest', 'b-stripe', 'frame-double', '#9f1239', 'compact-strip', 'Noto Serif Bengali'],
+            ['plain-minimal', 'inksave', 'একদম সাদামাটা', 'classic', 'b-minimal', 'frame-none', '#0f172a', 'colon-split', 'Hind Siliguri'],
+            ['stripe-eco', 'inksave', 'রেখা ইকো', 'head-stripe', 'b-stripe', 'frame-single', '#334155', 'compact-strip', 'Anek Bangla'],
+            ['cut-guide', 'inksave', 'ড্যাশ বর্ডার', 'head-underline', 'b-dotted', 'frame-dashed', '#0f172a', 'table-grid', 'Tiro Bangla'],
+            ['soft-minimal', 'inksave', 'সফট মিনিমাল', 'head-underline', 'b-dotted', 'frame-rounded', '#1d4ed8', 'colon-split', 'Hind Siliguri']
+        ].forEach(([id, group, name, headerStyle, tableBorder, pageFrame, color, summaryStyle, font]) => {
+            PRESETS.push({
+                id, group, name, color, icon: 'style', desc: name,
+                apply: (s) => {
+                    Object.assign(s.design, {
+                        presetId: id, headerStyle, tableBorder, pageFrame, summaryStyle, accentColor: color,
+                        fontFamily: `'${font}', ${/Serif|Tiro/.test(font) ? 'serif' : 'sans-serif'}`,
+                        zigzagShade: false, zebraTint: group !== 'inksave' && tableBorder !== 'b-tiles', showColHead: true
+                    });
+                }
+            });
+        });
+
+        const TPL_CATS = [['all', 'সব'], ['fav', '★ পছন্দ'], ['creative', 'সৃজনশীল'], ['modern', 'আধুনিক'], ['classic', 'ক্ল্যাসিক'], ['inksave', 'কালি সাশ্রয়ী']];
+        let tplCat = 'all';
+        function loadFavs() {
+            try { const v = JSON.parse(localStorage.getItem('seat_plan_tpl_favs_v1') || '[]'); return Array.isArray(v) ? v : []; } catch (e) { return []; }
+        }
+
+        function templateThumb(p) {
+            const probe = { design: { align: {}, proStyle: {}, fontSizes: {}, pdfParts: {} }, rooms: [], roomWise: {}, inst: {}, page: {} };
+            p.apply(probe);
+            const d = probe.design, c = d.accentColor || p.color;
+            const f = d.pageFrame, h = d.headerStyle, t = d.tableBorder;
+            const rect = (x, y, w, ht, extra) => `<rect x="${x}" y="${y}" width="${w}" height="${ht}" ${extra}/>`;
+            const line = `fill="none" stroke="${c}"`;
+            let o = '';
+            if (f !== 'frame-none') {
+                if (f === 'frame-topbottom') o += rect(6, 5, 108, 3, `fill="${c}"`) + rect(6, 140, 108, 3, `fill="${c}"`);
+                else if (f === 'frame-leftbar') o += rect(5, 5, 4, 138, `fill="${c}"`);
+                else if (f === 'frame-accent-top') o += rect(5, 5, 110, 4, `fill="${c}"`) + rect(5, 5, 110, 138, `${line} stroke-width=".8"`);
+                else {
+                    const w = f === 'frame-thick' ? 3 : 1;
+                    const extra = `${line} stroke-width="${w}"${f === 'frame-dashed' ? ' stroke-dasharray="3 2"' : ''}${f === 'frame-rounded' ? ' rx="9"' : ''}`;
+                    o += rect(5, 5, 110, 138, extra);
+                    if (/double|inset|ornate|corner/.test(f)) o += rect(8, 8, 104, 132, `${line} stroke-width=".6"`);
+                }
+            }
+            const solid = h === 'head-band' || h === 'banner' || h === 'head-ribbon';
+            if (solid) o += rect(14, 12, 92, 24, `fill="${c}" rx="3"`);
+            if (h === 'head-boxed') o += rect(14, 12, 92, 24, `fill="${c}22" stroke="${c}" rx="6"`);
+            if (h === 'head-sidebar' || h === 'head-stripe') o += rect(14, 12, 4, 24, `fill="${c}"`) + rect(102, 12, 4, 24, `fill="${c}"`);
+            if (h === 'head-rules' || h === 'head-crest') o += rect(14, 12, 92, 1.5, `fill="${c}"`) + rect(14, 35, 92, 1.5, `fill="${c}"`);
+            if (h === 'head-underline' || h === 'classic') o += rect(14, 35, 92, h === 'classic' ? 1 : 3, `fill="${c}"`);
+            const ink = solid ? '#fff' : c;
+            o += rect(34, 17, 52, 4, `fill="${ink}"`) + rect(42, 24, 36, 2.5, `fill="${ink}" opacity=".7"`) + rect(49, 29, 22, 3, `fill="${ink}"`);
+            const dash = /dotted|blueprint/.test(t) ? ' stroke-dasharray="1.5 1.5"' : '';
+            for (let col = 0; col < 3; col++) {
+                for (let r = 0; r < 6; r++) {
+                    const x = 14 + col * 31.5, y = 44 + r * 11;
+                    if (/lines|minimal|stripe/.test(t)) o += rect(x, y + 10, 29, t === 'b-stripe' ? 1.5 : .8, `fill="${c}"`);
+                    else if (/tiles|soft|ribbon/.test(t)) o += rect(x + 1, y + 1, 27, 9, `fill="${r ? '#fff' : c + '22'}" stroke="${c}88" rx="3"`);
+                    else o += rect(x, y, 29, 11, `fill="${r === 0 ? (t === 'b-bold' ? c : c + '22') : '#fff'}" stroke="${c}" stroke-width="${t === 'b-bold' ? 1.6 : .6}"${dash}`);
+                    if (r) o += rect(x + 7, y + 4.5, 15, 2, `fill="#94a3b8"`);
+                }
+            }
+            o += rect(14, 116, 92, 12, `fill="${c}14" stroke="${c}66" rx="2"`) + rect(78, 135, 28, 1, `fill="${c}"`);
+            return `<svg viewBox="0 0 120 148" aria-hidden="true">${rect(0, 0, 120, 148, 'fill="#fff"')}${o}</svg>`;
+        }
+
+        function renderPresetGallery() {
+            const mount = document.getElementById('presetGridMount');
+            const bar = document.getElementById('tplFilterMount');
+            const favs = loadFavs();
+            bar.innerHTML = TPL_CATS.map(([id, label]) => `<button type="button" data-cat="${id}" class="${tplCat === id ? 'active' : ''}">${label}</button>`).join('');
+            const list = PRESETS.filter(p => tplCat === 'all' || (tplCat === 'fav' ? favs.includes(p.id) : p.group === tplCat));
+            mount.innerHTML = list.map(p => `
+                <div class="tpl-wrap">
+                    <button type="button" class="preset-card ${state.design.presetId === p.id ? 'active' : ''}" data-pid="${p.id}" title="${esc(p.desc)}">
+                        ${templateThumb(p)}<span class="preset-meta"><strong>${esc(p.name)}</strong></span>
+                    </button>
+                    <button type="button" class="tpl-fav ${favs.includes(p.id) ? 'on' : ''}" data-fav="${p.id}" title="পছন্দে রাখুন">★</button>
+                </div>`).join('') || '<div class="tpl-empty">পছন্দের তালিকা খালি। কোনো টেমপ্লেটের ★ চাপুন।</div>';
+            document.getElementById('tplCount').textContent = formatNum(PRESETS.length);
+            bar.querySelectorAll('[data-cat]').forEach(b => b.addEventListener('click', () => { tplCat = b.dataset.cat; renderPresetGallery(); }));
+            mount.querySelectorAll('[data-fav]').forEach(b => b.addEventListener('click', () => {
+                const set = new Set(loadFavs());
+                set.has(b.dataset.fav) ? set.delete(b.dataset.fav) : set.add(b.dataset.fav);
+                try { localStorage.setItem('seat_plan_tpl_favs_v1', JSON.stringify([...set])); } catch (e) {}
+                renderPresetGallery();
+            }));
+            mount.querySelectorAll('[data-pid]').forEach(b => b.addEventListener('click', () => {
+                const found = PRESETS.find(p => p.id === b.dataset.pid);
+                if (!found) return;
+                found.apply(state);
+                saveState(); renderSidebar(); renderSheets();
+                toast(`"${found.name}" প্রয়োগ হয়েছে`);
+            }));
+        }
+
+        /* ===== Tools: check, print one room, seat list, room order ===== */
+        function runPrePrintCheck() {
+            const issues = [];
+            const dup = findRollConflicts();
+            if (dup.length) issues.push(`ডুপ্লিকেট রোল ${formatNum(dup.length)}টি: ${dup.slice(0, 5).map(d => formatNum(d.roll)).join(', ')}`);
+            state.rooms.forEach(r => {
+                const n = getRoomSummary(r).totalNum, max = parseIntSmart(r.maxStudents);
+                if (!n) issues.push(`${r.title}: কোনো পরীক্ষার্থী নেই`);
+                if (max > 0 && n > max) issues.push(`${r.title}: সীমা ${formatNum(max)}, আছে ${formatNum(n)} জন`);
+            });
+            const total = state.rooms.reduce((s, r) => s + getRoomSummary(r).totalNum, 0);
+            const gMax = parseIntSmart(state.design.globalMaxStudents);
+            if (gMax > 0 && total > gMax) issues.push(`সর্বমোট সীমা ${formatNum(gMax)} অতিক্রম করেছে`);
+            const titles = state.rooms.map(r => formatNum(r.title, false).trim());
+            if (new Set(titles).size < titles.length) issues.push('একই নম্বরের একাধিক কক্ষ আছে');
+            if (!(state.inst.name || '').trim()) issues.push('প্রতিষ্ঠানের নাম ফাঁকা');
+            if (!(state.inst.examDate || '').trim()) issues.push('পরীক্ষার তারিখ দেওয়া হয়নি');
+            document.getElementById('preCheckOut').innerHTML = issues.length
+                ? issues.map(i => `<div>${esc(i)}</div>`).join('')
+                : '<div class="ok">সব ঠিক আছে — প্রিন্ট করতে পারেন।</div>';
+        }
+
+        function printActiveRoom() {
+            const room = state.rooms[state.activeRoom];
+            if (!room) return;
+            ensurePreviewVisible();
+            const prevMode = state.viewMode, prevBody = document.body.dataset.viewMode;
+            state.viewMode = 'seat-plan';
+            document.body.dataset.viewMode = 'seat-plan';
+            applyPageCSS();
+            document.getElementById('sheetsStack').innerHTML = `<div class="sheet-scale-shell"><div ${getPaperAlignAttrs()} class="paper-sheet one-room-page ${state.design.pageFrame} ${getPdfPartClasses('seat-plan')}" style="${buildStyleVars(1)}"><div class="sheet-inner">${renderSingleRoomContent(room, state.activeRoom, false)}</div></div></div>`;
+            state.viewMode = prevMode;
+            fitSheets();
+            window.addEventListener('afterprint', () => { document.body.dataset.viewMode = prevBody; renderSheets(); }, { once: true });
+            window.print();
+        }
+
+        function exportSeatListCSV() {
+            const rows = [['রোল', 'নাম', getEntityLabel(), 'কক্ষ', 'অবস্থান', 'টেবিল', 'বেঞ্চ', 'আসন']];
+            state.rooms.forEach(room => room.blocks.forEach((blk, b) => {
+                buildMatrix(room, blk, b).grid.forEach((line, r) => line.forEach((cell, c) => {
+                    const roll = (cell.text || '').trim();
+                    if (!roll || isReservedSeat(cell)) return;
+                    rows.push([roll, (state.studentNames || {})[formatNum(roll, false)] || '', cell.label, room.title,
+                        (room.location || '').replace(/\n/g, ' '), b + 1, r + 1, c + 1]);
+                }));
+            }));
+            // A leading = + - @ would be run as a formula by spreadsheet apps
+            const cellText = v => { const s = String(v ?? ''); return `"${(/^[=+\-@]/.test(s) ? "'" + s : s).replace(/"/g, '""')}"`; };
+            const url = URL.createObjectURL(new Blob(['\uFEFF' + rows.map(r => r.map(cellText).join(',')).join('\r\n')], { type: 'text/csv;charset=utf-8;' }));
+            const a = Object.assign(document.createElement('a'), { href: url, download: 'seat-list.csv' });
+            a.click();
+            setTimeout(() => URL.revokeObjectURL(url), 1000);
+            toast(`${formatNum(rows.length - 1)} জনের আসন তালিকা ডাউনলোড হয়েছে`);
+        }
+
+        function reorderRooms(change) {
+            const current = state.rooms[state.activeRoom];
+            // "same as previous" would copy the wrong location after a reorder
+            state.rooms.forEach(r => { r.sameLocAsPrev = false; });
+            change();
+            state.activeRoom = Math.max(0, state.rooms.indexOf(current));
+            saveState(); renderSidebar(); renderSheets();
+        }
+        function moveRoom(dir) {
+            const i = state.activeRoom, j = i + dir;
+            if (j < 0 || j >= state.rooms.length) return;
+            reorderRooms(() => { [state.rooms[i], state.rooms[j]] = [state.rooms[j], state.rooms[i]]; });
+        }
+
+        /* ===== Sidebar: search and collapsible cards ===== */
+        const COLLAPSE_KEY = 'seat_plan_collapsed_v1';
+        function loadCollapsed() {
+            try {
+                const saved = localStorage.getItem(COLLAPSE_KEY);
+                if (saved) return new Set(JSON.parse(saved));
+            } catch (e) {}
+            // First visit: shared cards start closed so the editor stays short
+            return new Set([...document.querySelectorAll('.mode-sec .m-card')].map(cardKey));
+        }
+        const cardKey = card => card.querySelector('.m-card-head .head-title-ico')?.lastChild?.textContent.trim() || '';
+        function applyCollapsed() {
+            const set = loadCollapsed();
+            document.querySelectorAll('.sidebar .m-card').forEach(c => c.classList.toggle('collapsed', set.has(cardKey(c))));
+        }
+        function filterSettings(q) {
+            const scroll = document.querySelector('.sidebar-scroll');
+            q = q.trim().toLowerCase();
+            scroll.classList.toggle('searching', !!q);
+            scroll.querySelectorAll('.m-card').forEach(c => c.classList.toggle('search-miss', !!q && !c.textContent.toLowerCase().includes(q)));
+            if (q) scroll.querySelectorAll('.m-card:not(.search-miss)').forEach(c => c.classList.remove('collapsed'));
+            else applyCollapsed();
+        }
+
+        const baseRenderSheets = renderSheets;
+        renderSheets = function () {
+            applyAdvAlign();
+            baseRenderSheets();
+        };
+        const baseRenderSidebar = renderSidebar;
+        renderSidebar = function () {
+            baseRenderSidebar();
+            renderAdvAlignUI();
+            applyCollapsed();
+            const q = document.getElementById('settingsSearch').value;
+            if (q) filterSettings(q);
+        };
+
+        window.addEventListener('DOMContentLoaded', () => {
+            const search = document.getElementById('settingsSearch');
+            search.addEventListener('input', () => filterSettings(search.value));
+            document.querySelectorAll('.nav-tab').forEach(t => t.addEventListener('click', () => { search.value = ''; filterSettings(''); }));
+            document.querySelector('.sidebar').addEventListener('click', e => {
+                const head = e.target.closest('.m-card-head');
+                if (!head || e.target.closest('button, input, select, label, a')) return;
+                const card = head.parentElement;
+                const set = loadCollapsed();
+                card.classList.toggle('collapsed') ? set.add(cardKey(card)) : set.delete(cardKey(card));
+                try { localStorage.setItem(COLLAPSE_KEY, JSON.stringify([...set])); } catch (err) {}
+            });
+            document.getElementById('preCheckBtn').addEventListener('click', runPrePrintCheck);
+            document.getElementById('printRoomBtn').addEventListener('click', printActiveRoom);
+            document.getElementById('seatListCsvBtn').addEventListener('click', exportSeatListCSV);
+            document.getElementById('redoBtn').addEventListener('click', performRedo);
+            document.getElementById('roomUpBtn').addEventListener('click', () => moveRoom(-1));
+            document.getElementById('roomDownBtn').addEventListener('click', () => moveRoom(1));
+            document.getElementById('roomSortBtn').addEventListener('click', () => reorderRooms(() => {
+                const key = r => formatNum(r.title, false);
+                state.rooms.sort((a, b) => key(a).localeCompare(key(b), 'bn', { numeric: true }));
+            }));
+        });
+    </script>
 </body>
 </html>
