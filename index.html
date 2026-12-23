@@ -5661,6 +5661,12 @@
                 </button>
             </div>
 
+            <button type="button" class="working-room-pill" id="workingRoomPill" title="বর্তমান Working কক্ষ — ক্লিক করে প্রিভিউ ও এডিটরে এই কক্ষে যান">
+                <span class="wr-dot" aria-hidden="true"></span>
+                <span class="wr-label">Working কক্ষ:</span>
+                <strong id="workingRoomNumTop">—</strong>
+            </button>
+
             <button type="button" class="md-btn md-btn-tonal md-btn-sm smart-tools-btn" id="openSmartToolsBtn" title="রোল সার্চ, ত্রুটি যাচাই, অটো-রুম ও CSV ইমপোর্ট" style="min-height:38px;">
                 <span class="material-symbols-outlined" style="font-size:18px;">auto_fix_high</span>
                 স্মার্ট টুলস
@@ -6330,6 +6336,27 @@
 
 
                     </div>
+<div class="m-card" id="colorPaletteCard">
+                        <div class="m-card-head">
+                            <span class="head-title-ico"><span class="material-symbols-outlined">palette</span>কালার প্যালেট এডিটর</span>
+                            <span class="pe-active-count" id="peActiveCount" title="কাস্টমাইজ করা রঙের সংখ্যা">০টি</span>
+                        </div>
+                        <p class="pe-subdesc">হেডার, ফুটার, টেবিল হেডার/ফুটার ও প্রতিটি টেক্সটের রঙ সব ডিজাইন টেমপ্লেটেই আলাদাভাবে পরিবর্তন করুন।</p>
+                        <div class="pe-scope-row" role="group" aria-label="প্যালেট প্রয়োগের পরিধি">
+                            <button type="button" class="pe-scope-btn active" data-pe-scope="all" id="peScopeAll">সব টেমপ্লেটে</button>
+                            <button type="button" class="pe-scope-btn" data-pe-scope="template" id="peScopeTpl">শুধু এই টেমপ্লেটে</button>
+                        </div>
+                        <div class="pe-tpl-indicator" id="peTplIndicator">সক্রিয়: সকল ডিজাইন টেমপ্লেট</div>
+                        <div class="pe-presets-wrap">
+                            <div class="pe-mini-label">রেডি কালার প্যালেট (১ ক্লিকে প্রয়োগ)</div>
+                            <div class="pe-presets-grid" id="pePresetsMount"></div>
+                        </div>
+                        <div class="pe-groups-mount" id="peGroupsMount"></div>
+                        <div class="pe-actions-row">
+                            <button type="button" class="md-btn md-btn-tonal md-btn-sm" id="peApplyAllBtn" style="display:none; flex:1; min-height:30px;">সব টেমপ্লেটে কপি</button>
+                            <button type="button" class="md-btn md-btn-outlined md-btn-sm" id="peResetAllBtn" style="flex:1; min-height:30px;">সব রঙ রিসেট</button>
+                        </div>
+                    </div>
 <div class="m-card">
                         <div class="m-card-head"><span class="head-title-ico"><span class="material-symbols-outlined">font_download</span>ফন্ট ও পেজ মার্জিন</span></div>
                         <div class="m-field">
@@ -6639,6 +6666,13 @@
 
         <!-- LIVE PAPER PREVIEW WORKSPACE -->
         <main class="preview-stage" id="previewStage">
+            <div class="preview-working-room-bar" id="previewWorkingRoomBar" role="status" aria-live="polite">
+                <button type="button" class="pwr-chip" id="previewWorkingRoomBtn" title="বর্তমান Working কক্ষ">
+                    <span class="wr-dot" aria-hidden="true"></span>
+                    <span>Working কক্ষ:</span>
+                    <strong id="workingRoomNumPreview">—</strong>
+                </button>
+            </div>
             <div class="sheets-stack" id="sheetsStack"></div>
         </main>
     </div>
@@ -13469,9 +13503,120 @@
         })();
     </script>
 
-    <!-- PREVIEW TO WEBSITE EDITOR CLICK-TO-JUMP & HIGHLIGHT -->
+    <!-- BIDIRECTIONAL SYNC (PREVIEW ↔ WEBSITE EDITOR) & WORKING ROOM INDICATOR -->
     <style id="previewToSiteSyncStyle">
-        /* Subtle highlight pulse for the exact matching control in the sidebar */
+        /* Working কক্ষ নাম্বার Pill (Top Bar + Preview Sticky Badge) */
+        .working-room-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            min-height: 36px;
+            padding: 0 12px;
+            border-radius: 999px;
+            border: 1.5px solid var(--md-primary, #84cc16);
+            background: var(--md-primary-container, rgba(132, 204, 22, 0.14));
+            color: var(--md-on-primary-container, #bef264);
+            font-family: var(--ui-font);
+            font-size: 0.8rem;
+            font-weight: 700;
+            cursor: pointer;
+            white-space: nowrap;
+            transition: transform 0.14s ease, box-shadow 0.18s ease, background-color 0.18s ease;
+        }
+        .working-room-pill:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 0 0 2px rgba(132, 204, 22, 0.25);
+        }
+        .working-room-pill strong {
+            color: var(--md-on-surface, #ffffff);
+            font-weight: 800;
+        }
+        [data-theme="light"] .working-room-pill strong,
+        [data-theme="emerald"] .working-room-pill strong,
+        [data-theme="teal"] .working-room-pill strong,
+        [data-theme="indigo"] .working-room-pill strong,
+        [data-theme="rose"] .working-room-pill strong,
+        [data-theme="amber"] .working-room-pill strong {
+            color: var(--md-on-primary-container, #001849);
+        }
+        [data-theme="reanime"] .working-room-pill {
+            border-radius: 6px;
+        }
+        .wr-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--md-primary, #84cc16);
+            box-shadow: 0 0 8px var(--md-primary, #84cc16);
+            flex-shrink: 0;
+            animation: wrPulse 1.8s ease-in-out infinite;
+        }
+        @keyframes wrPulse {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.55; transform: scale(0.85); }
+        }
+
+        .preview-working-room-bar {
+            position: sticky;
+            top: 0;
+            z-index: 45;
+            align-self: stretch;
+            display: flex;
+            justify-content: flex-end;
+            pointer-events: none;
+            margin-bottom: -10px;
+            padding-bottom: 10px;
+        }
+        .pwr-chip {
+            pointer-events: auto;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 6px 13px;
+            border-radius: 999px;
+            border: 1.5px solid var(--md-primary, #84cc16);
+            background: rgba(10, 14, 18, 0.88);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            color: #e4e4e7;
+            font-family: var(--ui-font);
+            font-size: 0.8rem;
+            font-weight: 700;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+            cursor: pointer;
+            transition: transform 0.14s ease, box-shadow 0.18s ease;
+        }
+        .pwr-chip strong {
+            color: var(--md-primary, #a3e635);
+            font-weight: 800;
+        }
+        [data-theme="light"] .pwr-chip,
+        [data-theme="emerald"] .pwr-chip,
+        [data-theme="teal"] .pwr-chip,
+        [data-theme="indigo"] .pwr-chip,
+        [data-theme="rose"] .pwr-chip,
+        [data-theme="amber"] .pwr-chip {
+            background: rgba(255, 255, 255, 0.94);
+            color: #0f172a;
+            box-shadow: 0 6px 20px rgba(15, 23, 42, 0.16);
+        }
+        [data-theme="light"] .pwr-chip strong,
+        [data-theme="emerald"] .pwr-chip strong,
+        [data-theme="teal"] .pwr-chip strong,
+        [data-theme="indigo"] .pwr-chip strong,
+        [data-theme="rose"] .pwr-chip strong,
+        [data-theme="amber"] .pwr-chip strong {
+            color: var(--md-primary, #1a56db);
+        }
+        .pwr-chip:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 10px 28px rgba(0, 0, 0, 0.42);
+        }
+        [data-theme="reanime"] .pwr-chip {
+            border-radius: 6px;
+        }
+
+        /* Subtle highlight pulse for the exact matching control in the sidebar (Preview → Site) */
         .preview-sync-highlight {
             position: relative !important;
             border-radius: 10px !important;
@@ -13509,8 +13654,54 @@
                 outline-offset: 5px;
             }
         }
-        /* Subtle screen-only hover cue for clickable PDF preview sections */
+
+        /* Highlight pulse for the exact matching element in PDF preview (Site → Preview) */
         @media screen {
+            .site-sync-highlight {
+                outline: 3px solid #2563eb !important;
+                outline-offset: 3px !important;
+                box-shadow: 0 0 0 6px rgba(37, 99, 235, 0.22), 0 0 18px rgba(37, 99, 235, 0.4) !important;
+                border-radius: 4px !important;
+                animation: siteSyncPulse 0.72s ease-in-out 3 !important;
+                position: relative !important;
+                z-index: 25 !important;
+            }
+            [data-theme="reanime"] .site-sync-highlight {
+                outline-color: #65a30d !important;
+                box-shadow: 0 0 0 6px rgba(132, 204, 22, 0.34), 0 0 22px rgba(101, 163, 13, 0.45) !important;
+            }
+            [data-theme="anikoto"] .site-sync-highlight {
+                outline-color: #0284c7 !important;
+                box-shadow: 0 0 0 6px rgba(38, 163, 214, 0.32), 0 0 22px rgba(2, 132, 199, 0.42) !important;
+            }
+            @keyframes siteSyncPulse {
+                0%, 100% { outline-offset: 2px; }
+                50% { outline-offset: 6px; }
+            }
+            .site-sync-float-label {
+                position: fixed;
+                z-index: 1120;
+                pointer-events: none;
+                padding: 3px 10px;
+                border-radius: 999px;
+                background: #0f172a;
+                color: #ffffff;
+                border: 1.5px solid var(--md-primary, #84cc16);
+                font-family: var(--ui-font);
+                font-size: 0.74rem;
+                font-weight: 800;
+                box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+                white-space: nowrap;
+                opacity: 0;
+                transform: translateY(4px);
+                transition: opacity 0.16s ease, transform 0.16s ease;
+            }
+            .site-sync-float-label.show {
+                opacity: 1;
+                transform: translateY(0);
+            }
+
+            /* Subtle screen-only hover cue for clickable PDF preview sections */
             #sheetsStack .paper-sheet .header-logo-box img,
             #sheetsStack .paper-sheet .header-center-col > img,
             #sheetsStack .paper-sheet .sig-img-preview,
@@ -13536,7 +13727,8 @@
                 outline-offset: 2px;
             }
         }
-        /* Floating small indicator badge on highlighted control */
+
+        /* Floating small indicator badge on highlighted sidebar control */
         .preview-sync-tag {
             display: inline-flex;
             align-items: center;
@@ -13555,10 +13747,27 @@
             from { opacity: 0; transform: translateY(-2px); }
             to { opacity: 1; transform: translateY(0); }
         }
+
+        @media (max-width: 960px) {
+            .working-room-pill {
+                min-height: 34px;
+                padding: 0 10px;
+                font-size: 0.74rem;
+            }
+            .pwr-chip {
+                font-size: 0.74rem;
+                padding: 5px 10px;
+            }
+        }
+
         @media print {
+            .working-room-pill,
+            .preview-working-room-bar,
+            .site-sync-float-label,
             .preview-sync-highlight,
             .preview-sync-card,
-            .preview-sync-tag {
+            .preview-sync-tag,
+            .site-sync-highlight {
                 display: none !important;
                 box-shadow: none !important;
                 outline: none !important;
@@ -13567,30 +13776,71 @@
         }
     </style>
 
+    <div id="siteSyncFloatLabel" class="site-sync-float-label" aria-hidden="true"></div>
+
     <script id="previewToSiteSync">
         (function () {
-            let clearTimer = null;
-            let currentEl = null;
-            let currentCard = null;
-            let currentTag = null;
+            let clearSiteTimer = null;
+            let clearPreviewTimer = null;
+            let currentSiteEl = null;
+            let currentSiteCard = null;
+            let currentSiteTag = null;
+            let currentPreviewEls = [];
+            let suppressSiteToPreviewUntil = 0;
 
-            function clearPrevHighlight() {
-                if (clearTimer) {
-                    clearTimeout(clearTimer);
-                    clearTimer = null;
+            function getActiveRoomDisplay() {
+                if (typeof state === 'undefined' || !Array.isArray(state.rooms) || !state.rooms.length) {
+                    return '—';
                 }
-                if (currentEl) {
-                    currentEl.classList.remove('preview-sync-highlight');
-                    currentEl = null;
+                const idx = Math.max(0, Math.min(state.rooms.length - 1, Number(state.activeRoom) || 0));
+                const room = state.rooms[idx];
+                if (!room) return '—';
+                const rawTitle = String(room.title || '').trim();
+                if (rawTitle) return rawTitle;
+                return typeof formatNum === 'function'
+                    ? `কক্ষ ${formatNum(idx + 1, true)}`
+                    : `কক্ষ ${idx + 1}`;
+            }
+
+            function updateWorkingRoomBadge() {
+                const label = getActiveRoomDisplay();
+                const topEl = document.getElementById('workingRoomNumTop');
+                const prevEl = document.getElementById('workingRoomNumPreview');
+                if (topEl) topEl.textContent = label;
+                if (prevEl) prevEl.textContent = label;
+            }
+            window.updateWorkingRoomBadge = updateWorkingRoomBadge;
+
+            function clearSiteHighlight() {
+                if (clearSiteTimer) {
+                    clearTimeout(clearSiteTimer);
+                    clearSiteTimer = null;
                 }
-                if (currentCard) {
-                    currentCard.classList.remove('preview-sync-card');
-                    currentCard = null;
+                if (currentSiteEl) {
+                    currentSiteEl.classList.remove('preview-sync-highlight');
+                    currentSiteEl = null;
                 }
-                if (currentTag && currentTag.parentNode) {
-                    currentTag.parentNode.removeChild(currentTag);
-                    currentTag = null;
+                if (currentSiteCard) {
+                    currentSiteCard.classList.remove('preview-sync-card');
+                    currentSiteCard = null;
                 }
+                if (currentSiteTag && currentSiteTag.parentNode) {
+                    currentSiteTag.parentNode.removeChild(currentSiteTag);
+                    currentSiteTag = null;
+                }
+            }
+
+            function clearPreviewHighlight() {
+                if (clearPreviewTimer) {
+                    clearTimeout(clearPreviewTimer);
+                    clearPreviewTimer = null;
+                }
+                currentPreviewEls.forEach(el => {
+                    if (el && el.classList) el.classList.remove('site-sync-highlight');
+                });
+                currentPreviewEls = [];
+                const floatLbl = document.getElementById('siteSyncFloatLabel');
+                if (floatLbl) floatLbl.classList.remove('show');
             }
 
             function findOwnerColForCell(roomIdx, bIdx, rIdx, cIdx) {
@@ -13608,7 +13858,10 @@
                 }
             }
 
-            function resolveTarget(rawTarget) {
+            /* -----------------------------------------------------------------
+               A. PREVIEW → WEBSITE EDITOR
+               ----------------------------------------------------------------- */
+            function resolveSiteTarget(rawTarget) {
                 if (!rawTarget || !rawTarget.closest) return null;
                 const sheet = rawTarget.closest('.paper-sheet');
                 if (!sheet) return null;
@@ -13647,12 +13900,17 @@
                     }
                 }
 
-                // 3. Logo & Watermark
+                // 3. Exam meta strip
+                if (rawTarget.closest('.exam-meta-strip')) {
+                    return { tab: 'tab-mode', selector: '#examDateInp', label: 'তারিখ ও সময়' };
+                }
+
+                // 4. Logo & Watermark
                 if (rawTarget.closest('.header-logo-box img, .header-center-col > img, .watermark-img')) {
                     return { tab: 'tab-mode', selector: '#logoFileInp', fallback: '#showLogoChk', label: 'বিদ্যালয়ের লোগো' };
                 }
 
-                // 4. Signature image / line
+                // 5. Signature image / line
                 if (rawTarget.closest('.sig-img-preview')) {
                     return { tab: 'tab-mode', selector: '#sigImgFileInp', label: 'স্বাক্ষরের ছবি' };
                 }
@@ -13660,7 +13918,7 @@
                     return { tab: 'tab-mode', selector: '#showSigLineChk', label: 'স্বাক্ষরের উপরের দাগ' };
                 }
 
-                // 5. Room title
+                // 6. Room title
                 const roomTitleEl = rawTarget.closest('[data-roomtitle="1"]');
                 if (roomTitleEl) {
                     const rIdx = parseInt(roomTitleEl.dataset.ridx, 10);
@@ -13672,7 +13930,7 @@
                     };
                 }
 
-                // 6. Room location
+                // 7. Room location
                 const roomLocEl = rawTarget.closest('[data-roomloc="1"]');
                 if (roomLocEl) {
                     const rIdx = parseInt(roomLocEl.dataset.ridx, 10);
@@ -13693,7 +13951,7 @@
                     };
                 }
 
-                // 7. Table header (column head)
+                // 8. Table header (column head)
                 const headEl = rawTarget.closest('[data-head="1"]');
                 if (headEl) {
                     const rIdx = parseInt(headEl.dataset.ridx, 10);
@@ -13708,7 +13966,7 @@
                     };
                 }
 
-                // 8. Seat cell (roll number)
+                // 9. Seat cell (roll number)
                 const cellEl = rawTarget.closest('[data-cell="1"]');
                 if (cellEl) {
                     const rIdx = parseInt(cellEl.dataset.ridx, 10);
@@ -13728,7 +13986,20 @@
                     };
                 }
 
-                // 9. Room-wise subtitle / summary / total / page number
+                // 10. Dynamic header labels (boardBarText, table headers, subtitles)
+                const hLabelEl = rawTarget.closest('[data-hlabel]');
+                if (hLabelEl) {
+                    const hk = hLabelEl.dataset.hlabel;
+                    if (hk === 'boardBarText') return { tab: 'tab-mode', selector: '#showBoardBarChk', label: 'ব্ল্যাকবোর্ড ব্যানার' };
+                    if (hk === 'stHeadSub') return { tab: 'tab-mode', selector: '#stColsSel', label: 'স্টিকার শিরোনাম' };
+                    if (hk === 'attSub' || hk.startsWith('att')) return { tab: 'tab-mode', selector: '#attShowSchoolChk', label: 'হাজিরা শিট সেটিংস' };
+                    if (hk === 'ntSub') return { tab: 'tab-mode', selector: '#ntColsSel', label: 'নোটিশ বোর্ড সেটিংস' };
+                    if (hk === 'blSub') return { tab: 'tab-mode', selector: '#pdfPartsManagerCard', label: 'বান্ডিল লেবেল' };
+                    if (hk.startsWith('rw')) return { tab: 'tab-mode', selector: '#rwPerPageSel', label: 'কক্ষ ভিত্তিক তালিকা সেটিংস' };
+                    if (hk.startsWith('sum')) return { tab: 'tab-mode', selector: '#summaryStyleSel', label: 'মোট হিসাবের ডিজাইন' };
+                }
+
+                // 11. Room-wise subtitle / summary / total / page number
                 if (rawTarget.closest('[data-rwk="subtitle"]')) {
                     return { tab: 'tab-mode', selector: '#rwSubtitleInp', label: 'তালিকার শিরোনাম' };
                 }
@@ -13742,7 +14013,7 @@
                     return { tab: 'tab-mode', selector: '#rwShowPageNumChk', label: 'পৃষ্ঠা নম্বর' };
                 }
 
-                // 10. Summary titles & summary section
+                // 12. Summary titles & summary section
                 const designEl = rawTarget.closest('[data-designk]');
                 if (designEl) {
                     const dk = designEl.dataset.designk;
@@ -13767,7 +14038,7 @@
                     return { tab: 'tab-mode', selector: '#summaryStyleSel', label: 'মোট হিসাবের অংশ' };
                 }
 
-                // 11. Notes & Notice banner
+                // 13. Notes & Notice banner
                 if (rawTarget.closest('.notice-banner')) {
                     return { tab: 'tab-mode', selector: '#ntNoteInp', label: 'নোটিশ বার্তা' };
                 }
@@ -13775,7 +14046,7 @@
                     return { tab: 'tab-mode', selector: '#bulletNotesInp', label: 'বুলেট নোট' };
                 }
 
-                // 12. Board banner, bench numbers, QR code
+                // 14. Board banner, bench numbers, QR code
                 if (rawTarget.closest('.room-board-bar')) {
                     return { tab: 'tab-mode', selector: '#showBoardBarChk', label: 'ব্ল্যাকবোর্ড ব্যানার' };
                 }
@@ -13787,7 +14058,7 @@
                     return { tab: 'tab-mode', selector: qrSel, label: 'QR কোড' };
                 }
 
-                // 13. Door sign extras
+                // 15. Door sign extras
                 if (rawTarget.closest('.door-poster-arrow')) {
                     return { tab: 'tab-mode', selector: '#dsRoomArrowSel', label: 'দিকনির্দেশনা (Arrow)' };
                 }
@@ -13795,7 +14066,7 @@
                     return { tab: 'tab-mode', selector: '#dsShowInvigChk', label: 'পরিদর্শকের নাম' };
                 }
 
-                // 14. Mode-specific containers
+                // 16. Mode-specific containers
                 if (rawTarget.closest('.sticker-card, .sticker-grid')) {
                     return { tab: 'tab-mode', selector: '#stColsSel', label: 'স্টিকার সেটিংস' };
                 }
@@ -13814,8 +14085,11 @@
                 if (rawTarget.closest('.seat-table')) {
                     return { tab: 'tab-mode', selector: '#tableBorderSel', label: 'টেবিল বর্ডার ও স্টাইল' };
                 }
+                if (rawTarget.closest('.sig-row')) {
+                    return { tab: 'tab-mode', selector: '#sigNameInp', label: 'স্বাক্ষর অংশ' };
+                }
 
-                // 15. Page frame / sheet background fallback
+                // 17. Page frame / sheet background fallback
                 if (rawTarget === sheet || rawTarget.classList.contains('sheet-inner')) {
                     return { tab: 'tab-mode', selector: '#pageFrameSel', label: 'পেজ ফ্রেম' };
                 }
@@ -13823,29 +14097,30 @@
                 return null;
             }
 
-            function revealAndHighlight(spec) {
+            function revealSiteTarget(spec) {
                 if (!spec) return;
 
-                // Clear active sidebar search so hidden cards become visible
+                suppressSiteToPreviewUntil = Date.now() + 450;
+
                 const searchInp = document.getElementById('settingsSearch');
                 if (searchInp && searchInp.value.trim()) {
                     searchInp.value = '';
                     if (typeof filterSettings === 'function') filterSettings('');
                 }
 
-                // If target belongs to a specific room, switch activeRoom in sidebar (without wiping focused preview DOM)
-                if (typeof spec.roomIdx === 'number' && spec.roomIdx >= 0 && spec.roomIdx < state.rooms.length && state.activeRoom !== spec.roomIdx) {
-                    state.activeRoom = spec.roomIdx;
-                    if (typeof renderSidebar === 'function') renderSidebar();
+                if (typeof spec.roomIdx === 'number' && spec.roomIdx >= 0 && spec.roomIdx < state.rooms.length) {
+                    if (state.activeRoom !== spec.roomIdx) {
+                        state.activeRoom = spec.roomIdx;
+                        if (typeof renderSidebar === 'function') renderSidebar();
+                    }
+                    updateWorkingRoomBadge();
                 }
 
-                // Switch to the target sidebar tab
                 const tabBtn = document.querySelector(`.nav-tab[data-tab="${spec.tab}"]`);
                 if (tabBtn && !tabBtn.classList.contains('active')) {
                     tabBtn.click();
                 }
 
-                // On mobile / single-pane view, switch from Preview to Editor so the user sees the highlight
                 const root = document.getElementById('workspaceRoot');
                 if (root && root.classList.contains('view-preview')) {
                     root.classList.remove('view-preview');
@@ -13855,7 +14130,6 @@
                     });
                 }
 
-                // Find the target element inside the sidebar
                 requestAnimationFrame(() => {
                     let target = document.querySelector(`.sidebar ${spec.selector}`);
                     if (!target && spec.fallback) {
@@ -13863,13 +14137,11 @@
                     }
                     if (!target) return;
 
-                    // Expand parent card if collapsed
                     const card = target.closest('.m-card');
                     if (card && card.classList.contains('collapsed')) {
                         card.classList.remove('collapsed');
                     }
 
-                    // Choose the cleanest visual wrapper to highlight
                     let highlightBox = target;
                     if (spec.wrapColCard && target.closest('.col-card')) {
                         highlightBox = target.closest('.col-card');
@@ -13877,26 +14149,24 @@
                         highlightBox = target.closest('.m-field, .switch-line, .upload-row') || target;
                     }
 
-                    clearPrevHighlight();
+                    clearSiteHighlight();
 
-                    // Make sure it is scrolled smoothly into the center of the sidebar
                     highlightBox.scrollIntoView({ behavior: 'smooth', block: 'center', inline: 'nearest' });
 
-                    // Force reflow so pulse animation restarts cleanly on repeated clicks
                     void highlightBox.offsetWidth;
                     highlightBox.classList.add('preview-sync-highlight');
-                    currentEl = highlightBox;
+                    currentSiteEl = highlightBox;
 
                     if (card) {
                         card.classList.add('preview-sync-card');
-                        currentCard = card;
+                        currentSiteCard = card;
                         const headTitle = card.querySelector('.head-title-ico');
                         if (headTitle) {
                             const tag = document.createElement('span');
                             tag.className = 'preview-sync-tag';
                             tag.textContent = 'প্রিভিউ থেকে';
                             headTitle.appendChild(tag);
-                            currentTag = tag;
+                            currentSiteTag = tag;
                         }
                     }
 
@@ -13904,28 +14174,1399 @@
                         toast(`এডিটরে খোলা হয়েছে: ${spec.label}`);
                     }
 
-                    clearTimer = setTimeout(clearPrevHighlight, 2800);
+                    clearSiteTimer = setTimeout(clearSiteHighlight, 2800);
                 });
             }
 
-            function bindPreviewToSiteSync() {
+            /* -----------------------------------------------------------------
+               B. WEBSITE EDITOR → PDF PREVIEW
+               ----------------------------------------------------------------- */
+            function getActiveRoomSheetElement() {
                 const stack = document.getElementById('sheetsStack');
-                if (!stack || stack.dataset.syncBound === '1') return;
-                stack.dataset.syncBound = '1';
+                if (!stack) return null;
+                const rIdx = Number(state.activeRoom) || 0;
+                // Prefer exact roomtitle match
+                const roomMarker = stack.querySelector(`[data-roomtitle="1"][data-ridx="${rIdx}"]`);
+                if (roomMarker) return roomMarker.closest('.paper-sheet') || stack;
+                // Fallback to room-indexed cell or sheet index
+                const cellMarker = stack.querySelector(`[data-ridx="${rIdx}"]`);
+                if (cellMarker) return cellMarker.closest('.paper-sheet') || stack;
+                const sheets = stack.querySelectorAll('.paper-sheet');
+                return sheets[0] || stack;
+            }
 
-                stack.addEventListener('click', (e) => {
-                    const spec = resolveTarget(e.target);
-                    if (spec) revealAndHighlight(spec);
+            function resolvePreviewTarget(rawTarget) {
+                if (!rawTarget || !rawTarget.closest) return null;
+                if (rawTarget.closest('.nav-tabs, .sidebar-search, .mode-shortcuts, .sidebar-footer')) return null;
+
+                const stack = document.getElementById('sheetsStack');
+                if (!stack) return null;
+                const mode = state.viewMode || 'seat-plan';
+                const rIdx = Number(state.activeRoom) || 0;
+                const activeSheet = getActiveRoomSheetElement();
+
+                const q = (sel, scope) => (scope || activeSheet || stack).querySelector(sel) || stack.querySelector(sel);
+                const qa = (sel, scope) => {
+                    const list = (scope || activeSheet || stack).querySelectorAll(sel);
+                    return list.length ? Array.from(list) : Array.from(stack.querySelectorAll(sel));
+                };
+
+                // 1. Room chips in sidebar
+                const chip = rawTarget.closest('#roomChipsMount .m-chip[data-r]');
+                if (chip) {
+                    const idx = parseInt(chip.dataset.r, 10);
+                    return {
+                        delayForRender: true,
+                        find: () => {
+                            const s = document.getElementById('sheetsStack');
+                            const el = s && (s.querySelector(`[data-roomtitle="1"][data-ridx="${idx}"]`) || s.querySelector(`[data-ridx="${idx}"]`));
+                            if (el) return [el];
+                            const sheets = s ? s.querySelectorAll('.paper-sheet') : [];
+                            return sheets[idx] ? [sheets[idx]] : (sheets[0] ? [sheets[0]] : []);
+                        },
+                        label: 'কক্ষ'
+                    };
+                }
+
+                // 2. All-rooms location list (room-wise)
+                const locRowInp = rawTarget.closest('#allRoomsLocMount [data-locinp], #allRoomsLocMount [data-locsame]');
+                if (locRowInp) {
+                    const idx = locRowInp.dataset.locinp ?? locRowInp.dataset.locsame;
+                    return {
+                        els: () => qa(`[data-roomloc="1"][data-ridx="${idx}"]`, stack),
+                        label: 'কক্ষের অবস্থান'
+                    };
+                }
+
+                // 3. Custom texts in sidebar
+                const ctEl = rawTarget.closest('[data-cttext], [data-ctpos], [data-ctalign], [data-ctstyle]');
+                if (ctEl) {
+                    const idx = ctEl.dataset.cttext ?? ctEl.dataset.ctpos ?? ctEl.dataset.ctalign ?? ctEl.dataset.ctstyle;
+                    return {
+                        els: () => qa(`[data-ctidx="${idx}"]`, activeSheet),
+                        label: 'কাস্টম লেখা'
+                    };
+                }
+
+                // 4. Roll group cards / fields inside #roomEditorMount
+                const colInput = rawTarget.closest('#roomEditorMount [data-b][data-c]');
+                const colCard = rawTarget.closest('#roomEditorMount .col-card');
+                if (colInput || colCard) {
+                    const ref = colInput || colCard.querySelector('[data-b][data-c]');
+                    if (ref) {
+                        const b = parseInt(ref.dataset.b, 10);
+                        const c = parseInt(ref.dataset.c, 10);
+                        const k = ref.dataset.k || '';
+                        if (mode === 'seat-plan') {
+                            if (k === 'head') {
+                                return {
+                                    els: () => qa(`[data-ridx="${rIdx}"][data-b="${b}"][data-c="${c}"][data-head="1"]`, stack),
+                                    label: 'কলাম হেডার'
+                                };
+                            }
+                            return {
+                                els: () => {
+                                    const all = Array.from(stack.querySelectorAll(`[data-ridx="${rIdx}"][data-b="${b}"][data-cell="1"]`));
+                                    const matched = all.filter(td => findOwnerColForCell(rIdx, b, parseInt(td.dataset.r, 10), parseInt(td.dataset.c, 10)) === c);
+                                    return matched.length ? matched : all.slice(0, 1);
+                                },
+                                label: 'রোল নম্বর / গ্রুপ'
+                            };
+                        }
+                        if (mode === 'room-wise') {
+                            return {
+                                els: () => {
+                                    const el = stack.querySelector(`[data-roomtitle="1"][data-ridx="${rIdx}"]`);
+                                    return el ? [el.closest('tr') || el] : [];
+                                },
+                                label: 'কক্ষের রোল তালিকা'
+                            };
+                        }
+                    }
+                }
+
+                // 5. Block rows input
+                const rowsInp = rawTarget.closest('#roomEditorMount [data-rows]');
+                if (rowsInp) {
+                    const b = rowsInp.dataset.rows;
+                    return {
+                        els: () => {
+                            const tblCell = stack.querySelector(`[data-ridx="${rIdx}"][data-b="${b}"]`);
+                            return tblCell ? [tblCell.closest('.seat-table') || tblCell] : [];
+                        },
+                        label: 'বেঞ্চ সংখ্যা'
+                    };
+                }
+
+                // 6. Font size sliders
+                const fsRng = rawTarget.closest('#fontSlidersMount [data-fskey]');
+                if (fsRng) {
+                    const fsMap = {
+                        inst: '.h-inst',
+                        addr: '.h-addr',
+                        exam: '.h-exam, .rw-subtitle',
+                        room: '.h-room, .split-room-box, .door-poster-room',
+                        th: '.seat-table th, .rw-table th, .att-table th',
+                        cell: '.seat-table td, .rw-table td, .att-table td',
+                        summary: '.sum-kpi-card, .sum-grid-table, .sum-colon-card, .sum-strip-wrap',
+                        sig: '.sig-block, .sig-row',
+                        custom: '.custom-text-item'
+                    };
+                    const sel = fsMap[fsRng.dataset.fskey];
+                    if (sel) return { els: () => { const el = q(sel); return el ? [el] : []; }, label: 'ফন্ট সাইজ অংশ' };
+                }
+
+                // 7. Alignment controls
+                const alBtn = rawTarget.closest('#alignControlsMount [data-alkey]');
+                if (alBtn) {
+                    const alMap = {
+                        header: '.sheet-header, .door-poster-top',
+                        body: '.seat-table, .rw-table, .att-table, .sticker-grid, .notice-grid, .door-poster-schools',
+                        summary: '.sum-kpi-card, .sum-grid-table, .sum-colon-card, .sum-strip-wrap, .bullet-notes',
+                        footer: '.sig-row, .door-poster-foot'
+                    };
+                    const sel = alMap[alBtn.dataset.alkey];
+                    if (sel) return { els: () => { const el = q(sel); return el ? [el] : []; }, label: 'অ্যালাইনমেন্ট অংশ' };
+                }
+
+                // 8. Fine alignment controls
+                const advBtn = rawTarget.closest('#advAlignMount [data-adv], #advAlignMount [data-nudge]');
+                if (advBtn) {
+                    const k = advBtn.dataset.adv || advBtn.dataset.nudge;
+                    const advMap = {
+                        inst: '.h-inst', addr: '.h-addr', exam: '.h-exam, .rw-subtitle', room: '.h-room, .split-room-box',
+                        date: '.exam-meta-strip, .h-datetime', cellV: '.seat-table td, .rw-table td, .att-table td',
+                        sigPos: '.sig-row', pageV: '.sheet-inner',
+                        headX: '.sheet-header', headY: '.sheet-header', headGap: '.sheet-header',
+                        logoX: '.header-logo-box img, .header-center-col > img', logoY: '.header-logo-box img, .header-center-col > img',
+                        sigX: '.sig-block', sigY: '.sig-block'
+                    };
+                    const sel = advMap[k];
+                    if (sel) return { els: () => { const el = q(sel); return el ? [el] : []; }, label: 'সূক্ষ্ম অ্যালাইনমেন্ট' };
+                }
+
+                // 9. Exact control ID / closest field mapping
+                const controlEl = rawTarget.closest('input, select, textarea, button, label');
+                const cid = controlEl ? (controlEl.id || (controlEl.htmlFor || '') || (controlEl.querySelector && (controlEl.querySelector('input,select,textarea')?.id || ''))) : '';
+                const idMap = {
+                    instNameInp: ['.h-inst', 'প্রতিষ্ঠান / পরীক্ষার নাম'],
+                    instAddrInp: ['.h-addr', 'কেন্দ্র / ঠিকানা'],
+                    examTitleInp: ['.h-exam', 'উপ-শিরোনাম'],
+                    examDateInp: ['[data-inst="examDate"], .exam-meta-strip, .h-datetime', 'পরীক্ষার তারিখ'],
+                    examTimeInp: ['[data-inst="examTime"], .exam-meta-strip, .h-datetime', 'সময় / শিফট'],
+                    sigNameInp: ['[data-inst="sigName"], .sig-block', 'স্বাক্ষরকারীর নাম'],
+                    sigDetailsInp: ['[data-inst="sigDetails"], .sig-block', 'পদবি ও ঠিকানা'],
+                    centerCodeInp: ['[data-inst="centerCode"], .sig-code', 'কেন্দ্র কোড'],
+                    bulletNotesInp: ['.bullet-notes', 'বুলেট নোট'],
+                    showSigLineChk: ['.sig-line', 'স্বাক্ষরের দাগ'],
+                    sigExtraSpaceChk: ['.sig-block, .sig-row', 'স্বাক্ষরের জায়গা'],
+                    sigSpaceRng: ['.sig-block, .sig-row', 'স্বাক্ষরের জায়গা'],
+                    sigImgFileInp: ['.sig-img-preview, .sig-block', 'স্বাক্ষরের ছবি'],
+                    showSigImgChk: ['.sig-img-preview, .sig-block', 'স্বাক্ষরের ছবি'],
+                    sigImgSizeRng: ['.sig-img-preview, .sig-block', 'স্বাক্ষরের উচ্চতা'],
+                    showInvigSigChk: ['[data-inst="invigSigTitle"], .sig-row', 'পরিদর্শকের স্বাক্ষর'],
+                    invigSigTitleInp: ['[data-inst="invigSigTitle"], .sig-row', 'পরিদর্শকের স্বাক্ষর'],
+                    logoFileInp: ['.header-logo-box img, .header-center-col > img, .watermark-img, .sheet-header', 'লোগো'],
+                    showLogoChk: ['.header-logo-box img, .header-center-col > img, .watermark-img, .sheet-header', 'লোগো'],
+                    logoPosSel: ['.header-logo-box img, .header-center-col > img, .watermark-img, .sheet-header', 'লোগোর অবস্থান'],
+                    logoSizeRng: ['.header-logo-box img, .header-center-col > img, .watermark-img, .sheet-header', 'লোগো সাইজ'],
+                    wmOpacityRng: ['.watermark-img, .sheet-header', 'জলছাপ'],
+                    roomTitleInp: [`[data-roomtitle="1"][data-ridx="${rIdx}"], .h-room`, 'কক্ষ নম্বর'],
+                    roomLocationInp: [`[data-roomloc="1"][data-ridx="${rIdx}"], .door-poster-loc`, 'কক্ষের অবস্থান'],
+                    sameLocPrevChk: [`[data-roomloc="1"][data-ridx="${rIdx}"]`, 'কক্ষের অবস্থান'],
+                    roomMaxStudentsInp: [`[data-roomtitle="1"][data-ridx="${rIdx}"], .sum-kpi-foot`, 'কক্ষের সর্বোচ্চ আসন'],
+                    headerStyleSel: ['.sheet-header, .door-poster-top', 'হেডার স্টাইল'],
+                    tableBorderSel: ['.seat-table', 'টেবিল বর্ডার'],
+                    pageFrameSel: ['.sheet-inner', 'পেজ ফ্রেম'],
+                    summaryStyleSel: ['.sum-kpi-card, .sum-grid-table, .sum-colon-card, .sum-strip-wrap', 'মোট হিসাবের ডিজাইন'],
+                    showSummaryChk: ['.sum-kpi-card, .sum-grid-table, .sum-colon-card, .sum-strip-wrap', 'মোট হিসাব'],
+                    showSumRangeChk: ['.sum-range-pill, .sum-kpi-card, .sum-grid-table, .sum-colon-card, .sum-strip-wrap', 'রোল পরিসর'],
+                    showSumMetaChk: ['.head-meta, .sum-kpi-card, .sum-grid-table, .sum-colon-card, .sum-strip-wrap', 'গ্রুপ ও বেঞ্চ তথ্য'],
+                    summaryTitleInp: ['[data-designk="summaryTitle"], .sum-kpi-card, .sum-colon-card', 'হিসাবের শিরোনাম'],
+                    summaryTotalLabelInp: ['[data-designk="summaryTotalLabel"], .sum-kpi-foot, .total-row', 'সর্বমোট লেবেল'],
+                    showColHeadChk: ['.seat-table th, .seat-table', 'কলাম হেডার'],
+                    zigzagShadeChk: ['.zigzag-fill, .seat-table', 'Zigzag শেড'],
+                    zebraTintChk: ['.zebra-fill, .seat-table', 'জেব্রা শেড'],
+                    bnDigitsChk: ['.seat-table td, .rw-table td', 'বাংলা সংখ্যায় রোল'],
+                    showSheetQrChk: ['.qr-mini-box, .seat-sheet-qr', 'QR কোড'],
+                    showBoardBarChk: ['.room-board-bar', 'ব্ল্যাকবোর্ড ব্যানার'],
+                    showBenchNumsChk: ['.bench-num-td, .bench-num-th', 'বেঞ্চ নম্বর'],
+                    cellHeightRng: ['.seat-table td, .seat-table', 'ঘরের উচ্চতা'],
+                    tableGapRng: ['.tables-flex', 'টেবিলের ফাঁকা জায়গা'],
+                    tablesHAlignSel: ['.tables-flex', 'টেবিল অ্যালাইনমেন্ট'],
+                    tablesVAlignSel: ['.tables-flex-wrap, .tables-flex', 'টেবিল অবস্থান'],
+                    tablesRowOrderSel: ['.tables-flex', 'রোল সাজানো'],
+                    tablesItemAlignSel: ['.tables-flex', 'টেবিলের মিল'],
+                    tablesFlowSel: ['.tables-flex', 'রোল সাজানোর দিক'],
+                    tablesColOrderSel: ['.tables-flex', 'বাম-ডান ক্রম'],
+                    tablesLayoutSel: ['.tables-flex', 'টেবিল বসানো'],
+                    tablesPerLineSel: ['.tables-flex', 'প্রতি লাইনে বেঞ্চ'],
+                    tablesCaptionChk: ['.table-caption, .tables-flex', 'টেবিল নম্বর'],
+                    rwSubtitleInp: ['[data-rwk="subtitle"], .rw-subtitle', 'তালিকার শিরোনাম'],
+                    rwPerPageSel: ['.rw-table', 'প্রতি পেজে কক্ষ'],
+                    rwRollPadSel: ['.rw-table td.rw-cnt', 'সংখ্যা ফরম্যাট'],
+                    rwShadeModeSel: ['.rw-table', 'টেবিলের শেড'],
+                    rwShowLocColChk: ['.rw-loc, .rw-table', 'অবস্থান কলাম'],
+                    rwShowTotalColChk: ['.rw-total, .rw-table', 'মোট সংখ্যা কলাম'],
+                    rwShowRemarkColChk: ['.rw-remark, .rw-table', 'মন্তব্য কলাম'],
+                    rwGroupByLocChk: ['.rw-group-header, .rw-table', 'ভবন অনুযায়ী সাজান'],
+                    rwShowSchoolSumChk: ['.rw-school-sum-box', 'প্রতিষ্ঠানভিত্তিক সারাংশ'],
+                    rwShowPageNumChk: ['.rw-page-num', 'পৃষ্ঠা নম্বর'],
+                    rwShowGrandTotalChk: ['.rw-grand-row', 'সর্বমোট সারি'],
+                    rwShortRoomNoChk: ['.rw-room-no', 'কক্ষ নম্বর'],
+                    stColsSel: ['.sticker-grid, .sticker-card', 'স্টিকার কলাম'],
+                    stShowSchoolChk: ['.sticker-school, .sticker-card', 'স্টিকারে বিদ্যালয়ের নাম'],
+                    stShowSeatPosChk: ['.sticker-seat, .sticker-card', 'স্টিকারে আসন অবস্থান'],
+                    attShowSchoolChk: ['.att-table', 'হাজিরা শিট'],
+                    attShowSignChk: ['.att-table', 'হাজিরা শিট'],
+                    ntColsSel: ['.notice-grid, .notice-card', 'নোটিশ বোর্ড'],
+                    ntNoteInp: ['.notice-banner', 'নির্দেশনা বার্তা'],
+                    ntShowQrChk: ['.qr-mini-box', 'QR কোড'],
+                    dsRoomArrowSel: ['.door-poster-arrow, .door-poster-room-wrap', 'দিকনির্দেশনা (Arrow)'],
+                    dsShowQrChk: ['.qr-mini-box', 'QR কোড'],
+                    dsShowInvigChk: ['.door-invig-line', 'পরিদর্শকের নাম']
+                };
+
+                if (cid && idMap[cid]) {
+                    const [sel, label] = idMap[cid];
+                    return {
+                        els: () => {
+                            const el = q(sel);
+                            return el ? [el] : [];
+                        },
+                        label
+                    };
+                }
+
+                // 10. Pattern buttons inside room editor
+                if (rawTarget.closest('#roomEditorMount .seg-btn[data-pat]')) {
+                    return {
+                        els: () => {
+                            const el = q('.tables-flex, .seat-table');
+                            return el ? [el] : [];
+                        },
+                        label: 'রোল বিন্যাস পদ্ধতি'
+                    };
+                }
+
+                // 11. PDF Part toggle chip
+                const pdfChip = rawTarget.closest('[data-pdfpartkey]');
+                if (pdfChip) {
+                    const partMap = {
+                        showInst: '.h-inst', showAddr: '.h-addr', showExam: '.h-exam', showDateTime: '.exam-meta-strip, .h-datetime',
+                        showRoom: '.h-room, .split-room-box', showNotes: '.bullet-notes, .notice-banner', showSig: '.sig-row',
+                        showCode: '[data-inst="centerCode"], .sig-code', showCustom: '.custom-text-item', showFrame: '.sheet-inner',
+                        showQr: '.qr-mini-box, .seat-sheet-qr', showSubtitle: '.rw-subtitle', showGrand: '.rw-grand-row',
+                        showSchoolSum: '.rw-school-sum-box', showPageNum: '.rw-page-num', showDsRoom: '.door-poster-room-wrap',
+                        showDsArrow: '.door-poster-arrow', showDsLoc: '.door-poster-loc', showDsTotal: '.door-total-pill',
+                        showDsInvig: '.door-invig-line', showStHead: '.sheet-header', showStSchool: '.sticker-school', showStPos: '.sticker-seat'
+                    };
+                    const sel = partMap[pdfChip.dataset.pdfpartkey];
+                    if (sel) return { els: () => { const el = q(sel); return el ? [el] : []; }, label: 'PDF অংশ' };
+                }
+
+                return null;
+            }
+
+            function positionFloatLabel(targetEl, text) {
+                const floatLbl = document.getElementById('siteSyncFloatLabel');
+                if (!floatLbl || !targetEl || !text) return;
+                const rect = targetEl.getBoundingClientRect();
+                if (!rect.width && !rect.height) return;
+                floatLbl.textContent = text;
+                const top = Math.max(8, rect.top - 30);
+                const left = Math.max(8, Math.min(window.innerWidth - 190, rect.left));
+                floatLbl.style.top = `${top}px`;
+                floatLbl.style.left = `${left}px`;
+                floatLbl.classList.add('show');
+            }
+
+            function scrollStageToElement(el) {
+                const stage = document.getElementById('previewStage');
+                if (!stage || !el) return;
+                const stageRect = stage.getBoundingClientRect();
+                const elRect = el.getBoundingClientRect();
+                if (!elRect.width && !elRect.height) return;
+
+                const targetTop = stage.scrollTop + (elRect.top - stageRect.top) - (stage.clientHeight / 2) + (elRect.height / 2);
+                const targetLeft = stage.scrollLeft + (elRect.left - stageRect.left) - (stage.clientWidth / 2) + (elRect.width / 2);
+                stage.scrollTo({
+                    top: Math.max(0, targetTop),
+                    left: Math.max(0, targetLeft),
+                    behavior: 'smooth'
                 });
+            }
+
+            function highlightPreviewElements(els, label, forceShowMobilePreview) {
+                if (!els || !els.length) return;
+
+                const root = document.getElementById('workspaceRoot');
+                const stage = document.getElementById('previewStage');
+                if (forceShowMobilePreview && root && root.classList.contains('view-editor') && stage && stage.offsetParent === null) {
+                    root.classList.remove('view-editor');
+                    root.classList.add('view-preview');
+                    document.querySelectorAll('.bnav-btn').forEach(b => {
+                        b.classList.toggle('active', b.dataset.view === 'view-preview');
+                    });
+                }
+
+                // If preview is currently hidden on mobile and not forced, skip scroll
+                if (!stage || stage.offsetParent === null) return;
+
+                clearPreviewHighlight();
+
+                const firstEl = els[0];
+                scrollStageToElement(firstEl);
+
+                // Limit highlighted cells so large columns stay clean & crisp
+                const capped = els.slice(0, 12);
+                capped.forEach(el => {
+                    void el.offsetWidth;
+                    el.classList.add('site-sync-highlight');
+                });
+                currentPreviewEls = capped;
+
+                setTimeout(() => {
+                    if (currentPreviewEls.includes(firstEl)) {
+                        positionFloatLabel(firstEl, label);
+                    }
+                }, 260);
+
+                clearPreviewTimer = setTimeout(clearPreviewHighlight, 2400);
+            }
+
+            function jumpToWorkingRoomInPreview() {
+                updateWorkingRoomBadge();
+                const sheet = getActiveRoomSheetElement();
+                const rIdx = Number(state.activeRoom) || 0;
+                const roomEl = sheet
+                    ? (sheet.querySelector(`[data-roomtitle="1"][data-ridx="${rIdx}"]`) || sheet.querySelector('.h-room, .door-poster-room, .rw-room-no') || sheet)
+                    : null;
+                if (roomEl) {
+                    highlightPreviewElements([roomEl], `Working: ${getActiveRoomDisplay()}`, true);
+                }
+            }
+
+            function bindBidirectionalSync() {
+                const stack = document.getElementById('sheetsStack');
+                const sidebar = document.querySelector('aside.sidebar');
+
+                if (stack && stack.dataset.syncBound !== '1') {
+                    stack.dataset.syncBound = '1';
+                    stack.addEventListener('click', (e) => {
+                        const spec = resolveSiteTarget(e.target);
+                        if (spec) revealSiteTarget(spec);
+                    });
+                }
+
+                if (sidebar && sidebar.dataset.pSyncBound !== '1') {
+                    sidebar.dataset.pSyncBound = '1';
+
+                    sidebar.addEventListener('click', (e) => {
+                        if (Date.now() < suppressSiteToPreviewUntil) return;
+                        const spec = resolvePreviewTarget(e.target);
+                        if (!spec) return;
+
+                        if (spec.delayForRender && typeof spec.find === 'function') {
+                            setTimeout(() => {
+                                updateWorkingRoomBadge();
+                                highlightPreviewElements(spec.find(), spec.label, false);
+                            }, 60);
+                        } else if (typeof spec.els === 'function') {
+                            const els = spec.els();
+                            if (els && els.length) {
+                                highlightPreviewElements(els, spec.label, false);
+                            }
+                        }
+                    });
+
+                    // Live update working room badge while typing in roomTitleInp
+                    sidebar.addEventListener('input', (e) => {
+                        if (e.target && e.target.id === 'roomTitleInp') {
+                            updateWorkingRoomBadge();
+                        }
+                    });
+                }
+
+                // Hide floating label while scrolling or resizing preview stage
+                const stage = document.getElementById('previewStage');
+                if (stage && stage.dataset.syncScrollBound !== '1') {
+                    stage.dataset.syncScrollBound = '1';
+                    stage.addEventListener('scroll', () => {
+                        const floatLbl = document.getElementById('siteSyncFloatLabel');
+                        if (floatLbl && currentPreviewEls.length) {
+                            positionFloatLabel(currentPreviewEls[0], floatLbl.textContent);
+                        }
+                    }, { passive: true });
+                }
+
+                // Working Room pills click → focus room in preview
+                document.getElementById('workingRoomPill')?.addEventListener('click', jumpToWorkingRoomInPreview);
+                document.getElementById('previewWorkingRoomBtn')?.addEventListener('click', jumpToWorkingRoomInPreview);
+
+                // Hook renderSidebar & renderSheets safely so working কক্ষ badge always stays live
+                if (typeof window.renderSidebar === 'function' && !window.renderSidebar._wrWrapped) {
+                    const origRS = window.renderSidebar;
+                    window.renderSidebar = function () {
+                        const out = origRS.apply(this, arguments);
+                        updateWorkingRoomBadge();
+                        return out;
+                    };
+                    window.renderSidebar._wrWrapped = true;
+                }
+                if (typeof window.renderSheets === 'function' && !window.renderSheets._wrWrapped) {
+                    const origSh = window.renderSheets;
+                    window.renderSheets = function () {
+                        const out = origSh.apply(this, arguments);
+                        updateWorkingRoomBadge();
+                        return out;
+                    };
+                    window.renderSheets._wrWrapped = true;
+                }
+
+                updateWorkingRoomBadge();
             }
 
             if (document.readyState === 'loading') {
-                document.addEventListener('DOMContentLoaded', bindPreviewToSiteSync);
+                document.addEventListener('DOMContentLoaded', bindBidirectionalSync);
             } else {
-                bindPreviewToSiteSync();
+                bindBidirectionalSync();
             }
         })();
     </script>
 
+
+    <style id="paletteEditorStaticStyle">
+        #colorPaletteCard .pe-active-count {
+            font-size: 0.7rem;
+            font-weight: 700;
+            padding: 2px 8px;
+            border-radius: 999px;
+            background: var(--primary-container, rgba(59,130,246,0.14));
+            color: var(--on-primary-container, var(--primary, #1d4ed8));
+            white-space: nowrap;
+        }
+        #colorPaletteCard .pe-subdesc {
+            margin: 0 0 8px 0;
+            font-size: 0.74rem;
+            line-height: 1.45;
+            opacity: 0.82;
+        }
+        #colorPaletteCard .pe-scope-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4px;
+            padding: 3px;
+            border-radius: 10px;
+            background: var(--surface-variant, rgba(148,163,184,0.16));
+            margin-bottom: 6px;
+        }
+        #colorPaletteCard .pe-scope-btn {
+            border: 0;
+            background: transparent;
+            color: inherit;
+            font-family: inherit;
+            font-size: 0.73rem;
+            font-weight: 600;
+            padding: 5px 6px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
+        }
+        #colorPaletteCard .pe-scope-btn.active {
+            background: var(--primary, #2563eb);
+            color: var(--on-primary, #ffffff);
+            box-shadow: 0 1px 3px rgba(0,0,0,0.18);
+        }
+        #colorPaletteCard .pe-tpl-indicator {
+            font-size: 0.71rem;
+            padding: 4px 8px;
+            border-radius: 7px;
+            background: rgba(148,163,184,0.12);
+            margin-bottom: 8px;
+            opacity: 0.9;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        #colorPaletteCard .pe-mini-label {
+            font-size: 0.72rem;
+            font-weight: 700;
+            margin-bottom: 5px;
+            opacity: 0.88;
+        }
+        #colorPaletteCard .pe-presets-wrap {
+            margin-bottom: 8px;
+        }
+        #colorPaletteCard .pe-presets-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 5px;
+        }
+        #colorPaletteCard .pe-preset-chip {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            padding: 5px 7px;
+            border-radius: 8px;
+            border: 1px solid var(--outline-variant, rgba(148,163,184,0.35));
+            background: var(--surface, rgba(255,255,255,0.04));
+            color: inherit;
+            font-family: inherit;
+            font-size: 0.71rem;
+            font-weight: 600;
+            cursor: pointer;
+            text-align: left;
+            transition: transform 0.12s ease, border-color 0.15s ease;
+        }
+        #colorPaletteCard .pe-preset-chip:hover {
+            border-color: var(--primary, #3b82f6);
+            transform: translateY(-1px);
+        }
+        #colorPaletteCard .pe-dots {
+            display: inline-flex;
+            flex-shrink: 0;
+            border-radius: 999px;
+            overflow: hidden;
+            border: 1px solid rgba(0,0,0,0.16);
+        }
+        #colorPaletteCard .pe-dots i {
+            display: block;
+            width: 8px;
+            height: 12px;
+        }
+        #colorPaletteCard .pe-groups-mount {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            margin-bottom: 8px;
+        }
+        #colorPaletteCard .pe-group {
+            border: 1px solid var(--outline-variant, rgba(148,163,184,0.28));
+            border-radius: 10px;
+            overflow: hidden;
+            background: var(--surface, rgba(255,255,255,0.02));
+        }
+        #colorPaletteCard .pe-group summary {
+            list-style: none;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 6px;
+            padding: 7px 9px;
+            cursor: pointer;
+            font-size: 0.76rem;
+            font-weight: 700;
+            user-select: none;
+            background: rgba(148,163,184,0.08);
+        }
+        #colorPaletteCard .pe-group summary::-webkit-details-marker { display: none; }
+        #colorPaletteCard .pe-group-left {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            min-width: 0;
+        }
+        #colorPaletteCard .pe-group-left .material-symbols-outlined {
+            font-size: 16px;
+            opacity: 0.85;
+        }
+        #colorPaletteCard .pe-group-right {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            flex-shrink: 0;
+        }
+        #colorPaletteCard .pe-g-badge {
+            font-size: 0.65rem;
+            padding: 1px 6px;
+            border-radius: 999px;
+            background: var(--primary, #2563eb);
+            color: var(--on-primary, #fff);
+            font-weight: 700;
+        }
+        #colorPaletteCard .pe-g-reset {
+            border: 0;
+            background: transparent;
+            color: inherit;
+            opacity: 0.65;
+            cursor: pointer;
+            font-size: 0.72rem;
+            padding: 2px 4px;
+            border-radius: 5px;
+        }
+        #colorPaletteCard .pe-g-reset:hover { opacity: 1; background: rgba(148,163,184,0.2); }
+        #colorPaletteCard .pe-g-body {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            padding: 6px 8px 8px;
+        }
+        #colorPaletteCard .pe-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 6px;
+            padding: 4px 5px;
+            border-radius: 7px;
+            transition: background 0.12s ease;
+        }
+        #colorPaletteCard .pe-row:hover {
+            background: rgba(148,163,184,0.1);
+        }
+        #colorPaletteCard .pe-row.is-custom {
+            background: rgba(59,130,246,0.08);
+        }
+        #colorPaletteCard .pe-row-label {
+            font-size: 0.72rem;
+            line-height: 1.25;
+            min-width: 0;
+            flex: 1;
+            cursor: pointer;
+        }
+        #colorPaletteCard .pe-row-controls {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            flex-shrink: 0;
+        }
+        #colorPaletteCard .pe-color-inp {
+            width: 26px;
+            height: 22px;
+            padding: 0;
+            border: 1px solid rgba(148,163,184,0.45);
+            border-radius: 5px;
+            background: transparent;
+            cursor: pointer;
+        }
+        #colorPaletteCard .pe-hex-inp {
+            width: 62px;
+            height: 22px;
+            font-size: 0.67rem;
+            font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+            padding: 0 4px;
+            border-radius: 5px;
+            border: 1px solid rgba(148,163,184,0.35);
+            background: transparent;
+            color: inherit;
+            text-transform: uppercase;
+        }
+        #colorPaletteCard .pe-reset-btn {
+            border: 0;
+            background: transparent;
+            color: inherit;
+            opacity: 0.55;
+            cursor: pointer;
+            font-size: 0.8rem;
+            line-height: 1;
+            padding: 2px 3px;
+            border-radius: 4px;
+        }
+        #colorPaletteCard .pe-reset-btn:hover { opacity: 1; background: rgba(239,68,68,0.15); color: #ef4444; }
+        #colorPaletteCard .pe-reset-btn:disabled { opacity: 0.18; cursor: default; background: transparent; color: inherit; }
+        #colorPaletteCard .pe-actions-row {
+            display: flex;
+            gap: 6px;
+            align-items: center;
+        }
+        @media print {
+            #colorPaletteCard { display: none !important; }
+        }
+    </style>
+    <style id="paletteEditorDynamicStyle"></style>
+
+    <script id="paletteEditorScript">
+        (function () {
+            'use strict';
+
+            const PALETTE_GROUPS = [
+                {
+                    id: 'page',
+                    title: 'পেজ ও ফ্রেম',
+                    icon: 'description',
+                    open: true,
+                    items: [
+                        { key: 'pageBg', label: 'পেজ ব্যাকগ্রাউন্ড', def: '#ffffff', previewSel: '.paper-sheet' },
+                        { key: 'pageFrameColor', label: 'পেজ ফ্রেম ও কর্নার', def: '#0f172a', previewSel: '.paper-sheet' },
+                        { key: 'bodyText', label: 'সাধারণ টেক্সট', def: '#0f172a', previewSel: '.sheet-main-body, .paper-sheet' },
+                        { key: 'mutedText', label: 'হালকা / সেকেন্ডারি টেক্সট', def: '#475569', previewSel: '.head-meta, .h-datetime, .rw-subtitle' },
+                    ]
+                },
+                {
+                    id: 'header',
+                    title: 'হেডার ও শিরোনাম',
+                    icon: 'title',
+                    open: false,
+                    items: [
+                        { key: 'headerBg', label: 'হেডার ব্যাকগ্রাউন্ড', def: '#f1f5f9', previewSel: '.sheet-header, .header-flex-row, .door-poster-top, .bundle-head' },
+                        { key: 'headerBorder', label: 'হেডার বর্ডার ও লাইন', def: '#0f172a', previewSel: '.sheet-header, .header-flex-row, .exam-meta-strip' },
+                        { key: 'instText', label: 'প্রতিষ্ঠানের নাম', def: '#0f172a', previewSel: '.h-inst' },
+                        { key: 'addrText', label: 'ঠিকানা / উপ-শিরোনাম', def: '#334155', previewSel: '.h-addr' },
+                        { key: 'examText', label: 'পরীক্ষার নাম', def: '#0f172a', previewSel: '.h-exam' },
+                        { key: 'metaText', label: 'তারিখ / সময় / মেটা', def: '#334155', previewSel: '.h-datetime, .exam-meta-strip, .head-meta' },
+                        { key: 'roomTitleBg', label: 'কক্ষ শিরোনাম ব্যাকগ্রাউন্ড', def: '#e2e8f0', previewSel: '.h-room, .split-room-box, .door-poster-room-wrap' },
+                        { key: 'roomTitleText', label: 'কক্ষ শিরোনাম লেখা', def: '#0f172a', previewSel: '.h-room, .split-room-box, .door-poster-room' },
+                        { key: 'boardBannerBg', label: 'বোর্ড / নোটিশ ব্যানার ব্যাকগ্রাউন্ড', def: '#eff6ff', previewSel: '.room-board-bar, .notice-banner' },
+                        { key: 'boardBannerText', label: 'বোর্ড / নোটিশ ব্যানার লেখা', def: '#1e3a8a', previewSel: '.room-board-bar, .notice-banner' },
+                    ]
+                },
+                {
+                    id: 'table',
+                    title: 'টেবিল হেডার ও সেল',
+                    icon: 'table_chart',
+                    open: false,
+                    items: [
+                        { key: 'tableHeaderBg', label: 'টেবিল হেডার ব্যাকগ্রাউন্ড', def: '#1e3a8a', previewSel: '.seat-table thead th, .rw-table thead th, .att-table thead th, .sum-grid-table thead th' },
+                        { key: 'tableHeaderText', label: 'টেবিল হেডার লেখা', def: '#ffffff', previewSel: '.seat-table thead th, .rw-table thead th, .att-table thead th' },
+                        { key: 'tableBorder', label: 'টেবিল বর্ডার ও গ্রিড', def: '#334155', previewSel: '.seat-table, .rw-table, .att-table, .sum-grid-table' },
+                        { key: 'tableCellBg', label: 'সাধারণ সেল ব্যাকগ্রাউন্ড', def: '#ffffff', previewSel: '.seat-table tbody td, .rw-table tbody td, .att-table tbody td' },
+                        { key: 'tableAltRowBg', label: 'বিকল্প সারি / Zigzag শেড', def: '#f1f5f9', previewSel: '.rw-shade, .seat-table tbody td.shade, .seat-table tbody tr:nth-child(even) td' },
+                        { key: 'tableCellText', label: 'টেবিল সেলের লেখা', def: '#0f172a', previewSel: '.seat-table tbody td, .rw-table tbody td, .att-table tbody td' },
+                        { key: 'benchNumBg', label: 'বেঞ্চ নাম্বার ব্যাকগ্রাউন্ড', def: '#e2e8f0', previewSel: '.bench-num-td, .bench-num-th' },
+                        { key: 'benchNumText', label: 'বেঞ্চ নাম্বার লেখা', def: '#0f172a', previewSel: '.bench-num-td, .bench-num-th' },
+                    ]
+                },
+                {
+                    id: 'tfooter',
+                    title: 'টেবিল ফুটার ও মোট হিসাব',
+                    icon: 'summarize',
+                    open: false,
+                    items: [
+                        { key: 'tableFooterBg', label: 'সর্বমোট / টেবিল ফুটার ব্যাকগ্রাউন্ড', def: '#e2e8f0', previewSel: '.total-row, .rw-grand-row, .colon-total-row, .sum-kpi-foot, .sum-strip-foot' },
+                        { key: 'tableFooterText', label: 'সর্বমোট / টেবিল ফুটার লেখা', def: '#0f172a', previewSel: '.total-row, .rw-grand-row, .colon-total-row, .sum-kpi-foot, .sum-strip-foot' },
+                        { key: 'summaryBg', label: 'মোট হিসাব বক্স / কার্ড', def: '#f8fafc', previewSel: '.sum-kpi-card, .sum-colon-card, .sum-strip-wrap, .rw-school-sum-box' },
+                        { key: 'summaryTitleText', label: 'হিসাবের শিরোনাম ও লেবেল', def: '#0f172a', previewSel: '.sum-kpi-head, .sum-colon-title, .rw-school-sum-title, .sum-kpi-name' },
+                        { key: 'badgeBg', label: 'ব্যাজ / রোল পিল ব্যাকগ্রাউন্ড', def: '#dbeafe', previewSel: '.sum-count-pill, .sum-range-pill, .door-total-pill, .bundle-room-badge' },
+                        { key: 'badgeText', label: 'ব্যাজ / রোল পিল লেখা', def: '#1e3a8a', previewSel: '.sum-count-pill, .sum-range-pill, .door-total-pill, .bundle-room-badge' },
+                    ]
+                },
+                {
+                    id: 'footer',
+                    title: 'ফুটার, স্বাক্ষর ও অতিরিক্ত',
+                    icon: 'draw',
+                    open: false,
+                    items: [
+                        { key: 'footerBg', label: 'ফুটার ব্যাকগ্রাউন্ড', def: '#ffffff', previewSel: '.sheet-footer, .door-poster-foot' },
+                        { key: 'footerBorder', label: 'ফুটার উপরের লাইন', def: '#cbd5e1', previewSel: '.sheet-footer, .door-poster-foot' },
+                        { key: 'sigText', label: 'স্বাক্ষর ও পদবী লেখা', def: '#0f172a', previewSel: '.sig-name, .sig-code, .bundle-sign-row' },
+                        { key: 'sigLineColor', label: 'স্বাক্ষর লাইন রঙ', def: '#0f172a', previewSel: '.sig-line' },
+                        { key: 'notesText', label: 'নোট ও নির্দেশিকা লেখা', def: '#334155', previewSel: '.bullet-notes' },
+                        { key: 'customTextColor', label: 'কাস্টম লেখার রঙ', def: '#0f172a', previewSel: '.custom-text-item' },
+                        { key: 'pageNumText', label: 'পেজ নাম্বার লেখা', def: '#475569', previewSel: '.rw-page-num' },
+                    ]
+                }
+            ];
+
+            const PALETTE_PRESETS = [
+                {
+                    id: 'navy',
+                    name: 'রয়্যাল নেভি',
+                    dots: ['#1e3a8a', '#dbeafe', '#0f172a'],
+                    colors: {
+                        pageBg: '#ffffff', pageFrameColor: '#1e3a8a', bodyText: '#0f172a', mutedText: '#475569',
+                        headerBg: '#eff6ff', headerBorder: '#1e3a8a', instText: '#1e3a8a', addrText: '#334155',
+                        examText: '#1e40af', metaText: '#334155', roomTitleBg: '#1e3a8a', roomTitleText: '#ffffff',
+                        boardBannerBg: '#dbeafe', boardBannerText: '#1e3a8a',
+                        tableHeaderBg: '#1e3a8a', tableHeaderText: '#ffffff', tableBorder: '#1e3a8a',
+                        tableCellBg: '#ffffff', tableAltRowBg: '#eff6ff', tableCellText: '#0f172a',
+                        benchNumBg: '#dbeafe', benchNumText: '#1e3a8a',
+                        tableFooterBg: '#dbeafe', tableFooterText: '#1e3a8a', summaryBg: '#f8fafc',
+                        summaryTitleText: '#1e3a8a', badgeBg: '#1e3a8a', badgeText: '#ffffff',
+                        footerBg: '#f8fafc', footerBorder: '#93c5fd', sigText: '#1e3a8a', sigLineColor: '#1e3a8a',
+                        notesText: '#334155', pageNumText: '#475569'
+                    }
+                },
+                {
+                    id: 'emerald',
+                    name: 'এমেরাল্ড অফিসিয়াল',
+                    dots: ['#065f46', '#d1fae5', '#064e3b'],
+                    colors: {
+                        pageBg: '#ffffff', pageFrameColor: '#065f46', bodyText: '#064e3b', mutedText: '#047857',
+                        headerBg: '#ecfdf5', headerBorder: '#065f46', instText: '#064e3b', addrText: '#065f46',
+                        examText: '#047857', metaText: '#065f46', roomTitleBg: '#065f46', roomTitleText: '#ffffff',
+                        boardBannerBg: '#d1fae5', boardBannerText: '#064e3b',
+                        tableHeaderBg: '#065f46', tableHeaderText: '#ffffff', tableBorder: '#047857',
+                        tableCellBg: '#ffffff', tableAltRowBg: '#ecfdf5', tableCellText: '#064e3b',
+                        benchNumBg: '#d1fae5', benchNumText: '#064e3b',
+                        tableFooterBg: '#d1fae5', tableFooterText: '#064e3b', summaryBg: '#f0fdf4',
+                        summaryTitleText: '#065f46', badgeBg: '#047857', badgeText: '#ffffff',
+                        footerBg: '#f0fdf4', footerBorder: '#6ee7b7', sigText: '#064e3b', sigLineColor: '#065f46',
+                        notesText: '#065f46', pageNumText: '#047857'
+                    }
+                },
+                {
+                    id: 'crimson',
+                    name: 'ক্রিমসন একাডেমিক',
+                    dots: ['#7f1d1d', '#fee2e2', '#450a0a'],
+                    colors: {
+                        pageBg: '#fffdfb', pageFrameColor: '#7f1d1d', bodyText: '#1f2937', mutedText: '#7f1d1d',
+                        headerBg: '#fef2f2', headerBorder: '#991b1b', instText: '#7f1d1d', addrText: '#4b5563',
+                        examText: '#991b1b', metaText: '#4b5563', roomTitleBg: '#7f1d1d', roomTitleText: '#ffffff',
+                        boardBannerBg: '#fee2e2', boardBannerText: '#7f1d1d',
+                        tableHeaderBg: '#7f1d1d', tableHeaderText: '#ffffff', tableBorder: '#991b1b',
+                        tableCellBg: '#ffffff', tableAltRowBg: '#fef2f2', tableCellText: '#1f2937',
+                        benchNumBg: '#fee2e2', benchNumText: '#7f1d1d',
+                        tableFooterBg: '#fee2e2', tableFooterText: '#7f1d1d', summaryBg: '#fff5f5',
+                        summaryTitleText: '#7f1d1d', badgeBg: '#991b1b', badgeText: '#ffffff',
+                        footerBg: '#fff5f5', footerBorder: '#fca5a5', sigText: '#7f1d1d', sigLineColor: '#7f1d1d',
+                        notesText: '#374151', pageNumText: '#7f1d1d'
+                    }
+                },
+                {
+                    id: 'charcoal',
+                    name: 'ক্লাসিক প্রিন্ট (B&W)',
+                    dots: ['#111827', '#e5e7eb', '#4b5563'],
+                    colors: {
+                        pageBg: '#ffffff', pageFrameColor: '#111827', bodyText: '#111827', mutedText: '#4b5563',
+                        headerBg: '#f3f4f6', headerBorder: '#111827', instText: '#000000', addrText: '#374151',
+                        examText: '#111827', metaText: '#374151', roomTitleBg: '#111827', roomTitleText: '#ffffff',
+                        boardBannerBg: '#f3f4f6', boardBannerText: '#111827',
+                        tableHeaderBg: '#1f2937', tableHeaderText: '#ffffff', tableBorder: '#111827',
+                        tableCellBg: '#ffffff', tableAltRowBg: '#f3f4f6', tableCellText: '#000000',
+                        benchNumBg: '#e5e7eb', benchNumText: '#000000',
+                        tableFooterBg: '#e5e7eb', tableFooterText: '#000000', summaryBg: '#f9fafb',
+                        summaryTitleText: '#111827', badgeBg: '#111827', badgeText: '#ffffff',
+                        footerBg: '#ffffff', footerBorder: '#9ca3af', sigText: '#000000', sigLineColor: '#000000',
+                        notesText: '#374151', pageNumText: '#4b5563'
+                    }
+                },
+                {
+                    id: 'indigo',
+                    name: 'ইন্ডিগো মডার্ন',
+                    dots: ['#3730a3', '#e0e7ff', '#312e81'],
+                    colors: {
+                        pageBg: '#ffffff', pageFrameColor: '#4338ca', bodyText: '#1e1b4b', mutedText: '#4f46e5',
+                        headerBg: '#eef2ff', headerBorder: '#4338ca', instText: '#312e81', addrText: '#4338ca',
+                        examText: '#3730a3', metaText: '#4338ca', roomTitleBg: '#3730a3', roomTitleText: '#ffffff',
+                        boardBannerBg: '#e0e7ff', boardBannerText: '#312e81',
+                        tableHeaderBg: '#3730a3', tableHeaderText: '#ffffff', tableBorder: '#6366f1',
+                        tableCellBg: '#ffffff', tableAltRowBg: '#eef2ff', tableCellText: '#1e1b4b',
+                        benchNumBg: '#e0e7ff', benchNumText: '#312e81',
+                        tableFooterBg: '#e0e7ff', tableFooterText: '#312e81', summaryBg: '#f5f3ff',
+                        summaryTitleText: '#3730a3', badgeBg: '#4f46e5', badgeText: '#ffffff',
+                        footerBg: '#eef2ff', footerBorder: '#a5b4fc', sigText: '#312e81', sigLineColor: '#4338ca',
+                        notesText: '#3730a3', pageNumText: '#4f46e5'
+                    }
+                },
+                {
+                    id: 'teal',
+                    name: 'টিল কর্পোরেট',
+                    dots: ['#0f766e', '#ccfbf1', '#115e59'],
+                    colors: {
+                        pageBg: '#ffffff', pageFrameColor: '#0f766e', bodyText: '#134e4a', mutedText: '#0d9488',
+                        headerBg: '#f0fdfa', headerBorder: '#0f766e', instText: '#115e59', addrText: '#0f766e',
+                        examText: '#0f766e', metaText: '#115e59', roomTitleBg: '#0f766e', roomTitleText: '#ffffff',
+                        boardBannerBg: '#ccfbf1', boardBannerText: '#115e59',
+                        tableHeaderBg: '#0f766e', tableHeaderText: '#ffffff', tableBorder: '#14b8a6',
+                        tableCellBg: '#ffffff', tableAltRowBg: '#f0fdfa', tableCellText: '#134e4a',
+                        benchNumBg: '#ccfbf1', benchNumText: '#115e59',
+                        tableFooterBg: '#ccfbf1', tableFooterText: '#115e59', summaryBg: '#f0fdfa',
+                        summaryTitleText: '#0f766e', badgeBg: '#0f766e', badgeText: '#ffffff',
+                        footerBg: '#f0fdfa', footerBorder: '#5eead4', sigText: '#115e59', sigLineColor: '#0f766e',
+                        notesText: '#115e59', pageNumText: '#0d9488'
+                    }
+                },
+                {
+                    id: 'amber',
+                    name: 'অ্যাম্বার হেরিটেজ',
+                    dots: ['#92400e', '#fef3c7', '#78350f'],
+                    colors: {
+                        pageBg: '#fffdf7', pageFrameColor: '#92400e', bodyText: '#451a03', mutedText: '#92400e',
+                        headerBg: '#fffbeb', headerBorder: '#b45309', instText: '#78350f', addrText: '#92400e',
+                        examText: '#b45309', metaText: '#78350f', roomTitleBg: '#92400e', roomTitleText: '#ffffff',
+                        boardBannerBg: '#fef3c7', boardBannerText: '#78350f',
+                        tableHeaderBg: '#92400e', tableHeaderText: '#ffffff', tableBorder: '#b45309',
+                        tableCellBg: '#fffdf7', tableAltRowBg: '#fffbeb', tableCellText: '#451a03',
+                        benchNumBg: '#fef3c7', benchNumText: '#78350f',
+                        tableFooterBg: '#fef3c7', tableFooterText: '#78350f', summaryBg: '#fffbeb',
+                        summaryTitleText: '#92400e', badgeBg: '#b45309', badgeText: '#ffffff',
+                        footerBg: '#fffbeb', footerBorder: '#fcd34d', sigText: '#78350f', sigLineColor: '#92400e',
+                        notesText: '#78350f', pageNumText: '#92400e'
+                    }
+                },
+                {
+                    id: 'rose',
+                    name: 'রোজ প্লাম',
+                    dots: ['#9f1239', '#ffe4e6', '#881337'],
+                    colors: {
+                        pageBg: '#ffffff', pageFrameColor: '#9f1239', bodyText: '#4c0519', mutedText: '#be123c',
+                        headerBg: '#fff1f2', headerBorder: '#be123c', instText: '#881337', addrText: '#9f1239',
+                        examText: '#be123c', metaText: '#9f1239', roomTitleBg: '#9f1239', roomTitleText: '#ffffff',
+                        boardBannerBg: '#ffe4e6', boardBannerText: '#881337',
+                        tableHeaderBg: '#9f1239', tableHeaderText: '#ffffff', tableBorder: '#e11d48',
+                        tableCellBg: '#ffffff', tableAltRowBg: '#fff1f2', tableCellText: '#4c0519',
+                        benchNumBg: '#ffe4e6', benchNumText: '#881337',
+                        tableFooterBg: '#ffe4e6', tableFooterText: '#881337', summaryBg: '#fff1f2',
+                        summaryTitleText: '#9f1239', badgeBg: '#be123c', badgeText: '#ffffff',
+                        footerBg: '#fff1f2', footerBorder: '#fda4af', sigText: '#881337', sigLineColor: '#9f1239',
+                        notesText: '#881337', pageNumText: '#be123c'
+                    }
+                }
+            ];
+
+            const ALL_ITEMS = PALETTE_GROUPS.flatMap(g => g.items);
+
+            function ensureStore() {
+                if (!window.state || !state.design) return null;
+                if (!state.design.paletteEditor || typeof state.design.paletteEditor !== 'object') {
+                    state.design.paletteEditor = { scope: 'all', global: {}, byTemplate: {} };
+                }
+                const pe = state.design.paletteEditor;
+                if (pe.scope !== 'template' && pe.scope !== 'all') pe.scope = 'all';
+                if (!pe.global || typeof pe.global !== 'object') pe.global = {};
+                if (!pe.byTemplate || typeof pe.byTemplate !== 'object') pe.byTemplate = {};
+                return pe;
+            }
+
+            function activePresetId() {
+                return (window.state && state.design && state.design.presetId) ? state.design.presetId : 'default';
+            }
+
+            function activePresetName() {
+                const pid = activePresetId();
+                if (typeof PRESETS !== 'undefined' && Array.isArray(PRESETS)) {
+                    const f = PRESETS.find(p => p.id === pid);
+                    if (f && f.name) return f.name;
+                }
+                return pid;
+            }
+
+            function getActivePaletteMap() {
+                const pe = ensureStore();
+                if (!pe) return {};
+                const pid = activePresetId();
+                if (pe.scope === 'template') {
+                    if (!pe.byTemplate[pid] || typeof pe.byTemplate[pid] !== 'object') pe.byTemplate[pid] = {};
+                    return pe.byTemplate[pid];
+                }
+                return pe.global;
+            }
+
+            function isValidHex(v) {
+                return typeof v === 'string' && /^#[0-9a-fA-F]{6}$/.test(v.trim());
+            }
+
+            function buildDynamicCSS(c) {
+                const rules = [];
+                const exact = '-webkit-print-color-adjust: exact !important; print-color-adjust: exact !important;';
+
+                if (isValidHex(c.pageBg)) {
+                    rules.push(`.paper-sheet { background-color: ${c.pageBg} !important; background-image: none !important; ${exact} }`);
+                    rules.push(`.paper-sheet .sheet-inner { background-color: transparent !important; }`);
+                }
+                if (isValidHex(c.pageFrameColor)) {
+                    rules.push(`.paper-sheet, .paper-sheet::before, .paper-sheet::after, .paper-sheet .sheet-inner { border-color: ${c.pageFrameColor} !important; outline-color: ${c.pageFrameColor} !important; --accent-border: ${c.pageFrameColor} !important; }`);
+                    rules.push(`.paper-sheet.frame-accent-top::before, .paper-sheet.frame-topbottom::before, .paper-sheet.frame-topbottom::after, .paper-sheet.frame-leftbar::before { background-color: ${c.pageFrameColor} !important; ${exact} }`);
+                }
+                if (isValidHex(c.bodyText)) {
+                    rules.push(`.paper-sheet, .paper-sheet .sheet-main-body, .paper-sheet .notice-card-body, .paper-sheet .sticker-card, .paper-sheet .bundle-card, .paper-sheet .door-poster { color: ${c.bodyText} !important; }`);
+                }
+                if (isValidHex(c.mutedText)) {
+                    rules.push(`.paper-sheet .head-meta, .paper-sheet .rw-subtitle, .paper-sheet .rw-remark, .paper-sheet .sticker-school, .paper-sheet .door-invig-line, .paper-sheet .bundle-stat span { color: ${c.mutedText} !important; }`);
+                }
+
+                // Header
+                if (isValidHex(c.headerBg)) {
+                    rules.push(`.paper-sheet .sheet-header, .paper-sheet .header-flex-row, .paper-sheet .door-poster-top, .paper-sheet .bundle-head, .paper-sheet .notice-card-head { background-color: ${c.headerBg} !important; background-image: none !important; ${exact} }`);
+                }
+                if (isValidHex(c.headerBorder)) {
+                    rules.push(`.paper-sheet .sheet-header, .paper-sheet .header-flex-row, .paper-sheet .exam-meta-strip, .paper-sheet .door-poster-top, .paper-sheet .bundle-head, .paper-sheet .notice-card-head { border-color: ${c.headerBorder} !important; }`);
+                }
+                if (isValidHex(c.instText)) {
+                    rules.push(`.paper-sheet .h-inst, .paper-sheet .rw-title, .paper-sheet .bundle-head h3, .paper-sheet .door-poster-top h2 { color: ${c.instText} !important; }`);
+                }
+                if (isValidHex(c.addrText)) {
+                    rules.push(`.paper-sheet .h-addr, .paper-sheet .rw-center { color: ${c.addrText} !important; }`);
+                }
+                if (isValidHex(c.examText)) {
+                    rules.push(`.paper-sheet .h-exam, .paper-sheet .door-poster-exam { color: ${c.examText} !important; }`);
+                }
+                if (isValidHex(c.metaText)) {
+                    rules.push(`.paper-sheet .h-datetime, .paper-sheet .exam-meta-strip, .paper-sheet .exam-meta-strip *, .paper-sheet .head-meta { color: ${c.metaText} !important; }`);
+                }
+                if (isValidHex(c.roomTitleBg)) {
+                    rules.push(`.paper-sheet .h-room, .paper-sheet .split-room-box, .paper-sheet .door-poster-room-wrap, .paper-sheet .rw-room-no, .paper-sheet .sticker-room { background-color: ${c.roomTitleBg} !important; background-image: none !important; ${exact} }`);
+                }
+                if (isValidHex(c.roomTitleText)) {
+                    rules.push(`.paper-sheet .h-room, .paper-sheet .split-room-box, .paper-sheet .door-poster-room, .paper-sheet .door-poster-room-wrap, .paper-sheet .door-poster-loc, .paper-sheet .rw-room-no, .paper-sheet .sticker-room { color: ${c.roomTitleText} !important; }`);
+                }
+                if (isValidHex(c.boardBannerBg)) {
+                    rules.push(`.paper-sheet .room-board-bar, .paper-sheet .notice-banner { background-color: ${c.boardBannerBg} !important; background-image: none !important; ${exact} }`);
+                }
+                if (isValidHex(c.boardBannerText)) {
+                    rules.push(`.paper-sheet .room-board-bar, .paper-sheet .room-board-bar *, .paper-sheet .notice-banner, .paper-sheet .notice-banner * { color: ${c.boardBannerText} !important; }`);
+                }
+
+                // Table header & body
+                if (isValidHex(c.tableHeaderBg)) {
+                    rules.push(`.paper-sheet .seat-table thead th, .paper-sheet .rw-table thead th, .paper-sheet .att-table thead th, .paper-sheet .sum-grid-table thead th, .paper-sheet .rw-school-sum-table thead th, .paper-sheet .rw-group-header td, .paper-sheet .rw-group-header th, .paper-sheet .table-caption, .paper-sheet .notice-card-head { background-color: ${c.tableHeaderBg} !important; background-image: none !important; ${exact} }`);
+                }
+                if (isValidHex(c.tableHeaderText)) {
+                    rules.push(`.paper-sheet .seat-table thead th, .paper-sheet .rw-table thead th, .paper-sheet .att-table thead th, .paper-sheet .sum-grid-table thead th, .paper-sheet .rw-school-sum-table thead th, .paper-sheet .rw-group-header td, .paper-sheet .rw-group-header th, .paper-sheet .table-caption, .paper-sheet .notice-card-head { color: ${c.tableHeaderText} !important; }`);
+                }
+                if (isValidHex(c.tableBorder)) {
+                    rules.push(`.paper-sheet .seat-table, .paper-sheet .seat-table th, .paper-sheet .seat-table td, .paper-sheet .rw-table, .paper-sheet .rw-table th, .paper-sheet .rw-table td, .paper-sheet .att-table, .paper-sheet .att-table th, .paper-sheet .att-table td, .paper-sheet .sum-grid-table, .paper-sheet .sum-grid-table th, .paper-sheet .sum-grid-table td, .paper-sheet .rw-school-sum-table, .paper-sheet .rw-school-sum-table th, .paper-sheet .rw-school-sum-table td, .paper-sheet .colon-table, .paper-sheet .colon-table td, .paper-sheet .notice-card, .paper-sheet .sticker-card, .paper-sheet .bundle-card, .paper-sheet .door-school-box { border-color: ${c.tableBorder} !important; --pro-border-col: ${c.tableBorder} !important; }`);
+                }
+                if (isValidHex(c.tableCellBg)) {
+                    rules.push(`.paper-sheet .seat-table tbody td, .paper-sheet .rw-table tbody td, .paper-sheet .att-table tbody td, .paper-sheet .sum-grid-table tbody td, .paper-sheet .rw-school-sum-table tbody td, .paper-sheet .colon-table tbody td, .paper-sheet .notice-row, .paper-sheet .sticker-card, .paper-sheet .bundle-card { background-color: ${c.tableCellBg} !important; ${exact} }`);
+                }
+                if (isValidHex(c.tableAltRowBg)) {
+                    rules.push(`.paper-sheet .seat-table tbody td.shade, .paper-sheet .seat-table tbody td.is-shaded, .paper-sheet .rw-shade, .paper-sheet .rw-table tbody tr:nth-child(even) td, .paper-sheet .att-table tbody tr:nth-child(even) td, .paper-sheet .sum-grid-table tbody tr:nth-child(even) td, .paper-sheet .notice-row:nth-child(even) { background-color: ${c.tableAltRowBg} !important; --pro-shade-col: ${c.tableAltRowBg} !important; ${exact} }`);
+                }
+                if (isValidHex(c.tableCellText)) {
+                    rules.push(`.paper-sheet .seat-table tbody td, .paper-sheet .rw-table tbody td, .paper-sheet .att-table tbody td, .paper-sheet .sum-grid-table tbody td, .paper-sheet .rw-school-sum-table tbody td, .paper-sheet .colon-table tbody td, .paper-sheet .att-stu-name, .paper-sheet .sticker-roll, .paper-sheet .sticker-name, .paper-sheet .door-school-name, .paper-sheet .door-school-roll { color: ${c.tableCellText} !important; }`);
+                }
+                if (isValidHex(c.benchNumBg)) {
+                    rules.push(`.paper-sheet .bench-num-td, .paper-sheet .bench-num-th { background-color: ${c.benchNumBg} !important; ${exact} }`);
+                }
+                if (isValidHex(c.benchNumText)) {
+                    rules.push(`.paper-sheet .bench-num-td, .paper-sheet .bench-num-th { color: ${c.benchNumText} !important; }`);
+                }
+
+                // Table footer & summary
+                if (isValidHex(c.tableFooterBg)) {
+                    rules.push(`.paper-sheet .total-row, .paper-sheet .total-row td, .paper-sheet .total-row th, .paper-sheet .rw-grand-row, .paper-sheet .rw-grand-row td, .paper-sheet .colon-total-row, .paper-sheet .sum-kpi-foot, .paper-sheet .sum-strip-foot, .paper-sheet .rw-total, .paper-sheet .bundle-stats { background-color: ${c.tableFooterBg} !important; background-image: none !important; ${exact} }`);
+                }
+                if (isValidHex(c.tableFooterText)) {
+                    rules.push(`.paper-sheet .total-row, .paper-sheet .total-row td, .paper-sheet .total-row th, .paper-sheet .rw-grand-row, .paper-sheet .rw-grand-row td, .paper-sheet .colon-total-row, .paper-sheet .sum-kpi-foot, .paper-sheet .sum-strip-foot, .paper-sheet .rw-total, .paper-sheet .bundle-stats, .paper-sheet .bundle-stat strong { color: ${c.tableFooterText} !important; }`);
+                }
+                if (isValidHex(c.summaryBg)) {
+                    rules.push(`.paper-sheet .sum-kpi-card, .paper-sheet .sum-kpi-row, .paper-sheet .sum-colon-card, .paper-sheet .sum-strip-wrap, .paper-sheet .rw-school-sum-box, .paper-sheet .door-school-box { background-color: ${c.summaryBg} !important; background-image: none !important; ${exact} }`);
+                }
+                if (isValidHex(c.summaryTitleText)) {
+                    rules.push(`.paper-sheet .sum-kpi-head, .paper-sheet .sum-colon-title, .paper-sheet .rw-school-sum-title, .paper-sheet .sum-kpi-name, .paper-sheet .sum-strip-row { color: ${c.summaryTitleText} !important; }`);
+                }
+                if (isValidHex(c.badgeBg)) {
+                    rules.push(`.paper-sheet .sum-count-pill, .paper-sheet .sum-range-pill, .paper-sheet .door-total-pill, .paper-sheet .bundle-room-badge, .paper-sheet .invig-chip-line { background-color: ${c.badgeBg} !important; background-image: none !important; ${exact} }`);
+                }
+                if (isValidHex(c.badgeText)) {
+                    rules.push(`.paper-sheet .sum-count-pill, .paper-sheet .sum-range-pill, .paper-sheet .door-total-pill, .paper-sheet .bundle-room-badge, .paper-sheet .invig-chip-line { color: ${c.badgeText} !important; }`);
+                }
+
+                // Footer, signature & extras
+                if (isValidHex(c.footerBg)) {
+                    rules.push(`.paper-sheet .sheet-footer, .paper-sheet .door-poster-foot, .paper-sheet .bundle-sign-row { background-color: ${c.footerBg} !important; ${exact} }`);
+                }
+                if (isValidHex(c.footerBorder)) {
+                    rules.push(`.paper-sheet .sheet-footer, .paper-sheet .door-poster-foot, .paper-sheet .bundle-sign-row { border-color: ${c.footerBorder} !important; }`);
+                }
+                if (isValidHex(c.sigText)) {
+                    rules.push(`.paper-sheet .sig-name, .paper-sheet .sig-code, .paper-sheet .sig-block, .paper-sheet .bundle-sign-row { color: ${c.sigText} !important; }`);
+                }
+                if (isValidHex(c.sigLineColor)) {
+                    rules.push(`.paper-sheet .sig-line { border-color: ${c.sigLineColor} !important; background-color: ${c.sigLineColor} !important; ${exact} }`);
+                }
+                if (isValidHex(c.notesText)) {
+                    rules.push(`.paper-sheet .bullet-notes, .paper-sheet .bullet-notes li { color: ${c.notesText} !important; }`);
+                }
+                if (isValidHex(c.customTextColor)) {
+                    rules.push(`.paper-sheet .custom-text-item, .paper-sheet .custom-text-wrap { color: ${c.customTextColor} !important; }`);
+                }
+                if (isValidHex(c.pageNumText)) {
+                    rules.push(`.paper-sheet .rw-page-num { color: ${c.pageNumText} !important; }`);
+                }
+
+                return rules.join('\n');
+            }
+
+            function applyPaletteEditorCSS() {
+                const tag = document.getElementById('paletteEditorDynamicStyle');
+                if (!tag) return;
+                const map = getActivePaletteMap();
+                tag.textContent = buildDynamicCSS(map);
+            }
+
+            function toBnDigits(n) {
+                if (typeof formatNum === 'function') return formatNum(n);
+                const d = ['০','১','২','৩','৪','৫','৬','৭','৮','৯'];
+                return String(n).replace(/\d/g, x => d[+x]);
+            }
+
+            function highlightInPreview(sel, label) {
+                const stack = document.getElementById('sheetsStack');
+                if (!stack || !sel) return;
+                const parts = sel.split(',').map(s => s.trim()).filter(Boolean);
+                let found = [];
+                for (const p of parts) {
+                    const list = Array.from(stack.querySelectorAll(p));
+                    if (list.length) { found = list; break; }
+                }
+                if (!found.length) return;
+                document.querySelectorAll('.site-sync-highlight').forEach(el => el.classList.remove('site-sync-highlight'));
+                const capped = found.slice(0, 12);
+                capped.forEach(el => el.classList.add('site-sync-highlight'));
+                const stage = document.getElementById('previewStage');
+                const target = capped[0];
+                if (stage && target) {
+                    const stRect = stage.getBoundingClientRect();
+                    const elRect = target.getBoundingClientRect();
+                    const topOffset = stage.scrollTop + (elRect.top - stRect.top) - Math.max(48, stRect.height * 0.25);
+                    stage.scrollTo({ top: Math.max(0, topOffset), behavior: 'smooth' });
+                }
+                setTimeout(() => capped.forEach(el => el.classList.remove('site-sync-highlight')), 2000);
+            }
+
+            function renderPaletteEditorUI() {
+                const pe = ensureStore();
+                if (!pe) return;
+                const map = getActivePaletteMap();
+
+                const scopeAllBtn = document.getElementById('peScopeAll');
+                const scopeTplBtn = document.getElementById('peScopeTpl');
+                const indicator = document.getElementById('peTplIndicator');
+                const applyAllBtn = document.getElementById('peApplyAllBtn');
+                const countBadge = document.getElementById('peActiveCount');
+                const presetsMount = document.getElementById('pePresetsMount');
+                const groupsMount = document.getElementById('peGroupsMount');
+
+                if (!groupsMount) return;
+
+                scopeAllBtn?.classList.toggle('active', pe.scope === 'all');
+                scopeTplBtn?.classList.toggle('active', pe.scope === 'template');
+                if (indicator) {
+                    indicator.textContent = pe.scope === 'all'
+                        ? 'সক্রিয়: সকল ডিজাইন টেমপ্লেটে (Global)'
+                        : `সক্রিয় টেমপ্লেট: ${activePresetName()}`;
+                }
+                if (applyAllBtn) {
+                    applyAllBtn.style.display = pe.scope === 'template' ? '' : 'none';
+                }
+
+                const totalCustom = ALL_ITEMS.filter(it => isValidHex(map[it.key])).length;
+                if (countBadge) countBadge.textContent = `${toBnDigits(totalCustom)}টি`;
+
+                if (presetsMount && !presetsMount.dataset.built) {
+                    presetsMount.innerHTML = PALETTE_PRESETS.map(p => `
+                        <button type="button" class="pe-preset-chip" data-pe-preset="${p.id}" title="${p.name} প্যালেট প্রয়োগ করুন">
+                            <span class="pe-dots">${p.dots.map(col => `<i style="background:${col}"></i>`).join('')}</span>
+                            <span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${p.name}</span>
+                        </button>
+                    `).join('');
+                    presetsMount.dataset.built = '1';
+                    presetsMount.querySelectorAll('[data-pe-preset]').forEach(btn => {
+                        btn.addEventListener('click', () => {
+                            const found = PALETTE_PRESETS.find(x => x.id === btn.dataset.pePreset);
+                            if (!found) return;
+                            const target = getActivePaletteMap();
+                            Object.keys(found.colors).forEach(k => { target[k] = found.colors[k]; });
+                            if (typeof saveState === 'function') saveState();
+                            applyPaletteEditorCSS();
+                            renderPaletteEditorUI();
+                            if (typeof toast === 'function') toast(`"${found.name}" কালার প্যালেট প্রয়োগ হয়েছে`);
+                        });
+                    });
+                }
+
+                // Preserve open states of details groups
+                const openIds = new Set();
+                groupsMount.querySelectorAll('details[data-pe-group]').forEach(d => {
+                    if (d.open) openIds.add(d.dataset.peGroup);
+                });
+                if (!groupsMount.dataset.init) {
+                    PALETTE_GROUPS.forEach(g => { if (g.open) openIds.add(g.id); });
+                    groupsMount.dataset.init = '1';
+                }
+
+                groupsMount.innerHTML = PALETTE_GROUPS.map(g => {
+                    const gCount = g.items.filter(it => isValidHex(map[it.key])).length;
+                    const rowsHTML = g.items.map(it => {
+                        const val = isValidHex(map[it.key]) ? map[it.key].toUpperCase() : '';
+                        const pickerVal = val || it.def;
+                        return `
+                            <div class="pe-row ${val ? 'is-custom' : ''}" data-pe-row="${it.key}">
+                                <span class="pe-row-label" data-pe-preview="${it.key}" title="প্রিভিউতে দেখতে ক্লিক করুন">${it.label}</span>
+                                <span class="pe-row-controls">
+                                    <input type="color" class="pe-color-inp" data-pe-color="${it.key}" value="${pickerVal}" aria-label="${it.label}">
+                                    <input type="text" class="pe-hex-inp" data-pe-hex="${it.key}" value="${val}" placeholder="অটো" maxlength="7" aria-label="${it.label} হেক্স কোড">
+                                    <button type="button" class="pe-reset-btn" data-pe-reset="${it.key}" title="রিসেট করুন" ${val ? '' : 'disabled'}>↺</button>
+                                </span>
+                            </div>
+                        `;
+                    }).join('');
+                    return `
+                        <details class="pe-group" data-pe-group="${g.id}" ${openIds.has(g.id) ? 'open' : ''}>
+                            <summary>
+                                <span class="pe-group-left">
+                                    <span class="material-symbols-outlined">${g.icon}</span>
+                                    <span>${g.title}</span>
+                                </span>
+                                <span class="pe-group-right">
+                                    ${gCount ? `<span class="pe-g-badge">${toBnDigits(gCount)}</span>` : ''}
+                                    ${gCount ? `<button type="button" class="pe-g-reset" data-pe-greset="${g.id}" title="এই গ্রুপের সব রঙ রিসেট করুন">↺</button>` : ''}
+                                </span>
+                            </summary>
+                            <div class="pe-g-body">${rowsHTML}</div>
+                        </details>
+                    `;
+                }).join('');
+
+                // Wire events
+                groupsMount.querySelectorAll('[data-pe-greset]').forEach(btn => {
+                    btn.addEventListener('click', (e) => {
+                        e.preventDefault();
+                        e.stopPropagation();
+                        const g = PALETTE_GROUPS.find(x => x.id === btn.dataset.peGreset);
+                        if (!g) return;
+                        const target = getActivePaletteMap();
+                        g.items.forEach(it => delete target[it.key]);
+                        if (typeof saveState === 'function') saveState();
+                        applyPaletteEditorCSS();
+                        renderPaletteEditorUI();
+                        if (typeof toast === 'function') toast(`"${g.title}" রঙ রিসেট হয়েছে`);
+                    });
+                });
+
+                groupsMount.querySelectorAll('[data-pe-preview]').forEach(lbl => {
+                    lbl.addEventListener('click', () => {
+                        const it = ALL_ITEMS.find(x => x.key === lbl.dataset.pePreview);
+                        if (it) highlightInPreview(it.previewSel, it.label);
+                    });
+                });
+
+                groupsMount.querySelectorAll('[data-pe-color]').forEach(inp => {
+                    const key = inp.dataset.peColor;
+                    const it = ALL_ITEMS.find(x => x.key === key);
+                    inp.addEventListener('input', () => {
+                        const val = inp.value.toUpperCase();
+                        const target = getActivePaletteMap();
+                        target[key] = val;
+                        const row = inp.closest('.pe-row');
+                        if (row) {
+                            row.classList.add('is-custom');
+                            const hex = row.querySelector(`[data-pe-hex="${key}"]`);
+                            if (hex) hex.value = val;
+                            const rst = row.querySelector(`[data-pe-reset="${key}"]`);
+                            if (rst) rst.disabled = false;
+                        }
+                        applyPaletteEditorCSS();
+                        const total = ALL_ITEMS.filter(x => isValidHex(target[x.key])).length;
+                        if (countBadge) countBadge.textContent = `${toBnDigits(total)}টি`;
+                    });
+                    inp.addEventListener('change', () => {
+                        if (typeof saveState === 'function') saveState();
+                        renderPaletteEditorUI();
+                    });
+                    inp.addEventListener('click', () => {
+                        if (it) highlightInPreview(it.previewSel, it.label);
+                    });
+                });
+
+                groupsMount.querySelectorAll('[data-pe-hex]').forEach(hex => {
+                    const key = hex.dataset.peHex;
+                    hex.addEventListener('change', () => {
+                        const raw = hex.value.trim();
+                        const target = getActivePaletteMap();
+                        if (!raw) {
+                            delete target[key];
+                        } else {
+                            const normalized = raw.startsWith('#') ? raw : '#' + raw;
+                            if (isValidHex(normalized)) {
+                                target[key] = normalized.toUpperCase();
+                            } else {
+                                if (typeof toast === 'function') toast('সঠিক হেক্স কোড দিন (যেমন #1E3A8A)');
+                                hex.value = isValidHex(target[key]) ? target[key].toUpperCase() : '';
+                                return;
+                            }
+                        }
+                        if (typeof saveState === 'function') saveState();
+                        applyPaletteEditorCSS();
+                        renderPaletteEditorUI();
+                    });
+                });
+
+                groupsMount.querySelectorAll('[data-pe-reset]').forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        const key = btn.dataset.peReset;
+                        const target = getActivePaletteMap();
+                        delete target[key];
+                        if (typeof saveState === 'function') saveState();
+                        applyPaletteEditorCSS();
+                        renderPaletteEditorUI();
+                    });
+                });
+            }
+
+            function initPaletteEditor() {
+                if (!document.getElementById('colorPaletteCard')) return;
+                ensureStore();
+
+                document.getElementById('peScopeAll')?.addEventListener('click', () => {
+                    const pe = ensureStore();
+                    if (!pe) return;
+                    pe.scope = 'all';
+                    if (typeof saveState === 'function') saveState();
+                    applyPaletteEditorCSS();
+                    renderPaletteEditorUI();
+                });
+
+                document.getElementById('peScopeTpl')?.addEventListener('click', () => {
+                    const pe = ensureStore();
+                    if (!pe) return;
+                    pe.scope = 'template';
+                    if (typeof saveState === 'function') saveState();
+                    applyPaletteEditorCSS();
+                    renderPaletteEditorUI();
+                });
+
+                document.getElementById('peApplyAllBtn')?.addEventListener('click', () => {
+                    const pe = ensureStore();
+                    if (!pe) return;
+                    const current = getActivePaletteMap();
+                    pe.global = Object.assign({}, current);
+                    pe.scope = 'all';
+                    if (typeof saveState === 'function') saveState();
+                    applyPaletteEditorCSS();
+                    renderPaletteEditorUI();
+                    if (typeof toast === 'function') toast('বর্তমান রঙ সব ডিজাইন টেমপ্লেটে কপি হয়েছে');
+                });
+
+                document.getElementById('peResetAllBtn')?.addEventListener('click', () => {
+                    const pe = ensureStore();
+                    if (!pe) return;
+                    if (pe.scope === 'template') {
+                        pe.byTemplate[activePresetId()] = {};
+                    } else {
+                        pe.global = {};
+                    }
+                    if (typeof saveState === 'function') saveState();
+                    applyPaletteEditorCSS();
+                    renderPaletteEditorUI();
+                    if (typeof toast === 'function') toast('সব কাস্টম রঙ রিসেট হয়েছে');
+                });
+
+                // Hook renderSheets & renderSidebar so switching templates keeps palette live
+                if (typeof window.renderSheets === 'function' && !window.renderSheets._peWrapped) {
+                    const origSh = window.renderSheets;
+                    window.renderSheets = function () {
+                        const out = origSh.apply(this, arguments);
+                        applyPaletteEditorCSS();
+                        return out;
+                    };
+                    window.renderSheets._peWrapped = true;
+                }
+                if (typeof window.renderSidebar === 'function' && !window.renderSidebar._peWrapped) {
+                    const origRS = window.renderSidebar;
+                    window.renderSidebar = function () {
+                        const out = origRS.apply(this, arguments);
+                        renderPaletteEditorUI();
+                        return out;
+                    };
+                    window.renderSidebar._peWrapped = true;
+                }
+
+                window.applyPaletteEditorCSS = applyPaletteEditorCSS;
+                window.renderPaletteEditorUI = renderPaletteEditorUI;
+
+                applyPaletteEditorCSS();
+                renderPaletteEditorUI();
+            }
+
+            if (document.readyState === 'loading') {
+                document.addEventListener('DOMContentLoaded', initPaletteEditor);
+            } else {
+                initPaletteEditor();
+            }
+        })();
+    </script>
 </body>
 </html>
