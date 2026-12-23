@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="bn">
+<html lang="bn" data-theme="reanime">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
@@ -8,7 +8,7 @@
     <!-- Google Fonts: Anek Bangla (Primary UI) & Bengali Document Fonts + Material Symbols -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Anek+Bangla:wght@400;500;600;700;800&family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Serif+Bengali:wght@400;600;700&family=Tiro+Bangla:ital@0;1&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Anek+Bangla:wght@400;500;600;700;800&family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Serif+Bengali:wght@400;600;700&family=Tiro+Bangla:ital@0;1&display=swap" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,400..600,0..1,0" rel="stylesheet">
 
     <!-- Dynamic @page Rule for Exact Print / PDF Sizing -->
@@ -2178,6 +2178,8 @@
             margin: 0 auto;
         }
 
+        :root { --sheet-w: 210mm; --sheet-h: 297mm; }
+
         /* Physical Paper Sheet */
         .paper-sheet {
             --doc-font: 'Anek Bangla', sans-serif;
@@ -2196,8 +2198,6 @@
             --accent-soft: #f1f5f9;
             --accent-border: rgba(15, 23, 42, 0.35);
             --accent-grid: rgba(15, 23, 42, 0.06);
-            --sheet-w: 210mm;
-            --sheet-h: 297mm;
 
             width: var(--sheet-w);
             min-height: var(--sheet-h);
@@ -4160,6 +4160,23 @@
         #sheetsStack .paper-sheet.frame-rounded .sheet-inner { border: 2px solid var(--accent-ink); border-radius: 22px; padding: 16px 18px; }
     
 /* ===== v3: view-specific editor ===== */
+.table-caption { text-align: center; font-weight: 800; font-size: calc(var(--fs-th) * var(--doc-scale)); margin-bottom: 3px; }
+.table-col > .seat-table + .seat-table { margin-top: 6px; }
+.paper-sheet .tables-flex .seat-table.flat-table, .paper-sheet .tables-flex.l-two .seat-table, .paper-sheet .tables-flex.l-three .seat-table { max-width: 100%; }
+.paper-sheet .tables-flex .seat-table.flat-table th, .paper-sheet .tables-flex .seat-table.flat-table td, .paper-sheet .tables-flex.l-two .seat-table th, .paper-sheet .tables-flex.l-two .seat-table td, .paper-sheet .tables-flex.l-three .seat-table th, .paper-sheet .tables-flex.l-three .seat-table td { min-width: 0; white-space: normal; padding-left: 2px; padding-right: 2px; }
+.paper-sheet .seat-table.flat-table .bench-num-th { width: auto !important; min-width: 0 !important; padding-left: 1px !important; padding-right: 1px !important; white-space: normal !important; overflow-wrap: anywhere; }
+.paper-sheet .tables-flex.l-stack { flex-direction: column; flex-wrap: nowrap; align-items: stretch !important; }
+.paper-sheet .tables-flex.l-stack > .table-col { flex: 0 0 auto !important; width: 100% !important; }
+.paper-sheet .tables-flex.l-stack.h-center > .table-col, .paper-sheet .tables-flex.l-stack.h-space-evenly > .table-col { width: auto !important; align-self: center; }
+.paper-sheet .tables-flex.l-stack.h-flex-start > .table-col { width: auto !important; align-self: flex-start; }
+.paper-sheet .tables-flex.l-stack.h-flex-end > .table-col { width: auto !important; align-self: flex-end; }
+.paper-sheet .tables-flex.l-two, .paper-sheet .tables-flex.l-three { flex-wrap: wrap; }
+.paper-sheet .tables-flex.l-two > .table-col { flex: 0 0 calc((100% - var(--table-gap, 12px)) / 2) !important; }
+.paper-sheet .tables-flex.l-three > .table-col { flex: 0 0 calc((100% - 2 * var(--table-gap, 12px)) / 3) !important; }
+.tables-flex.h-space-evenly { justify-content: space-evenly !important; flex-wrap: wrap; }
+.tables-flex.h-space-evenly .table-col { flex: 0 1 auto; max-width: 100%; }
+.tables-flex.h-space-evenly .seat-table { width: auto; table-layout: auto; }
+.tables-flex.h-space-evenly .seat-table th, .tables-flex.h-space-evenly .seat-table td { padding-left: 10px; padding-right: 10px; min-width: 54px; white-space: nowrap; }
 .v3-badge { display: inline-block; vertical-align: middle; margin-left: 4px; padding: 1px 7px; border-radius: 999px; background: var(--md-primary); color: #fff; font-size: .68rem; font-weight: 800; line-height: 1.5; }
 [data-theme="dark"] .v3-badge { color: #0b1020; }
 .nav-tabs .nav-tab-mode { flex-direction: row; justify-content: center; gap: 8px; font-size: .84rem; white-space: normal; font-weight: 800; }
@@ -4177,7 +4194,782 @@
 .top-actions > * { flex: 0 0 auto; }
 .top-actions #printBtn { order: -1; }
 }
-</style>
+/* Phone held sideways: give the height back to the editor and preview */
+@media screen and (orientation: landscape) and (max-height: 560px) and (max-width: 1100px) {
+.top-bar { padding-top: 4px; padding-bottom: 4px; row-gap: 4px; }
+.top-bar > .brand-wrap, .sidebar > :last-child, .sidebar-search { display: none !important; }
+.nav-tabs { padding: 4px 8px; }
+.nav-tabs .nav-tab { min-height: 34px; }
+.nav-tabs .nav-tab .material-symbols-outlined { display: none; }
+.bottom-nav { height: 40px; min-height: 0; padding-top: 0; padding-bottom: 0; }
+.bottom-nav .bnav-btn { flex-direction: row; justify-content: center; gap: 6px; padding: 0; min-height: 0; }
+.bottom-nav .bnav-pill { height: 26px; }
+}
+
+        /* FIX: ribbon header subtitle was accent-on-accent (invisible) */
+        .sheet-header.head-ribbon .rw-subtitle { color: #ffffff; }
+        /* FIX: ribbon table bottom corners were painted over by square cells */
+        .seat-table.b-ribbon tbody tr:last-child td:first-child { border-bottom-left-radius: 6px; }
+        .seat-table.b-ribbon tbody tr:last-child td:last-child { border-bottom-right-radius: 6px; }
+        /* FIX: column alignment card layout */
+        #colStyleMount .row-2 > :last-child:nth-child(odd) { grid-column: 1 / -1; }
+        #colStyleMount [data-colreset] { width: 100%; justify-content: center; margin-top: 8px; }
+    </style>
+
+    <style id="reanimeTheme">
+        /* =====================================================================
+           RE:ANIME DESIGN SYSTEM — PURE BLACK + NEON LIME
+           Inspired by reanime.cz: high-contrast dark mode, neon lime accents,
+           tactical hairline borders, vertical accent bars, and Inter + Bangla.
+           NOTE: Printable .paper-sheet stays white paper with dark ink.
+           ===================================================================== */
+        :root[data-theme="reanime"] {
+            --re-lime: #84cc16;
+            --re-lime-bright: #a3e635;
+            --re-lime-oklch: oklch(0.768 0.233 130.85);
+            --re-lime-glow: rgba(132, 204, 22, 0.22);
+            --re-lime-soft: rgba(132, 204, 22, 0.12);
+            --re-lime-border: rgba(132, 204, 22, 0.42);
+            --re-amber: #f59e0b;
+            --re-cyan: #38bdf8;
+
+            --md-primary: #84cc16;
+            --md-on-primary: #050505;
+            --md-primary-container: rgba(132, 204, 22, 0.14);
+            --md-on-primary-container: #bef264;
+
+            --md-secondary-container: #1a1a1a;
+            --md-on-secondary-container: #e4e4e7;
+
+            --md-error: #f87171;
+            --md-error-container: rgba(239, 68, 68, 0.16);
+            --md-on-error-container: #fca5a5;
+
+            --md-bg: #000000;
+            --md-surface: #0a0a0a;
+            --md-surface-low: #101010;
+            --md-surface-container: #161616;
+            --md-surface-high: #1f1f1f;
+
+            --md-on-surface: #f4f4f5;
+            --md-on-surface-variant: #a1a1aa;
+            --md-outline: #3f3f46;
+            --md-outline-variant: #242424;
+
+            --md-elev-1: 0 1px 2px rgba(0, 0, 0, 0.65);
+            --md-elev-2: 0 4px 16px rgba(0, 0, 0, 0.8), 0 0 0 1px rgba(132, 204, 22, 0.08);
+            --md-elev-3: 0 18px 48px rgba(0, 0, 0, 0.9), 0 0 0 1px rgba(255, 255, 255, 0.06);
+
+            --ui-font: 'Inter', 'Anek Bangla', system-ui, -apple-system, sans-serif;
+            --radius-sm: 6px;
+            --radius-md: 8px;
+            --radius-lg: 10px;
+            --radius-xl: 14px;
+            --radius-full: 9999px;
+        }
+
+        /* Signature Neon Lime Scrollbars */
+        [data-theme="reanime"] ::-webkit-scrollbar {
+            width: 7px;
+            height: 7px;
+        }
+        [data-theme="reanime"] ::-webkit-scrollbar-track {
+            background: #050505;
+        }
+        [data-theme="reanime"] ::-webkit-scrollbar-thumb {
+            background: #84cc16;
+            border-radius: 999px;
+        }
+        [data-theme="reanime"] ::-webkit-scrollbar-thumb:hover {
+            background: #a3e635;
+        }
+        [data-theme="reanime"] * {
+            scrollbar-width: thin;
+            scrollbar-color: #84cc16 #050505;
+        }
+
+        [data-theme="reanime"] body {
+            background-color: #000000;
+            color: #f4f4f5;
+            font-family: var(--ui-font);
+        }
+
+        /* Top Bar — Translucent Near-Black with Hairline Bottom & Subtle Tactical Accent */
+        [data-theme="reanime"] .top-bar {
+            background: rgba(6, 6, 6, 0.94);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid #222222;
+            box-shadow: 0 1px 0 rgba(132, 204, 22, 0.08), 0 10px 30px rgba(0, 0, 0, 0.75);
+            position: relative;
+        }
+        [data-theme="reanime"] .top-bar::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: linear-gradient(90deg, transparent 0%, #84cc16 20%, #a3e635 50%, #84cc16 80%, transparent 100%);
+            opacity: 0.75;
+            pointer-events: none;
+        }
+
+        /* Brand Logo & Wordmark */
+        [data-theme="reanime"] .brand-logo {
+            background: #0c0c0c;
+            border: 1.5px solid #84cc16;
+            border-radius: 8px;
+            box-shadow: 0 0 16px rgba(132, 204, 22, 0.28), inset 0 0 10px rgba(132, 204, 22, 0.1);
+            color: #84cc16;
+        }
+        [data-theme="reanime"] .brand-title {
+            color: #ffffff;
+            letter-spacing: -0.02em;
+            font-weight: 800;
+        }
+        [data-theme="reanime"] .brand-sub {
+            color: #a1a1aa;
+            font-weight: 500;
+        }
+        [data-theme="reanime"] .dev-fb-link:hover svg {
+            color: #84cc16;
+        }
+        [data-theme="reanime"] .v3-badge {
+            background: rgba(132, 204, 22, 0.14);
+            color: #a3e635;
+            border: 1px solid rgba(132, 204, 22, 0.45);
+            border-radius: 4px;
+            font-family: 'Inter', sans-serif;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+            font-size: 0.65rem;
+            padding: 1px 6px;
+        }
+
+        /* Mode Switcher Rail (Re:ANIME Tab Bar) */
+        [data-theme="reanime"] .view-mode-switch {
+            background: #0d0d0d;
+            border: 1px solid #242424;
+            border-radius: 8px;
+            padding: 3px;
+            height: 38px;
+        }
+        [data-theme="reanime"] .vm-btn {
+            border-radius: 6px;
+            color: #a1a1aa;
+            font-weight: 600;
+            height: 30px;
+            transition: all 0.16s ease;
+        }
+        [data-theme="reanime"] .vm-btn:hover {
+            color: #ffffff;
+            background: #1a1a1a;
+        }
+        [data-theme="reanime"] .vm-btn.active {
+            background: #84cc16;
+            color: #050505;
+            font-weight: 800;
+            box-shadow: 0 0 14px rgba(132, 204, 22, 0.35);
+        }
+
+        /* Cohesive Sharp-Cornered Buttons (Fixing Mixed Geometry) */
+        [data-theme="reanime"] .md-btn {
+            border-radius: 7px;
+            font-weight: 700;
+            letter-spacing: 0.01em;
+            transition: all 0.15s ease;
+        }
+        [data-theme="reanime"] .md-btn-filled {
+            background: #84cc16;
+            color: #050505;
+            border-color: #84cc16;
+            box-shadow: 0 0 0 0 rgba(132, 204, 22, 0.3);
+        }
+        [data-theme="reanime"] .md-btn-filled:hover {
+            background: #a3e635;
+            border-color: #a3e635;
+            filter: none;
+            box-shadow: 0 0 18px rgba(132, 204, 22, 0.4);
+        }
+        [data-theme="reanime"] #printBtn {
+            clip-path: polygon(0 0, calc(100% - 8px) 0, 100% 8px, 100% 100%, 8px 100%, 0 calc(100% - 8px));
+            border-radius: 0;
+            padding: 0 18px;
+            font-weight: 800;
+        }
+        [data-theme="reanime"] .md-btn-tonal {
+            background: rgba(132, 204, 22, 0.12);
+            color: #bef264;
+            border: 1px solid rgba(132, 204, 22, 0.32);
+        }
+        [data-theme="reanime"] .md-btn-tonal:hover {
+            background: rgba(132, 204, 22, 0.22);
+            border-color: #84cc16;
+            color: #ffffff;
+            filter: none;
+        }
+        [data-theme="reanime"] .md-btn-outlined {
+            background: #0f0f0f;
+            color: #e4e4e7;
+            border: 1px solid #2c2c2c;
+        }
+        [data-theme="reanime"] .md-btn-outlined:hover {
+            background: #1a1a1a;
+            border-color: #3f3f46;
+            color: #ffffff;
+        }
+        [data-theme="reanime"] .md-btn-danger {
+            background: rgba(239, 68, 68, 0.14);
+            color: #fca5a5;
+            border: 1px solid rgba(239, 68, 68, 0.38);
+        }
+        [data-theme="reanime"] .md-btn-danger:hover {
+            background: rgba(239, 68, 68, 0.25);
+            color: #ffffff;
+        }
+
+        [data-theme="reanime"] .md-icon-btn {
+            border-radius: 7px;
+            background: #111111;
+            border: 1px solid #262626;
+            color: #d4d4d8;
+            transition: all 0.15s ease;
+        }
+        [data-theme="reanime"] .md-icon-btn:hover {
+            background: #1c1c1c;
+            border-color: rgba(132, 204, 22, 0.5);
+            color: #a3e635;
+        }
+
+        /* Toggle Pills & Zoom Cluster */
+        [data-theme="reanime"] .toggle-pill,
+        [data-theme="reanime"] .zoom-cluster {
+            background: #0f0f0f;
+            border: 1px solid #262626;
+            border-radius: 7px;
+            color: #e4e4e7;
+        }
+        [data-theme="reanime"] .toggle-pill:hover {
+            border-color: #3f3f46;
+            background: #161616;
+        }
+        [data-theme="reanime"] .md-switch {
+            background: #2e2e2e;
+        }
+        [data-theme="reanime"] .toggle-pill input:checked + .md-switch {
+            background: #84cc16;
+        }
+        [data-theme="reanime"] .toggle-pill input:checked + .md-switch::after {
+            background: #050505;
+        }
+        [data-theme="reanime"] .zoom-readout {
+            font-family: 'Inter', sans-serif;
+            color: #bef264;
+        }
+        [data-theme="reanime"] .zoom-step-btn:hover {
+            background: #222222;
+            color: #a3e635;
+        }
+
+        /* Sidebar — Deep Charcoal Black with Neon Lime Indicators */
+        [data-theme="reanime"] .sidebar {
+            background: #070707;
+            border-right: 1px solid #1f1f1f;
+        }
+        [data-theme="reanime"] .nav-tabs {
+            background: #0a0a0a;
+            border-bottom: 1px solid #1f1f1f;
+            padding: 8px;
+            gap: 5px;
+        }
+        [data-theme="reanime"] .nav-tab {
+            border-radius: 7px;
+            color: #a1a1aa;
+            border: 1px solid transparent;
+        }
+        [data-theme="reanime"] .nav-tab:hover {
+            background: #151515;
+            color: #ffffff;
+        }
+        [data-theme="reanime"] .nav-tab.active {
+            background: #84cc16;
+            color: #050505;
+            font-weight: 800;
+            box-shadow: 0 0 14px rgba(132, 204, 22, 0.28);
+            border-color: #84cc16;
+        }
+        [data-theme="reanime"] .nav-tab.nav-tab-mode:not(.active) {
+            border-color: #262626;
+            background: #111111;
+        }
+
+        [data-theme="reanime"] .sidebar-search {
+            background: #0e0e0e;
+            border: 1px solid #262626;
+            border-radius: 7px;
+            transition: border-color 0.15s ease, box-shadow 0.15s ease;
+        }
+        [data-theme="reanime"] .sidebar-search:focus-within {
+            border-color: #84cc16;
+            box-shadow: 0 0 0 2px rgba(132, 204, 22, 0.18);
+        }
+        [data-theme="reanime"] .sidebar-search input {
+            color: #ffffff;
+        }
+        [data-theme="reanime"] .sidebar-search input::placeholder {
+            color: #71717a;
+        }
+        [data-theme="reanime"] .sidebar-search .material-symbols-outlined {
+            color: #84cc16;
+        }
+
+        [data-theme="reanime"] .mode-shortcuts {
+            background: #070707;
+            border-bottom: 1px solid #1a1a1a;
+        }
+        [data-theme="reanime"] .mode-sec-title {
+            color: #a3e635;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            font-size: 0.74rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        [data-theme="reanime"] .mode-sec-title::before {
+            content: '';
+            display: inline-block;
+            width: 3px;
+            height: 13px;
+            background: #84cc16;
+            border-radius: 2px;
+            box-shadow: 0 0 8px rgba(132, 204, 22, 0.55);
+        }
+
+        /* Editor Cards with Vertical Lime Accent Bars */
+        [data-theme="reanime"] .m-card {
+            background: #0e0e0e;
+            border: 1px solid #222222;
+            border-radius: 9px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.45);
+            transition: border-color 0.16s ease;
+        }
+        [data-theme="reanime"] .m-card:hover {
+            border-color: #2f2f2f;
+        }
+        [data-theme="reanime"] .m-card:focus-within {
+            border-color: rgba(132, 204, 22, 0.42);
+        }
+        [data-theme="reanime"] .m-card-head {
+            color: #ffffff;
+        }
+        [data-theme="reanime"] .m-card-head .head-title-ico > .material-symbols-outlined {
+            background: rgba(132, 204, 22, 0.12);
+            color: #a3e635;
+            border: 1px solid rgba(132, 204, 22, 0.25);
+            border-radius: 6px;
+        }
+        [data-theme="reanime"] .mode-ctx-badge {
+            background: rgba(132, 204, 22, 0.12);
+            color: #a3e635;
+            border: 1px solid rgba(132, 204, 22, 0.35);
+            border-radius: 4px;
+            font-size: 0.68rem;
+            letter-spacing: 0.03em;
+        }
+        [data-theme="reanime"] .stats-bar {
+            background: repeating-linear-gradient(
+                -45deg,
+                rgba(132, 204, 22, 0.11),
+                rgba(132, 204, 22, 0.11) 8px,
+                rgba(10, 10, 10, 0.92) 8px,
+                rgba(10, 10, 10, 0.92) 16px
+            );
+            border: 1px dashed rgba(132, 204, 22, 0.55);
+            border-radius: 7px;
+            color: #bef264;
+        }
+        [data-theme="reanime"] .global-max-bar {
+            background: #101010;
+            border-color: #242424;
+            border-radius: 7px;
+        }
+
+        /* Inputs, Selects, Textareas & Range Sliders */
+        [data-theme="reanime"] input[type="text"],
+        [data-theme="reanime"] input[type="number"],
+        [data-theme="reanime"] input[type="search"],
+        [data-theme="reanime"] select,
+        [data-theme="reanime"] textarea {
+            background: #060606;
+            color: #f4f4f5;
+            border: 1px solid #2a2a2a;
+            border-radius: 6px;
+        }
+        [data-theme="reanime"] input::placeholder,
+        [data-theme="reanime"] textarea::placeholder {
+            color: #6b7280;
+        }
+        [data-theme="reanime"] input:focus,
+        [data-theme="reanime"] select:focus,
+        [data-theme="reanime"] textarea:focus {
+            border-color: #84cc16;
+            box-shadow: 0 0 0 2px rgba(132, 204, 22, 0.2);
+        }
+        [data-theme="reanime"] input[type="range"] {
+            accent-color: #84cc16;
+        }
+        [data-theme="reanime"] .switch-line input[type="checkbox"] {
+            accent-color: #84cc16;
+        }
+        [data-theme="reanime"] .m-val-chip {
+            background: rgba(132, 204, 22, 0.14);
+            color: #a3e635;
+            border: 1px solid rgba(132, 204, 22, 0.3);
+            border-radius: 4px;
+            font-family: 'Inter', sans-serif;
+        }
+        [data-theme="reanime"] .badge-pill {
+            background: rgba(132, 204, 22, 0.14);
+            color: #a3e635;
+            border: 1px solid rgba(132, 204, 22, 0.3);
+            border-radius: 4px;
+        }
+
+        /* Chips, Segmented Controls, PDF Part Toggles */
+        [data-theme="reanime"] .m-chip {
+            background: #121212;
+            border: 1px solid #282828;
+            color: #d4d4d8;
+            border-radius: 6px;
+        }
+        [data-theme="reanime"] .m-chip:hover {
+            border-color: rgba(132, 204, 22, 0.45);
+            color: #ffffff;
+        }
+        [data-theme="reanime"] .m-chip.active {
+            background: #84cc16;
+            color: #050505;
+            border-color: #84cc16;
+            font-weight: 800;
+            box-shadow: 0 0 12px rgba(132, 204, 22, 0.28);
+        }
+        [data-theme="reanime"] .seg-group {
+            background: #080808;
+            border: 1px solid #242424;
+            border-radius: 7px;
+        }
+        [data-theme="reanime"] .seg-btn {
+            border-radius: 5px;
+            color: #a1a1aa;
+        }
+        [data-theme="reanime"] .seg-btn.active {
+            background: #84cc16;
+            color: #050505;
+            font-weight: 800;
+        }
+        [data-theme="reanime"] .col-card,
+        [data-theme="reanime"] .custom-txt-card {
+            background: #111111;
+            border-color: #242424;
+            border-left: 3px solid #84cc16;
+            border-radius: 7px;
+        }
+        [data-theme="reanime"] .pdf-part-chip {
+            background: rgba(132, 204, 22, 0.1);
+            border: 1px solid rgba(132, 204, 22, 0.5);
+            color: #e4f9b7;
+            border-radius: 6px;
+        }
+        [data-theme="reanime"] .pdf-part-chip .pp-state {
+            background: #84cc16;
+            color: #050505;
+            font-weight: 800;
+            border-radius: 4px;
+        }
+        [data-theme="reanime"] .pdf-part-chip.removed {
+            background: #0e0e0e;
+            border-color: #262626;
+            color: #71717a;
+        }
+        [data-theme="reanime"] .pdf-mtab.active {
+            background: #84cc16;
+            color: #050505;
+            border-color: #84cc16;
+        }
+
+        /* Alignment Segmented Controls & Template Gallery */
+        [data-theme="reanime"] .align-btn-group,
+        [data-theme="reanime"] .adv-row .seg {
+            background: #080808;
+            border-color: #262626;
+        }
+        [data-theme="reanime"] .align-btn.active,
+        [data-theme="reanime"] .adv-row .seg button.active,
+        [data-theme="reanime"] .tpl-filter button.active {
+            background: #84cc16;
+            color: #050505;
+            border-color: #84cc16;
+            font-weight: 800;
+        }
+        [data-theme="reanime"] .tpl-filter button {
+            background: #121212;
+            border-color: #282828;
+            color: #d4d4d8;
+            border-radius: 5px;
+        }
+        [data-theme="reanime"] .preset-card {
+            background: #111111;
+            border-color: #262626;
+            border-radius: 7px;
+        }
+        [data-theme="reanime"] .preset-card.active {
+            background: rgba(132, 204, 22, 0.12);
+            border-color: #84cc16;
+            color: #bef264;
+        }
+        [data-theme="reanime"] .mini-slider-item,
+        [data-theme="reanime"] .pro-color-item,
+        [data-theme="reanime"] .sum-edit-box,
+        [data-theme="reanime"] .all-loc-row,
+        [data-theme="reanime"] .proj-item,
+        [data-theme="reanime"] .cs-item,
+        [data-theme="reanime"] .upload-row {
+            background: #0b0b0b;
+            border-color: #242424;
+        }
+        [data-theme="reanime"] .ui-theme-btn {
+            background: #111111;
+            border-color: #282828;
+            color: #e4e4e7;
+            border-radius: 6px;
+        }
+        [data-theme="reanime"] .ui-theme-btn.active {
+            background: rgba(132, 204, 22, 0.16);
+            border-color: #84cc16;
+            color: #bef264;
+        }
+        [data-theme="reanime"] .seat-hint-strip {
+            background: rgba(132, 204, 22, 0.08);
+            border: 1px dashed rgba(132, 204, 22, 0.35);
+            color: #bef264;
+            border-radius: 6px;
+        }
+        [data-theme="reanime"] .sidebar-footer {
+            background: #050505;
+            border-top: 1px solid #1f1f1f;
+            color: #a1a1aa;
+        }
+
+        /* Preview Stage — Pure Black with Subtle Neon Lime Radial Vignette */
+        [data-theme="reanime"] .preview-stage {
+            background-color: #000000;
+            background-image:
+                radial-gradient(ellipse 65% 45% at 50% 10%, rgba(132, 204, 22, 0.11), transparent 70%),
+                radial-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 1px);
+            background-size: 100% 100%, 22px 22px;
+        }
+        [data-theme="reanime"] .paper-sheet {
+            box-shadow: 0 24px 64px rgba(0, 0, 0, 0.85), 0 0 0 1px rgba(132, 204, 22, 0.18);
+        }
+
+        /* Smart Tools Modal — Tactical Dark Surface */
+        [data-theme="reanime"] .st-modal-backdrop {
+            background: rgba(0, 0, 0, 0.78);
+            backdrop-filter: blur(8px);
+        }
+        [data-theme="reanime"] .st-modal {
+            background: #0a0a0a;
+            border: 1px solid #262626;
+            border-radius: 12px;
+            box-shadow: 0 28px 80px rgba(0, 0, 0, 0.95), 0 0 0 1px rgba(132, 204, 22, 0.15);
+        }
+        [data-theme="reanime"] .st-modal-head {
+            background: repeating-linear-gradient(
+                -45deg,
+                rgba(132, 204, 22, 0.06),
+                rgba(132, 204, 22, 0.06) 10px,
+                #0d0d0d 10px,
+                #0d0d0d 20px
+            );
+            border-bottom: 1px dashed rgba(132, 204, 22, 0.4);
+        }
+        [data-theme="reanime"] .st-head-icon {
+            background: rgba(132, 204, 22, 0.14);
+            color: #a3e635;
+            border: 1px solid rgba(132, 204, 22, 0.35);
+            border-radius: 8px;
+        }
+        [data-theme="reanime"] .st-modal-tabs {
+            background: #080808;
+            border-bottom: 1px solid #1f1f1f;
+        }
+        [data-theme="reanime"] .st-tab {
+            background: #121212;
+            border: 1px solid #262626;
+            color: #a1a1aa;
+            border-radius: 6px;
+        }
+        [data-theme="reanime"] .st-tab:hover {
+            color: #ffffff;
+            border-color: #3f3f46;
+        }
+        [data-theme="reanime"] .st-tab.active {
+            background: #84cc16;
+            color: #050505;
+            border-color: #84cc16;
+            font-weight: 800;
+        }
+        [data-theme="reanime"] .st-modal-body {
+            background: #0a0a0a;
+        }
+        [data-theme="reanime"] .st-section-card,
+        [data-theme="reanime"] .st-result-card,
+        [data-theme="reanime"] .st-stat-tile,
+        [data-theme="reanime"] .st-item-row,
+        [data-theme="reanime"] .st-dropzone,
+        [data-theme="reanime"] .st-empty-hint {
+            background: #111111;
+            border-color: #262626;
+            border-radius: 8px;
+        }
+        [data-theme="reanime"] .st-result-card {
+            border-left: 3px solid #84cc16;
+        }
+        [data-theme="reanime"] .st-result-roll {
+            color: #a3e635;
+        }
+        [data-theme="reanime"] .st-item-row.active-shift {
+            background: rgba(132, 204, 22, 0.14);
+            border-color: #84cc16;
+            color: #bef264;
+        }
+        [data-theme="reanime"] .st-auto-preview-bar {
+            background: rgba(132, 204, 22, 0.14);
+            border: 1px solid rgba(132, 204, 22, 0.4);
+            color: #bef264;
+            border-radius: 7px;
+        }
+        [data-theme="reanime"] .st-ok-box {
+            background: rgba(132, 204, 22, 0.1);
+            border-color: rgba(132, 204, 22, 0.45);
+            color: #bef264;
+        }
+        [data-theme="reanime"] .st-ok-box .material-symbols-outlined {
+            color: #84cc16;
+        }
+        [data-theme="reanime"] .st-stat-tile.has-err {
+            border-color: #f87171;
+            background: rgba(239, 68, 68, 0.14);
+        }
+        [data-theme="reanime"] .st-stat-tile.has-err strong {
+            color: #fca5a5;
+        }
+        [data-theme="reanime"] .st-conflict-card {
+            border-color: rgba(248, 113, 113, 0.45);
+            border-left-color: #ef4444;
+            background: rgba(220, 38, 38, 0.14);
+            color: #fecaca;
+        }
+        [data-theme="reanime"] .st-warn-card {
+            border-color: rgba(245, 158, 11, 0.45);
+            border-left-color: #f59e0b;
+            background: rgba(245, 158, 11, 0.12);
+            color: #fde68a;
+        }
+        [data-theme="reanime"] .att-roll-chip {
+            background: rgba(132, 204, 22, 0.14);
+            color: #bef264;
+            border-color: rgba(132, 204, 22, 0.45);
+        }
+        [data-theme="reanime"] .att-roll-chip.absent {
+            background: rgba(220, 38, 38, 0.18);
+            color: #fecaca;
+            border-color: rgba(248, 113, 113, 0.5);
+        }
+        [data-theme="reanime"] .st-copy-textarea {
+            background: #060606;
+            border-color: #2a2a2a;
+            color: #f4f4f5;
+        }
+        [data-theme="reanime"] .st-duty-table th {
+            background: #161616;
+            color: #a3e635;
+        }
+        [data-theme="reanime"] .st-status-box.ok {
+            background: rgba(132, 204, 22, 0.14);
+            border-color: rgba(132, 204, 22, 0.45);
+            color: #bef264;
+        }
+        [data-theme="reanime"] .st-status-box.err {
+            background: rgba(220, 38, 38, 0.15);
+            border-color: rgba(248, 113, 113, 0.45);
+            color: #fecaca;
+        }
+        [data-theme="reanime"] .st-confirm-bar {
+            border-color: rgba(245, 158, 11, 0.55);
+            background: rgba(245, 158, 11, 0.12);
+            color: #fde68a;
+        }
+        [data-theme="reanime"] .st-hit-chip {
+            background: #141414;
+            color: #fca5a5;
+            border-color: rgba(248, 113, 113, 0.45);
+        }
+
+        /* Floating Inline Edit Toolbar & Snackbar */
+        [data-theme="reanime"] .inline-mini-toolbar {
+            background: #0c0c0c;
+            border: 1px solid rgba(132, 204, 22, 0.45);
+            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.85), 0 0 16px rgba(132, 204, 22, 0.18);
+        }
+        [data-theme="reanime"] .snackbar {
+            background: #111111;
+            color: #bef264;
+            border: 1px solid rgba(132, 204, 22, 0.55);
+            border-radius: 7px;
+            box-shadow: 0 14px 36px rgba(0, 0, 0, 0.85), 0 0 20px rgba(132, 204, 22, 0.16);
+        }
+
+        /* Mobile Bottom Navigation */
+        [data-theme="reanime"] .bottom-nav {
+            background: #050505;
+            border-top: 1px solid #222222;
+        }
+        [data-theme="reanime"] .bnav-btn.active {
+            color: #a3e635;
+        }
+        [data-theme="reanime"] .bnav-btn.active .bnav-pill {
+            background: rgba(132, 204, 22, 0.18);
+            border: 1px solid rgba(132, 204, 22, 0.45);
+            border-radius: 7px;
+        }
+
+        /* Print Safety: Always Reset Chroming */
+        @media print {
+            [data-theme="reanime"] .paper-sheet {
+                box-shadow: none !important;
+            }
+            [data-theme="reanime"] .preview-stage {
+                background: #ffffff !important;
+            }
+        }
+
+        [data-theme="reanime"] .material-symbols-outlined {
+            font-family: 'Material Symbols Outlined' !important;
+            font-feature-settings: 'liga';
+            -webkit-font-feature-settings: 'liga';
+        }
+        [data-theme="reanime"] .vm-btn {
+            padding: 0 9px;
+            font-size: 0.78rem;
+        }
+        [data-theme="reanime"] .top-controls {
+            gap: 6px;
+        }
+    </style>
+
 </head>
 <body>
 
@@ -4186,12 +4978,12 @@
         <div class="brand-wrap">
             <!-- Refreshed Modern Geometric Logo -->
             <div class="brand-logo" aria-hidden="true">
-                <svg width="26" height="26" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    <rect x="3" y="4" width="9" height="8" rx="2.5" fill="white" fill-opacity="0.95"/>
-                    <rect x="16" y="4" width="9" height="8" rx="2.5" fill="white" fill-opacity="0.55"/>
-                    <rect x="3" y="16" width="9" height="8" rx="2.5" fill="white" fill-opacity="0.55"/>
-                    <rect x="16" y="16" width="9" height="8" rx="2.5" fill="white" fill-opacity="0.95"/>
-                    <circle cx="14" cy="14" r="3" fill="#fbbf24" stroke="white" stroke-width="1.5"/>
+                <svg width="24" height="24" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <rect x="3" y="4" width="9" height="8" rx="2" fill="#84cc16"/>
+                    <rect x="16" y="4" width="9" height="8" rx="2" fill="#84cc16" fill-opacity="0.4"/>
+                    <rect x="3" y="16" width="9" height="8" rx="2" fill="#84cc16" fill-opacity="0.4"/>
+                    <rect x="16" y="16" width="9" height="8" rx="2" fill="#a3e635"/>
+                    <circle cx="14" cy="14" r="3.2" fill="#050505" stroke="#a3e635" stroke-width="1.8"/>
                 </svg>
             </div>
             <div class="brand-text">
@@ -4304,6 +5096,10 @@
 <button type="button" class="md-btn md-btn-outlined md-btn-sm" data-sec="sec-page">পেজ</button>
 <button type="button" class="md-btn md-btn-outlined md-btn-sm" data-sec="sec-align">অ্যালাইন</button>
 </div>
+<div class="m-card" id="colStyleCard" data-mode-only="seat-plan room-wise attendance">
+<div class="m-card-head"><span class="head-title-ico"><span class="material-symbols-outlined">view_column</span>টেবিল কলাম অ্যালাইনমেন্ট</span></div>
+<div id="colStyleMount"></div>
+</div>
 <div class="m-card" data-mode-only="seat-plan">
                         <div class="m-card-head">
                             <span class="head-title-ico"><span class="material-symbols-outlined">grid_view</span>আসন বিন্যাস সেটিংস</span>
@@ -4345,14 +5141,15 @@
                             <div>
                                 <label class="m-label">টেবিল আনুভূমিক (Horizontal)</label>
                                 <select id="tablesHAlignSel">
-                                    <option value="space-between">সমান দূরত্ব</option>
+                                    <option value="space-between">পুরো চওড়া জুড়ে</option>
+<option value="space-evenly">সমান ফাঁকা (ছোট টেবিল)</option>
                                     <option value="center">মাঝে (Center)</option>
                                     <option value="flex-start">বামে (Left)</option>
                                     <option value="flex-end">ডানে (Right)</option>
                                 </select>
                             </div>
                             <div>
-                                <label class="m-label">টেবিল উল্লম্ব (Vertical)</label>
+                                <label class="m-label">পাতায় অবস্থান (Vertical)</label>
                                 <select id="tablesVAlignSel">
                                     <option value="flex-start">উপরে (Top)</option>
                                     <option value="center">মাঝে (Middle)</option>
@@ -4360,7 +5157,63 @@
                                 </select>
                             </div>
                         </div>
-                        <div class="seat-hint-strip">
+                        <div class="row-2 m-field">
+<div>
+<label class="m-label">রোল সাজানো শুরু</label>
+<select id="tablesRowOrderSel">
+<option value="top">উপর থেকে নিচে</option>
+<option value="bottom">নিচ থেকে উপরে</option>
+</select>
+</div>
+<div>
+<label class="m-label">ছোট-বড় টেবিলের মিল</label>
+<select id="tablesItemAlignSel">
+<option value="auto">স্বয়ংক্রিয়</option>
+<option value="flex-start">উপরের দিক সমান</option>
+<option value="center">মাঝ বরাবর</option>
+<option value="flex-end">নিচের দিক সমান</option>
+</select>
+</div>
+</div>
+<div class="row-2 m-field">
+<div>
+<label class="m-label">রোল সাজানোর দিক</label>
+<select id="tablesFlowSel">
+<option value="vertical">উপর-নিচ (কলাম ধরে)</option>
+<option value="horizontal">পাশাপাশি (সারি ধরে)</option>
+</select>
+</div>
+<div>
+<label class="m-label">বাম-ডান ক্রম</label>
+<select id="tablesColOrderSel">
+<option value="ltr">বাম থেকে ডানে</option>
+<option value="rtl">ডান থেকে বামে</option>
+</select>
+</div>
+</div>
+<div class="row-2 m-field">
+<div>
+<label class="m-label">টেবিল বসানো</label>
+<select id="tablesLayoutSel">
+<option value="auto">স্বয়ংক্রিয়</option>
+<option value="side">পাশাপাশি</option>
+<option value="stack">একটির নিচে আরেকটি</option>
+<option value="two">প্রতি সারিতে ২টি</option>
+<option value="three">প্রতি সারিতে ৩টি</option>
+</select>
+</div>
+<div>
+<label class="m-label">প্রতি লাইনে বেঞ্চ (পাশাপাশি হলে)</label>
+<select id="tablesPerLineSel">
+<option value="5">৫টি</option>
+<option value="8">৮টি</option>
+<option value="10">১০টি</option>
+<option value="0">সব এক লাইনে</option>
+</select>
+</div>
+</div>
+<label class="switch-line"><span>প্রতি টেবিলের উপরে নম্বর দেখান</span><input type="checkbox" id="tablesCaptionChk"></label>
+<div class="seat-hint-strip">
                             <span class="material-symbols-outlined" style="font-size:16px;">drag_indicator</span>
                             <span>ড্র্যাগ করে আসন বদলান • রাইট-ক্লিক করে সংরক্ষিত/ফাঁকা করুন</span>
                         </div>
@@ -5470,6 +6323,7 @@
 
 
         const UI_THEMES = [
+            { id: 'reanime', name: 'Re:ANIME (নিয়ন)', color: '#84cc16', icon: 'bolt' },
             { id: 'light',   name: 'ক্ল্যাসিক লাইট',  color: '#1a56db', icon: 'dark_mode' },
             { id: 'dark',    name: 'ডার্ক মোড',      color: '#0f172a', icon: 'light_mode' },
             { id: 'emerald', name: 'এমেরাল্ড',        color: '#047857', icon: 'palette' },
@@ -5484,7 +6338,7 @@
             state.theme = found.id;
             document.documentElement.setAttribute('data-theme', found.id);
             const icon = document.getElementById('themeIcon');
-            if (icon) icon.textContent = found.id === 'dark' ? 'light_mode' : (found.id === 'light' ? 'dark_mode' : 'palette');
+            if (icon) icon.textContent = found.id === 'reanime' ? 'bolt' : (found.id === 'dark' ? 'light_mode' : (found.id === 'light' ? 'dark_mode' : 'palette'));
             const mount = document.getElementById('uiThemeGridMount');
             if (mount) {
                 mount.querySelectorAll('.ui-theme-btn').forEach(btn => {
@@ -5511,8 +6365,8 @@
 
         const PAPER_MAP = {
             A4:     { w: 210, h: 297, css: 'A4' },
-            Legal:  { w: 216, h: 356, css: 'legal' },
-            Letter: { w: 216, h: 279, css: 'letter' },
+            Legal:  { w: 215.9, h: 355.6, css: 'legal' },
+            Letter: { w: 215.9, h: 279.4, css: 'letter' },
             A5:     { w: 148, h: 210, css: 'A5' }
         };
 
@@ -6053,7 +6907,7 @@
            ===================================================================== */
         function getDefaultState() {
             return {
-                theme: 'light',
+                theme: 'reanime',
                 zoom: 1.0,
                 zoomView: false,
                 oneRoomPerPage: true,
@@ -7292,6 +8146,20 @@
             `;
         }
 
+        // "auto" lines the tables up to match where the block sits and which way rolls run
+        function tableItemAlign(design) {
+            const pick = design.tablesItemAlign;
+            if (pick && pick !== 'auto') return pick;
+            if (design.tablesRowOrder === 'bottom') return 'flex-end';
+            return design.tablesVAlign || 'flex-start';
+        }
+
+        function tableLayout(design) {
+            const pick = design.tablesLayout;
+            if (pick && pick !== 'auto') return pick;
+            return design.tablesFlow === 'horizontal' ? 'stack' : 'side';
+        }
+
         function renderSingleRoomContent(room, roomIdx, compact = false) {
             const { inst, design } = state;
             const summary = getRoomSummary(room);
@@ -7347,21 +8215,44 @@
 
             const tablesHTML = room.blocks.map((blk, bIdx) => {
                 const { cols, grid } = buildMatrix(room, blk, bIdx);
-                const bNumTh = design.showBenchNums ? `<th class="bench-num-th">বেঞ্চ</th>` : '';
-                const thead = design.showColHead
-                    ? `<thead><tr>${bNumTh}${cols.map((c, cIdx) => `<th contenteditable="true" data-ridx="${roomIdx}" data-b="${bIdx}" data-c="${cIdx}" data-head="1">${nl2br(c.head)}</th>`).join('')}</tr></thead>`
-                    : '';
-
-                const tbody = grid.map((row, rIdx) => `<tr>${design.showBenchNums ? `<td class="bench-num-td">${formatNum(rIdx + 1, design.bnDigits)}</td>` : ''}${row.map((cell, cIdx) => {
+                const cells = grid.map((row, rIdx) => row.map((cell, cIdx) => {
                     let shade = '';
                     if (design.zigzagShade && cell.shaded && cell.text) shade = 'zigzag-fill';
                     else if (design.zebraTint && cell.zebra && cell.text) shade = 'zebra-fill';
                     const isRes = (cell.text || '').trim() === 'সংরক্ষিত' || (cell.text || '').trim() === 'ফাঁকা';
                     if (isRes) shade += ' seat-reserved';
                     return `<td class="${shade.trim()}" draggable="true" contenteditable="true" data-ridx="${roomIdx}" data-b="${bIdx}" data-r="${rIdx}" data-c="${cIdx}" data-cell="1" title="ড্র্যাগ করে আসন বদলান • রাইট-ক্লিক করে সংরক্ষিত/ফাঁকা করুন">${nl2br(cell.text)}</td>`;
-                }).join('')}</tr>`).join('');
+                }));
+                const flat = design.tablesFlow === 'horizontal';
+                const flip = list => design.tablesColOrder === 'rtl' ? [...list].reverse() : list;
+                const colTh = (c, cIdx) => `<th contenteditable="true" data-ridx="${roomIdx}" data-b="${bIdx}" data-c="${cIdx}" data-head="1">${nl2br(c.head)}</th>`;
+                const benchNo = i => formatNum(i + 1, design.bnDigits);
+                const perLine = flat ? (parseInt(design.tablesPerLine ?? 10, 10) || cells.length) : cells.length;
+                const parts = [];
+                // Each part holds the benches from..to; flat mode turns benches into columns
+                for (let from = 0; from < cells.length; from += perLine) {
+                    const benches = cells.slice(from, from + perLine);
+                    let head = [], body;
+                    if (flat) {
+                        if (design.showBenchNums) head = flip(benches.map((_, i) => `<th class="bench-num-th">${benchNo(from + i)}</th>`));
+                        if (head.length && design.showColHead) head = design.tablesColOrder === 'rtl' ? [...head, '<th>বেঞ্চ</th>'] : ['<th>বেঞ্চ</th>', ...head];
+                        body = cols.map((c, cIdx) => {
+                            const line = flip(benches.map(row => row[cIdx]));
+                            if (!design.showColHead) return line;
+                            return design.tablesColOrder === 'rtl' ? [...line, colTh(c, cIdx)] : [colTh(c, cIdx), ...line];
+                        });
+                    } else {
+                        const benchTh = design.showBenchNums ? ['<th class="bench-num-th">বেঞ্চ</th>'] : [];
+                        if (design.showColHead) head = flip([...benchTh, ...cols.map(colTh)]);
+                        body = benches.map((row, i) => flip(design.showBenchNums ? [`<td class="bench-num-td">${benchNo(from + i)}</td>`, ...row] : row));
+                    }
+                    if (design.tablesRowOrder === 'bottom') body.reverse();
+                    const thead = head.length ? `<thead><tr>${head.join('')}</tr></thead>` : '';
+                    parts.push(`<table class="seat-table ${design.tableBorder}${flat ? ' flat-table' : ''}">${thead}<tbody>${body.map(r => `<tr>${r.join('')}</tr>`).join('')}</tbody></table>`);
+                }
+                const caption = design.tablesCaption ? `<div class="table-caption">টেবিল ${formatNum(bIdx + 1, design.bnDigits)}</div>` : '';
 
-                return `<div class="table-col"><table class="seat-table ${design.tableBorder}">${thead}<tbody>${tbody}</tbody></table></div>`;
+                return `<div class="table-col">${caption}${parts.join('')}</div>`;
             }).join('');
 
             const extraBullets = (inst.bulletNotes || '')
@@ -7388,7 +8279,7 @@
                     </div>` : ''}
                     ${renderCustomTextsAt('header-bottom')}
                     ${design.showBoardBar ? `<div class="room-board-bar" contenteditable="true" data-hlabel="boardBarText">${esc(getHeaderLabel('boardBarText', 'শিক্ষকের টেবিল / ব্ল্যাকবোর্ড (সামনের দিক)'))}</div>` : ''}
-                    <div class="tables-flex-wrap"><div class="tables-flex h-${design.tablesHAlign || 'space-between'}">${tablesHTML}</div></div>
+                    <div class="tables-flex-wrap"><div class="tables-flex h-${design.tablesHAlign || 'space-between'} l-${tableLayout(design)}" style="align-items:${tableItemAlign(design)};">${tablesHTML}</div></div>
                 </div>
                 ${footerHTML}
             `;
@@ -8315,7 +9206,76 @@
         }
 
         /* Long lists continue on new pages; other sheets shrink until they fit one page. */
+        /* ===== Per-column table styling ===== */
+        const COL_OPTS = {
+            h: ['বাম-ডান', [['', 'অটো'], ['left', 'বামে'], ['center', 'মাঝে'], ['right', 'ডানে']]],
+            v: ['উপর-নিচ', [['', 'অটো'], ['top', 'উপরে'], ['middle', 'মাঝে'], ['bottom', 'নিচে']]],
+            b: ['বোল্ড', [['', 'অটো'], ['800', 'মোটা'], ['400', 'চিকন']]],
+            size: ['লেখার আকার', [['', 'অটো'], ['0.85em', 'ছোট'], ['1.15em', 'বড়'], ['1.3em', 'আরও বড়']]],
+            shade: ['শেড', [['', 'অটো'], ['#e5e7eb', 'ধূসর'], ['#ffffff', 'সাদা']]]
+        };
+        const COL_CSS = { h: 'text-align', v: 'vertical-align', b: 'font-weight', size: 'font-size', shade: 'background-color' };
+        let colStyleTarget = 'all';
+
+        function applyColumnStyles() {
+            const mode = state.viewMode || 'seat-plan';
+            const saved = (state.design.colStyles || {})[mode] || {};
+            let count = 0;
+            const names = [];
+            document.querySelectorAll('#sheetsStack .seat-table, #sheetsStack .rw-table, #sheetsStack .att-table').forEach(table => {
+                const taken = []; // cells covered by a rowspan from above
+                Array.from(table.rows).forEach((tr, r) => {
+                    let c = 0;
+                    Array.from(tr.cells).forEach(cell => {
+                        while (taken[r] && taken[r][c]) c++;
+                        for (let y = r; y < r + cell.rowSpan; y++) {
+                            taken[y] = taken[y] || [];
+                            for (let x = c; x < c + cell.colSpan; x++) taken[y][x] = true;
+                        }
+                        if (cell.colSpan === 1) {
+                            const st = Object.assign({}, saved.all, Object.fromEntries(Object.entries(saved[c] || {}).filter(([, v]) => v)));
+                            Object.entries(COL_CSS).forEach(([key, prop]) => {
+                                if (st[key]) cell.style.setProperty(prop, st[key], 'important');
+                            });
+                            if (table.tHead && r === 0 && !names[c]) names[c] = cell.textContent.trim();
+                        }
+                        c += cell.colSpan;
+                        count = Math.max(count, c);
+                    });
+                });
+            });
+            renderColumnStyleUI(mode, count, names);
+        }
+
+        function renderColumnStyleUI(mode, count, names) {
+            const mount = document.getElementById('colStyleMount');
+            if (!mount) return;
+            if (colStyleTarget !== 'all' && +colStyleTarget >= count) colStyleTarget = 'all';
+            const cur = (((state.design.colStyles || {})[mode]) || {})[colStyleTarget] || {};
+            const targets = [['all', 'সব কলাম'], ...Array.from({ length: count }, (_, i) => [String(i), `কলাম ${formatNum(i + 1, true)}${names[i] ? ` (${names[i].slice(0, 22)})` : ''}`])];
+            const select = (attr, value, opts) => `<select ${attr}>${opts.map(([v, t]) => `<option value="${esc(v)}" ${v === value ? 'selected' : ''}>${esc(t)}</option>`).join('')}</select>`;
+            mount.innerHTML = `<div class="m-field"><label class="m-label">কোন কলাম</label>${select('data-coltarget', colStyleTarget, targets)}</div>
+                <div class="row-2">${Object.entries(COL_OPTS).map(([key, [label, opts]]) => `<div class="m-field"><label class="m-label">${label}</label>${select(`data-colkey="${key}"`, cur[key] || '', opts)}</div>`).join('')}</div>
+                <button type="button" class="md-btn md-btn-outlined md-btn-sm" data-colreset>এই ভিউর কলাম রিসেট</button>`;
+            mount.onchange = e => {
+                if (e.target.hasAttribute('data-coltarget')) { colStyleTarget = e.target.value; renderSheets(); return; }
+                const key = e.target.dataset.colkey;
+                if (!key) return;
+                const all = state.design.colStyles = state.design.colStyles || {};
+                const view = all[mode] = all[mode] || {};
+                (view[colStyleTarget] = view[colStyleTarget] || {})[key] = e.target.value;
+                saveState();
+                renderSheets();
+            };
+            mount.querySelector('[data-colreset]').onclick = () => {
+                if (state.design.colStyles) delete state.design.colStyles[mode];
+                saveState();
+                renderSheets();
+            };
+        }
+
         function fitSheets() {
+            applyColumnStyles();
             const stack = document.getElementById('sheetsStack');
             const probe = document.createElement('div');
             probe.style.cssText = 'position:absolute; visibility:hidden; height:var(--sheet-h);';
@@ -9071,6 +10031,12 @@
             if (thSel) thSel.value = state.design.tablesHAlign || 'space-between';
             const tvSel = document.getElementById('tablesVAlignSel');
             if (tvSel) tvSel.value = state.design.tablesVAlign || 'flex-start';
+            document.getElementById('tablesRowOrderSel').value = state.design.tablesRowOrder || 'top';
+            document.getElementById('tablesItemAlignSel').value = state.design.tablesItemAlign || 'auto';
+            [['tablesFlow', 'vertical'], ['tablesColOrder', 'ltr'], ['tablesLayout', 'auto'], ['tablesPerLine', '10']].forEach(([key, def]) => {
+                document.getElementById(key + 'Sel').value = state.design[key] || def;
+            });
+            document.getElementById('tablesCaptionChk').checked = !!state.design.tablesCaption;
             document.getElementById('rwSubtitleInp').value = state.roomWise.subtitle || 'কক্ষ ভিত্তিক আসন বিন্যাস:';
             document.getElementById('rwPerPageSel').value = String(state.roomWise.perPage != null ? state.roomWise.perPage : 6);
             document.getElementById('rwRollPadSel').value = String(state.roomWise.padCount != null ? state.roomWise.padCount : 2);
@@ -9603,7 +10569,7 @@
 
             // Theme Picker & Top-Bar Cycler
             renderUIThemes();
-            applyUITheme(state.theme || 'light', false);
+            applyUITheme(state.theme || 'reanime', false);
             document.getElementById('themeBtn').addEventListener('click', () => {
                 const idx = UI_THEMES.findIndex(t => t.id === state.theme);
                 const next = UI_THEMES[(idx + 1) % UI_THEMES.length];
@@ -10790,6 +11756,8 @@
         document.getElementById('showBenchNumsChk').addEventListener('change', e => { state.design.showBenchNums = e.target.checked; saveState(); renderSheets(); });
         document.getElementById('tablesHAlignSel').addEventListener('change', e => { state.design.tablesHAlign = e.target.value; saveState(); renderSheets(); });
         document.getElementById('tablesVAlignSel').addEventListener('change', e => { state.design.tablesVAlign = e.target.value; saveState(); renderSheets(); });
+            document.getElementById('tablesCaptionChk').addEventListener('change', e => { state.design.tablesCaption = e.target.checked; saveState(); renderSheets(); });
+            ['tablesRowOrder', 'tablesItemAlign', 'tablesFlow', 'tablesColOrder', 'tablesLayout', 'tablesPerLine'].forEach(key => document.getElementById(key + 'Sel').addEventListener('change', e => { state.design[key] = e.target.value; saveState(); renderSheets(); }));
 
         function renderAbsentCounterUI() {
             const strip = document.getElementById('stAbsentSummaryStrip');
